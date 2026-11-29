@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-11-29",
   "items": [
     {
       "id": "mohw-1492694",
@@ -65,6 +65,14 @@
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-27",
       "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431015&brdType=PRESS"
+    },
+    {
+      "id": "gg-bodo-72099",
+      "title": "경기도, 공익활동지원센터 운영 수탁기관 12월 7일까지 모집",
+      "summary": "경기도, 공익활동지원센터 운영 수탁기관 12월 7일까지 모집",
+      "source": "경기도 보도자료",
+      "date": "2026-11-27",
+      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72099"
     },
     {
       "id": "seoul-welfare-584953",
