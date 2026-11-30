@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-11-30 18:47",
+  "updatedAt": "2026-11-30 21:16",
   "items": [
     {
       "id": "307024",
@@ -238,7 +238,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-11-30 18:46",
+      "copiedAt": "2026-11-30 21:15",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 3일(목) 17:00까지 (마감 날은 17:00까지만 받아요)",
@@ -279,7 +279,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-11-30 18:46",
+      "copiedAt": "2026-11-30 21:15",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 3일(목) 18:00까지 (마감 날은 18:00까지 도착분만 받아요)",
@@ -356,7 +356,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-11-30 18:46",
+      "copiedAt": "2026-11-30 21:15",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 4일(금) 17:00까지 (마감 날은 17:00까지 도착분에 한함)",
@@ -392,7 +392,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-11-30 18:46",
+      "copiedAt": "2026-11-30 21:15",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 4일(금)까지예요. 등기우편은 우체국 소인이 12월 4일(금)까지 찍히면 유효해요.",
@@ -434,7 +434,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-11-30 18:46",
+      "copiedAt": "2026-11-30 21:15",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 4일(금) 18:00까지",
@@ -642,7 +642,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-11-30 18:46"
+      "copiedAt": "2026-11-30 21:15"
     },
     {
       "id": "307234",
@@ -687,7 +687,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-11-30 18:46"
+      "copiedAt": "2026-11-30 21:15"
     },
     {
       "id": "307505",
@@ -807,7 +807,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-11-30 18:46",
+      "copiedAt": "2026-11-30 21:15",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 11일(금) 18:00까지",
@@ -837,6 +837,17 @@
       }
     },
     {
+      "id": "307628",
+      "title": "2027년 한국노인인력개발원 기간제 근로자(장애인 제한경쟁) 채용 공고",
+      "org": "한국노인인력개발원",
+      "region": "서울,부산,대구,인천,대전,경기,강원,충북,전북,전남광주,경남,제주",
+      "hires": 10,
+      "start": "2026-11-30",
+      "end": "2026-12-14",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307628",
+      "disabledOnly": true
+    },
+    {
       "id": "307608",
       "title": "[대전] 2026년 11월 충남대학교병원 계약직(장애인) 수납안내, 외곽청소, 주차통제 채용공고",
       "org": "충남대학교병원",
@@ -857,6 +868,20 @@
       "end": "2026-12-14",
       "url": "https://job.alio.go.kr/recruitview.do?idx=307567",
       "disabledOnly": true
+    },
+    {
+      "id": "gojobs-400914",
+      "title": "한국노인인력개발원 기간제 근로자(장애인 제한경쟁) 채용 공고",
+      "org": "한국노인인력개발원",
+      "region": "",
+      "hires": null,
+      "start": "2026-11-30",
+      "end": "2026-12-14",
+      "url": "https://modupum.kr/gojobs/400914/",
+      "disabledOnly": true,
+      "orgType": "공공기관",
+      "source": "나라일터",
+      "copiedAt": "2026-11-30 21:15"
     },
     {
       "id": "307576",
@@ -999,5 +1024,5 @@
       }
     }
   ],
-  "keadCheckedAt": "2026-11-30 18:47"
+  "keadCheckedAt": "2026-11-30 21:16"
 }
