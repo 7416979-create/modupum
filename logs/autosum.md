@@ -68,3 +68,4 @@
 2026-11-27 10:40 | 대상 1 | 통과 0 | 확인 필요 1 (307325: 병행 공고: 장애인 분야를 보여 주는 근거 문장이 없음)
 2026-11-27 14:40 | 대상 2 | 통과 2 | 확인 필요 0
 2026-11-30 10:40 | 대상 1 | 통과 0 | 확인 필요 1 (gojobs-400783: 요약 생성 실패: claude 종료코드 1: You've hit your weekly limit · resets 10pm (Asia/Seoul))
+2026-11-30 14:40 | 대상 2 | 통과 0 | 확인 필요 2 (gojobs-400783: 요약 생성 실패: claude 종료코드 1: You've hit your weekly limit · resets 10pm (Asia/Seoul); 307567: 요약 생성 실패: claude 종료코드 1: You've hit your weekly limit · resets 10pm (Asia/Seoul))

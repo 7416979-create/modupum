@@ -5,6 +5,18 @@
     "org": "충남사회서비스원",
     "end": "2026-12-08",
     "url": "https://modupum.kr/gojobs/400783/",
+    "attempts": 2,
+    "last": "2026-11-30",
+    "reasons": [
+      "요약 생성 실패: claude 종료코드 1: You've hit your weekly limit · resets 10pm (Asia/Seoul)"
+    ]
+  },
+  {
+    "id": "307567",
+    "title": "[한국수자원공사] (재공고) 부산권지사 단기계약근로자(서무보조) 채용 공고(장애인제한채용)",
+    "org": "한국수자원공사",
+    "end": "2026-12-14",
+    "url": "https://job.alio.go.kr/recruitview.do?idx=307567",
     "attempts": 1,
     "last": "2026-11-30",
     "reasons": [
