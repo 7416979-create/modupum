@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-01 01:15",
+  "updatedAt": "2026-12-01 06:43",
   "items": [
     {
       "id": "307359",
@@ -205,7 +205,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-01 01:14",
+      "copiedAt": "2026-12-01 06:42",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 3일(목) 17:00까지 (마감 날은 17:00까지만 받아요)",
@@ -246,7 +246,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-01 01:14",
+      "copiedAt": "2026-12-01 06:42",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 3일(목) 18:00까지 (마감 날은 18:00까지 도착분만 받아요)",
@@ -323,7 +323,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-01 01:14",
+      "copiedAt": "2026-12-01 06:42",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 4일(금) 17:00까지 (마감 날은 17:00까지 도착분에 한함)",
@@ -359,7 +359,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-01 01:14",
+      "copiedAt": "2026-12-01 06:42",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 4일(금)까지예요. 등기우편은 우체국 소인이 12월 4일(금)까지 찍히면 유효해요.",
@@ -401,7 +401,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-01 01:14",
+      "copiedAt": "2026-12-01 06:42",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 4일(금) 18:00까지",
@@ -609,7 +609,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-01 01:14"
+      "copiedAt": "2026-12-01 06:42"
     },
     {
       "id": "307234",
@@ -654,7 +654,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-01 01:14"
+      "copiedAt": "2026-12-01 06:42"
     },
     {
       "id": "307505",
@@ -774,7 +774,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-01 01:14",
+      "copiedAt": "2026-12-01 06:42",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 11일(금) 18:00까지",
@@ -848,7 +848,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-01 01:14"
+      "copiedAt": "2026-12-01 06:42"
     },
     {
       "id": "307576",
@@ -991,5 +991,5 @@
       }
     }
   ],
-  "keadCheckedAt": "2026-12-01 01:15"
+  "keadCheckedAt": "2026-12-01 06:43"
 }
