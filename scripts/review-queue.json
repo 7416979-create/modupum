@@ -42,28 +42,6 @@
       "addedAt": "2026-11-17T08:37:58.449Z"
     },
     {
-      "id": "307024",
-      "title": "2026년도 하반기 한국광해광업공단 무기계약직 채용 공고",
-      "org": "한국광해광업공단",
-      "url": "https://job.alio.go.kr/recruitview.do?idx=307024",
-      "end": "2026-11-30",
-      "source": "",
-      "status": "ai-ambiguous",
-      "reason": "애매는 대기열",
-      "addedAt": "2026-11-21T06:38:45.988Z"
-    },
-    {
-      "id": "gojobs-400052",
-      "title": "서울중앙지방공소청 2026년도 제1회 공무직근로자(사무원) 채용 공고(장애인 구분 모집)",
-      "org": "공소청 서울광역공소청 서울중앙지방공소청",
-      "url": "https://modupum.kr/gojobs/400052/",
-      "end": "2026-11-30",
-      "source": "나라일터",
-      "status": "ai-ambiguous",
-      "reason": "애매는 대기열",
-      "addedAt": "2026-11-21T06:38:45.988Z"
-    },
-    {
       "id": "307297",
       "title": "2027년 세종학당재단 상반기 체험형 청년인턴 채용 공고",
       "org": "세종학당재단",
@@ -84,26 +62,6 @@
       "status": "ai-ambiguous",
       "reason": "애매는 대기열",
       "addedAt": "2026-11-21T07:22:19.877Z"
-    },
-    {
-      "id": "kead-217760",
-      "title": "[서울중앙지방공소청] 공무직근로자(사무원) 장애인 채용 (~11/30, 14시)",
-      "org": "서울중앙지방공소청",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=217760&menuId=MENU2201",
-      "end": "2026-11-30",
-      "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-11-22T16:44:09.203Z"
-    },
-    {
-      "id": "kead-217611",
-      "title": "[서울남부지사] 중소벤처기업연구원 단시간 장애인 근로자 채용 공고",
-      "org": "한국장애인고용공단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=217611&menuId=MENU2201",
-      "end": "2026-11-30",
-      "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-11-22T16:44:09.203Z"
     },
     {
       "id": "307307",
@@ -268,16 +226,6 @@
       "org": "KB 손해보험",
       "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=217869&menuId=MENU2201",
       "end": "2026-12-04",
-      "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-11-26T05:37:40.997Z"
-    },
-    {
-      "id": "kead-217868",
-      "title": "2026년 제3차 한국전력공사 인천본부 장애인 체험형 인턴 모집공고",
-      "org": "한국장애인고용공단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=217868&menuId=MENU2201",
-      "end": "2026-11-30",
       "source": "KEAD",
       "status": "pending",
       "addedAt": "2026-11-26T05:37:40.997Z"
