@@ -71,3 +71,4 @@
 2026-11-30 14:40 | 대상 2 | 통과 0 | 확인 필요 2 (gojobs-400783: 요약 생성 실패: claude 종료코드 1: You've hit your weekly limit · resets 10pm (Asia/Seoul); 307567: 요약 생성 실패: claude 종료코드 1: You've hit your weekly limit · resets 10pm (Asia/Seoul))
 2026-11-30 18:40 | 대상 7 | 통과 0 | 확인 필요 7 (307591: 요약 생성 실패: claude 종료코드 1: You've hit your weekly limit · resets 10pm (Asia/Seoul); 307583: 요약 생성 실패: claude 종료코드 1: You've hit your weekly limit · resets 10pm (Asia/Seoul); gojobs-400783: 요약 생성 실패: claude 종료코드 1: You've hit your weekly limit · resets 10pm (Asia/Seoul); gojobs-400878: 요약 생성 실패)
 2026-12-01 10:40 | 대상 8 | 통과 8 | 확인 필요 0
+2026-12-01 14:40 | 대상 1 | 통과 1 | 확인 필요 0
