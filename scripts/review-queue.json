@@ -270,6 +270,39 @@
       "source": "KEAD",
       "status": "pending",
       "addedAt": "2026-11-30T09:09:39.132Z"
+    },
+    {
+      "id": "307591",
+      "title": "[창원병원] 2026년도 하반기 청년(체험형)인턴 장애전형 채용 공고",
+      "org": "근로복지공단",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307591",
+      "end": "2026-12-07",
+      "source": "",
+      "status": "ai-ambiguous",
+      "reason": "애매는 대기열",
+      "addedAt": "2026-12-01T05:32:28.360Z"
+    },
+    {
+      "id": "307583",
+      "title": "[안산병원] 2026년도 하반기 청년(체험형)인턴 장애전형 채용 공고",
+      "org": "근로복지공단",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307583",
+      "end": "2026-12-07",
+      "source": "",
+      "status": "ai-ambiguous",
+      "reason": "애매는 대기열",
+      "addedAt": "2026-12-01T05:32:28.360Z"
+    },
+    {
+      "id": "307608",
+      "title": "[대전] 2026년 11월 충남대학교병원 계약직(장애인) 수납안내, 외곽청소, 주차통제 채용공고",
+      "org": "충남대학교병원",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307608",
+      "end": "2026-12-14",
+      "source": "",
+      "status": "ai-ambiguous",
+      "reason": "애매는 대기열",
+      "addedAt": "2026-12-01T05:32:28.360Z"
     }
   ]
 }
