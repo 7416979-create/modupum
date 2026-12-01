@@ -22,16 +22,6 @@
       "addedAt": "2026-10-29T23:53:59.017Z"
     },
     {
-      "id": "kead-217634",
-      "title": "[경기북부지사] 국민건강보험공단 일산병원 병원업무 보조 직원 채용(7명)",
-      "org": "한국장애인고용공단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=217634&menuId=MENU2201",
-      "end": "2026-12-01",
-      "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-11-16T19:00:35.260Z"
-    },
-    {
       "id": "kead-217670",
       "title": "[대전지역본부] 한국청소년정책연구원 행정원(정보보안 및 정보시스템 운영)",
       "org": "한국장애인고용공단",
@@ -303,6 +293,16 @@
       "status": "ai-ambiguous",
       "reason": "애매는 대기열",
       "addedAt": "2026-12-01T05:32:28.360Z"
+    },
+    {
+      "id": "kead-217963",
+      "title": "[경기서부지사] 안산 근로복지공단안산병원 장애전형 체험형 인턴 9명 모집",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=217963&menuId=MENU2201",
+      "end": "2026-12-07",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-01T16:47:45.802Z"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "items": [
     {
       "id": "mohw-1492740",
@@ -17,6 +17,142 @@
       "source": "보건복지부 보도자료",
       "date": "2026-12-01",
       "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492739"
+    },
+    {
+      "id": "mohw-notice-1492753",
+      "title": "장애물 없는 생활환경(BF) 인증기관 지정 공고",
+      "summary": "장애물 없는 생활환경(BF) 인증기관 지정 공고",
+      "source": "보건복지부 공고",
+      "date": "2026-12-01",
+      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492753"
+    },
+    {
+      "id": "seoul-welfare-585096",
+      "title": "(일정변경)(#서초구)'서초 롯데캐슬 아트팰리스' 서울시 장애인 특별공급 기관추천 일정 2차 변경 안내",
+      "summary": "(일정변경)(#서초구)'서초 롯데캐슬 아트팰리스' 서울시 장애인 특별공급 기관추천 일정 2차 변경 안내",
+      "source": "서울시 복지 소식",
+      "date": "2026-12-01",
+      "url": "https://news.seoul.go.kr/welfare/archives/585096"
+    },
+    {
+      "id": "seoul-welfare-585089",
+      "title": "(추천명단)(#용인)'용인 반도체클러스터 동일하이빌 파크밸리 2단지' 서울시 장애인 특별공급 기관추천 명단",
+      "summary": "(추천명단)(#용인)'용인 반도체클러스터 동일하이빌 파크밸리 2단지' 서울시 장애인 특별공급 기관추천 명단",
+      "source": "서울시 복지 소식",
+      "date": "2026-12-01",
+      "url": "https://news.seoul.go.kr/welfare/archives/585089"
+    },
+    {
+      "id": "koddi-press-7431081",
+      "title": "장애에 대한 이해와 존중, 일상 속 변화로 이끈다",
+      "summary": "장애에 대한 이해와 존중, 일상 속 변화로 이끈다",
+      "source": "한국장애인개발원 보도자료",
+      "date": "2026-12-01",
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431081&brdType=PRESS"
+    },
+    {
+      "id": "koddi-press-7431079",
+      "title": "‘1,500원 아이스크림 사건’이 던진 질문…한국장애인개발원, 장애인 사법접근권 교육 영상 공개",
+      "summary": "‘1,500원 아이스크림 사건’이 던진 질문…한국장애인개발원, 장애인 사법접근권 교육 영상 공개",
+      "source": "한국장애인개발원 보도자료",
+      "date": "2026-12-01",
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431079&brdType=PRESS"
+    },
+    {
+      "id": "koddi-press-7431077",
+      "title": "개발원 충북센터, 최중증 발달장애인 돌봄 인력 확보·이용기간 연장 현장 의견 청취",
+      "summary": "개발원 충북센터, 최중증 발달장애인 돌봄 인력 확보·이용기간 연장 현장 의견 청취",
+      "source": "한국장애인개발원 보도자료",
+      "date": "2026-12-01",
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431077&brdType=PRESS"
+    },
+    {
+      "id": "koddi-press-7431075",
+      "title": "개발원 세종센터, 발달장애인 돌봄 확대·생활권별 격차 해소 방안 논의",
+      "summary": "개발원 세종센터, 발달장애인 돌봄 확대·생활권별 격차 해소 방안 논의",
+      "source": "한국장애인개발원 보도자료",
+      "date": "2026-12-01",
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431075&brdType=PRESS"
+    },
+    {
+      "id": "koddi-press-7431073",
+      "title": "한국장애인개발원-한국내부통제학회, 위험 예방·관리 위한 내부통제 협력 강화",
+      "summary": "한국장애인개발원-한국내부통제학회, 위험 예방·관리 위한 내부통제 협력 강화",
+      "source": "한국장애인개발원 보도자료",
+      "date": "2026-12-01",
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431073&brdType=PRESS"
+    },
+    {
+      "id": "koddi-press-7431071",
+      "title": "개발원 전북센터, 발달장애인 가족휴식지원 성과 공유…올해 837명 이용",
+      "summary": "개발원 전북센터, 발달장애인 가족휴식지원 성과 공유…올해 837명 이용",
+      "source": "한국장애인개발원 보도자료",
+      "date": "2026-12-01",
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431071&brdType=PRESS"
+    },
+    {
+      "id": "koddi-press-7431069",
+      "title": "한국장애인개발원, 직원 주도 갈등예방 활동으로 조직혁신대상 ‘장려상’ 수상",
+      "summary": "한국장애인개발원, 직원 주도 갈등예방 활동으로 조직혁신대상 ‘장려상’ 수상",
+      "source": "한국장애인개발원 보도자료",
+      "date": "2026-12-01",
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431069&brdType=PRESS"
+    },
+    {
+      "id": "koddi-press-7431067",
+      "title": "개발원 충남센터, 최중증 발달장애인 돌봄 현장 경험·운영 과제 공유",
+      "summary": "개발원 충남센터, 최중증 발달장애인 돌봄 현장 경험·운영 과제 공유",
+      "source": "한국장애인개발원 보도자료",
+      "date": "2026-12-01",
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431067&brdType=PRESS"
+    },
+    {
+      "id": "koddi-press-7431065",
+      "title": "영유아 발달정보부터 장애아동 지원서비스까지 한곳에…장애아동지원센터 누리집 개통",
+      "summary": "영유아 발달정보부터 장애아동 지원서비스까지 한곳에…장애아동지원센터 누리집 개통",
+      "source": "한국장애인개발원 보도자료",
+      "date": "2026-12-01",
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431065&brdType=PRESS"
+    },
+    {
+      "id": "koddi-press-7431063",
+      "title": "공공기관 감사에 인공지능 활용 방안 모색…한국장애인개발원 등 5개 기관 협력",
+      "summary": "공공기관 감사에 인공지능 활용 방안 모색…한국장애인개발원 등 5개 기관 협력",
+      "source": "한국장애인개발원 보도자료",
+      "date": "2026-12-01",
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431063&brdType=PRESS"
+    },
+    {
+      "id": "koddi-press-7431061",
+      "title": "개발원 강원센터, 장애아통합어린이집과 영유아 조기개입 연계 강화",
+      "summary": "개발원 강원센터, 장애아통합어린이집과 영유아 조기개입 연계 강화",
+      "source": "한국장애인개발원 보도자료",
+      "date": "2026-12-01",
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431061&brdType=PRESS"
+    },
+    {
+      "id": "koddi-press-7431057",
+      "title": "개발원 충북센터, 정신건강·행동지원 교육으로 최중증 발달장애인 돌봄 전문성 높인다",
+      "summary": "개발원 충북센터, 정신건강·행동지원 교육으로 최중증 발달장애인 돌봄 전문성 높인다",
+      "source": "한국장애인개발원 보도자료",
+      "date": "2026-12-01",
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431057&brdType=PRESS"
+    },
+    {
+      "id": "koddi-press-7431055",
+      "title": "개발원 광주센터, 장애인 개인별지원계획에 평생과정설계 반영",
+      "summary": "개발원 광주센터, 장애인 개인별지원계획에 평생과정설계 반영",
+      "source": "한국장애인개발원 보도자료",
+      "date": "2026-12-01",
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431055&brdType=PRESS"
+    },
+    {
+      "id": "koddi-press-7431053",
+      "title": "개발원 경북센터, 발달장애인 긴급돌봄 종사자 소통·협력 지원",
+      "summary": "개발원 경북센터, 발달장애인 긴급돌봄 종사자 소통·협력 지원",
+      "source": "한국장애인개발원 보도자료",
+      "date": "2026-12-01",
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431053&brdType=PRESS"
     },
     {
       "id": "moel-notice-20261100999",
