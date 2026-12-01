@@ -8,6 +8,12 @@ const validDate = (s) => YMD.test(s) && !Number.isNaN(Date.parse(s)) && new Date
 const BAD_TITLE = ['우선채용', '우대']
 export const MAX_DROP = 0.5
 
+// 쉬운 요약(원문을 보고 쓴 글)에서 '…까지' 바로 앞의 접수 마감일. 없으면 ''.
+export const easyDeadline = (job) => {
+  const m = /(20\d{2})년\s*(\d{1,2})월\s*(\d{1,2})일\s*(?:\([^)]*\))?\s*(?:\d{1,2}:\d{2}\s*|(?:오전|오후|낮|밤)?\s*\d{1,2}시(?:\s*\d{1,2}분)?\s*)?까지/.exec(String(job?.easy?.['언제까지'] ?? ''))
+  return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : ''
+}
+
 export const validateJobs = (items, { today, rules = {}, copyExists } = {}) => {
   const fixes = []
   const errors = []
@@ -25,6 +31,18 @@ export const validateJobs = (items, { today, rules = {}, copyExists } = {}) => {
     if (j?.id) ids.add(j.id)
     cur.push(j)
   }
+  // 마감일 칸과 쉬운 요약의 마감일 대조(12-01 재발 방지). 날짜를 기계로 읽는 KEAD 는 요약이 더 이르면 요약 날짜로 바로잡고, 그 밖의 불일치는 경고만 남긴다.
+  const warnings = []
+  cur = cur.map((j) => {
+    const e = easyDeadline(j)
+    if (!validDate(e) || !validDate(j?.end) || e === j.end) return j
+    if (j.source === 'KEAD' && e < j.end) {
+      fixes.push(`마감일 바로잡음: ${j.id} (${j.end} → 쉬운 요약 ${e})`)
+      return { ...j, end: e }
+    }
+    warnings.push(`${j.id}: 마감일 ${j.end} 과 쉬운 요약 ${e} 이 다름`)
+    return j
+  })
   cur = cur.filter((j) => {
     if (validDate(j?.end) && j.end < today) {
       fixes.push(`마감 지남 제거: ${j.id} (${j.end})`)
@@ -80,7 +98,7 @@ export const validateJobs = (items, { today, rules = {}, copyExists } = {}) => {
     // 대기열에서 원문 근거로 확정된 공고(reviewed)는 제목에 '장애'가 없을 수 있으므로 이 검사에서 뺀다.
     if (t && !kead && !j.reviewed && j.mixed !== true && !t.includes('장애')) errors.push(`${tag}: 제목에 '장애' 없음`)
   }
-  return { items: cur, fixes, errors }
+  return { items: cur, fixes, errors, warnings }
 }
 
 // 복지: 가볍게 id/제목+기관 중복만 자동 제거, id·제목·url 누락은 오류.

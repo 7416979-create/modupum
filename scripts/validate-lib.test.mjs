@@ -107,3 +107,11 @@ test('급감 판정 보정: 마감 만료분을 뺀 기준으로 비교', async 
   assert.equal(isAbnormalDrop(28 - 8, 15), false)
   assert.equal(isAbnormalDrop(28 - 8, 8), true)
 })
+
+test('마감일 대조: KEAD 는 요약 날짜로 바로잡고, 그 밖은 경고만', () => {
+  const job = (id, source, end) => ({ id, source, title: `장애인 채용 ${id}`, org: id, end, url: `https://x.kr/${id}`, disabledOnly: true, easy: { 언제까지: '2026년 12월 5일(토) 17:00까지예요.' } })
+  const r = validateJobs([job('a', 'KEAD', '2027-01-01'), job('b', 'ALIO', '2026-12-09')], { today: '2026-12-01' })
+  assert.equal(r.items.find((j) => j.id === 'a').end, '2026-12-05')
+  assert.equal(r.items.find((j) => j.id === 'b').end, '2026-12-09')
+  assert.equal(r.warnings.length, 1)
+})

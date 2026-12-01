@@ -18,6 +18,8 @@ for (const [name, fn] of [
   const data = JSON.parse(await readFile(url, 'utf8'))
   const r = fn(data.items)
   for (const f of r.fixes) console.log(`[검수:${name}] 자동 정리 - ${f}`)
+  // GitHub Actions 화면에 경고로 보이게 한다(배포는 계속).
+  for (const w of r.warnings ?? []) console.log(`::warning title=마감일 불일치::${w}`)
   for (const e of r.errors) console.error(`[검수:${name}] 오류 - ${e}`)
   if (fix && r.fixes.length) await writeFile(url, `${JSON.stringify({ ...data, items: r.items }, null, 2)}\n`)
   console.log(`[검수:${name}] ${data.items.length}건 → ${r.items.length}건, 오류 ${r.errors.length}건`)

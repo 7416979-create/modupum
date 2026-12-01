@@ -181,9 +181,13 @@ export const buildJob = (row, lines, rules, attach = null) => {
   const s = lines.length ? summarize(lines) : { hires: null, summary: null }
   const listEnd = row.end
   const bodyEnd = lines.length ? bodyEndDate(lines, listEnd) : ''
-  const end = bodyEnd || listEnd
+  // 본문 날짜가 목록보다 3일 넘게 뒤면 임용·발표일 같은 다른 날짜를 읽었을 수 있어 목록 날짜를 쓴다(12-01 재발 방지).
+  const suspect = Boolean(bodyEnd && listEnd) && Date.parse(bodyEnd) - Date.parse(listEnd) > 3 * 86400000
+  const end = suspect ? listEnd : bodyEnd || listEnd
   const notes = []
-  if (bodyEnd && listEnd && bodyEnd !== listEnd) {
+  if (suspect) {
+    notes.push(`접수 마감일이 목록(${listEnd})과 본문(${bodyEnd})에서 다릅니다. 목록 기준으로 표시했으니 원문에서 꼭 확인하세요.`)
+  } else if (bodyEnd && listEnd && bodyEnd !== listEnd) {
     notes.push(`접수 마감일이 목록(${listEnd})과 본문(${bodyEnd})에서 다릅니다. 본문 기준으로 표시했으니 원문에서 꼭 확인하세요.`)
   } else if (!bodyEnd && lines.length) {
     notes.push('본문에서 접수 마감일을 확인하지 못해 목록의 마감일을 표시했습니다. 원문에서 확인하세요.')
