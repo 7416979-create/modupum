@@ -132,3 +132,10 @@ test('전용 공고는 근거 한 줄(disabledEvidence)을 갖고, 전용이 아
   assert.equal(t.disabledEvidence, '[강원] 장애인 제한경쟁 채용')
   assert.ok(buildJob({ ...a, title: `[강원] 장애인 제한경쟁 ${'가'.repeat(80)}` }, [], rules).disabledEvidence.length <= 60)
 })
+
+test('두 자리 연도와 임용일: 접수 마감일만 고른다', () => {
+  const a = '접수기간 : 26.10.30.(금)~26.11.16.(월) 09:00까지'
+  const b = '10. 전형절차: 원서접수(~11.16.) - 면접전형(12.1) - 합격발표(12.4) - 임용(2027.1.1.)'
+  assert.equal(bodyEndDate([a, b], '2026-11-16'), '2026-11-16')
+  assert.equal(bodyEndDate([b], '2026-11-16'), '2026-11-16')
+})

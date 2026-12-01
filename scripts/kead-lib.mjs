@@ -80,8 +80,8 @@ const afterLabel = (line, re) => {
 // 날짜를 YYYY-MM-DD 로. '2026. 11. 5.' '2026-11-05' '2026.11.5' 형태. 연도가 없으면 기준 연도를 쓴다.
 const datesIn = (s, fallbackYear) => {
   const out = []
-  for (const m of s.matchAll(/(?:(20\d{2})\s*[.\-/년]\s*)?(\d{1,2})\s*[.\-/월]\s*(\d{1,2})\s*(?:[.일]|\b)/g)) {
-    const y = m[1] ? Number(m[1]) : fallbackYear
+  for (const m of s.matchAll(/(?:\b(20\d{2}|2\d(?=\s*\.\s*\d{1,2}\s*\.\s*\d{1,2}))\s*[.\-/년]\s*)?(\d{1,2})\s*[.\-/월]\s*(\d{1,2})\s*(?:[.일]|\b)/g)) {
+    const y = m[1] ? Number(m[1].length === 2 ? `20${m[1]}` : m[1]) : fallbackYear
     const mo = Number(m[2])
     const d = Number(m[3])
     if (!y || mo < 1 || mo > 12 || d < 1 || d > 31) continue
@@ -94,10 +94,15 @@ const datesIn = (s, fallbackYear) => {
 export const bodyEndDate = (lines, listEnd) => {
   const fy = Number((listEnd || '').slice(0, 4)) || new Date().getFullYear()
   for (const l of lines) {
-    if (!/(모집|접수|지원|공고|신청)\s*기간|접수\s*마감|원서\s*접수/.test(l)) continue
-    const part = l.includes('~') ? l.slice(l.lastIndexOf('~') + 1) : l
-    const ds = datesIn(part, fy).filter((d) => ymd.test(d) && !Number.isNaN(Date.parse(d)) && new Date(d).toISOString().slice(0, 10) === d)
-    if (ds.length) return ds[ds.length - 1]
+    const key = /(모집|접수|지원|공고|신청)\s*기간|접수\s*마감|원서\s*접수/.exec(l)
+    if (!key) continue
+    // 접수 표현 뒤에서, 면접·발표·임용 같은 다음 단계 앞까지만 본다(12-01, 임용일을 마감일로 고른 오류).
+    const span = l.slice(key.index).split(/면접|합격|발표|임용|계약/)[0]
+    const valid = (s) => datesIn(s, fy).filter((d) => ymd.test(d) && !Number.isNaN(Date.parse(d)) && new Date(d).toISOString().slice(0, 10) === d)
+    const parts = span.split('~')
+    // '~' 가 있으면 그 뒤에 처음 나오는 날짜, 없으면 마지막 날짜.
+    const end = parts.length > 1 ? parts.slice(1).map((p) => valid(p)[0]).find(Boolean) : valid(span).pop()
+    if (end) return end
   }
   return ''
 }
