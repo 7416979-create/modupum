@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-02 10:44",
+  "updatedAt": "2026-12-02 12:44",
   "items": [
     {
       "id": "307217",
@@ -119,7 +119,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-02 10:43",
+      "copiedAt": "2026-12-02 12:43",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 3일(목) 17:00까지 (마감 날은 17:00까지만 받아요)",
@@ -160,7 +160,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-02 10:43",
+      "copiedAt": "2026-12-02 12:43",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 3일(목) 18:00까지 (마감 날은 18:00까지 도착분만 받아요)",
@@ -237,7 +237,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-02 10:43",
+      "copiedAt": "2026-12-02 12:43",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 4일(금) 17:00까지 (마감 날은 17:00까지 도착분에 한함)",
@@ -273,7 +273,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-02 10:43",
+      "copiedAt": "2026-12-02 12:43",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 4일(금)까지예요. 등기우편은 우체국 소인이 12월 4일(금)까지 찍히면 유효해요.",
@@ -315,7 +315,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-02 10:43",
+      "copiedAt": "2026-12-02 12:43",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 4일(금) 18:00까지",
@@ -576,7 +576,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-02 10:43"
+      "copiedAt": "2026-12-02 12:43"
     },
     {
       "id": "307234",
@@ -621,7 +621,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-02 10:43",
+      "copiedAt": "2026-12-02 12:43",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 10일(목)까지 (접수 시간은 평일 09:00~18:00)",
@@ -802,7 +802,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-02 10:43",
+      "copiedAt": "2026-12-02 12:43",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 11일(금) 18:00까지",
@@ -953,7 +953,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-02 10:43",
+      "copiedAt": "2026-12-02 12:43",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 14일까지예요. 접수는 2026년 11월 30일부터 받아요.",
@@ -1049,6 +1049,71 @@
       }
     },
     {
+      "id": "gojobs-401062",
+      "title": "2026년 제4차 한국소방산업기술원 기간제 근로자 채용 공고(사무행정, 재무회계, 시험인증, 사무지원(장애인_용인), 상담지원(장애인), 사무지원(장애인_음성)",
+      "org": "한국소방산업기술원",
+      "region": "",
+      "hires": null,
+      "start": "2026-12-02",
+      "end": "2026-12-16",
+      "url": "https://modupum.kr/gojobs/401062/",
+      "disabledOnly": true,
+      "orgType": "공공기관",
+      "source": "나라일터",
+      "copiedAt": "2026-12-02 12:43"
+    },
+    {
+      "id": "kead-217990",
+      "title": "[경기지역본부][장애인 제한경쟁] 차세대융합기술연구원 직원 채용 공고(청년인턴, ~12.16. 14시까지)",
+      "org": "한국장애인고용공단",
+      "region": "경기도 수원시",
+      "hires": 1,
+      "start": "2026-12-02",
+      "end": "2026-12-16",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=217990&menuId=MENU2201",
+      "disabledOnly": true,
+      "disabledEvidence": "[장애인 제한경쟁]",
+      "orgType": "공공기관",
+      "source": "KEAD",
+      "sourceLabel": "한국장애인고용공단(KEAD)",
+      "summary": {
+        "채용인원": "1명",
+        "고용형태": "기간제",
+        "접수방법": "★",
+        "장애인관련": [
+          "<차세대융합기술연구원 장애인 근로자 채용 공고_청년인턴>",
+          "[장애인 제한경쟁]",
+          "19세 이상 39세 이하의 장애인 청년"
+        ]
+      },
+      "notes": []
+    },
+    {
+      "id": "kead-217989",
+      "title": "[경기지역본부][장애인 제한경쟁] 차세대융합기술연구원 직원 채용 공고(미화, 보안, ~12.16. 14시까지)",
+      "org": "한국장애인고용공단",
+      "region": "경기도 수원시",
+      "hires": null,
+      "start": "2026-12-02",
+      "end": "2026-12-16",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=217989&menuId=MENU2201",
+      "disabledOnly": true,
+      "disabledEvidence": "[장애인 제한경쟁]",
+      "orgType": "공공기관",
+      "source": "KEAD",
+      "sourceLabel": "한국장애인고용공단(KEAD)",
+      "summary": {
+        "채용인원": "분야별 각 1명",
+        "고용형태": "공무직",
+        "접수방법": "★",
+        "장애인관련": [
+          "<차세대융합기술연구원 장애인 근로자 채용 공고_미화, 보안>",
+          "[장애인 제한경쟁]"
+        ]
+      },
+      "notes": []
+    },
+    {
       "id": "302097",
       "title": "2026년 하반기 체험형 청년인턴(장애인 전형) 모집",
       "org": "대한무역투자진흥공사",
@@ -1078,5 +1143,5 @@
       }
     }
   ],
-  "keadCheckedAt": "2026-12-02 10:44"
+  "keadCheckedAt": "2026-12-02 12:44"
 }
