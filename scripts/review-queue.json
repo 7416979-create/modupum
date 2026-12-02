@@ -303,6 +303,17 @@
       "source": "KEAD",
       "status": "pending",
       "addedAt": "2026-12-01T16:47:45.802Z"
+    },
+    {
+      "id": "307678",
+      "title": "한국한의약진흥원 2026년도 제4차 채용(육아휴직대체 계약직 및 사회형평적(장애인)청년인턴)",
+      "org": "한국한의약진흥원",
+      "url": " https://nikom.recruiter.co.kr/career/jobs/136221",
+      "end": "2026-12-16",
+      "source": "",
+      "status": "ai-ambiguous",
+      "reason": "애매는 대기열",
+      "addedAt": "2026-12-02T05:32:09.616Z"
     }
   ]
 }
