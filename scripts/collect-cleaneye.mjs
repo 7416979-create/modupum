@@ -7,6 +7,7 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { loadHideIds, filterHidden } from './ai-review-lib.mjs'
 import { loadHolidays, jobCollectDecision, isForced } from './workday-lib.mjs'
+import { writeCopy, cleanupCopies, copyUrl, COPY_DIR } from './cleaneye-copy-lib.mjs'
 import {
   BASE, LIST_PATH, CODE_PATH, CLEANEYE_SOURCE,
   listForm, codeForm, parseList, codeMapOf, detailOf, codesOf, viewUrl, isCandidateTitle, buildCleaneyeJob, mergeCleaneye,
@@ -23,6 +24,9 @@ const rules = JSON.parse(await readFile(new URL('./keywords.json', import.meta.u
 const kstNow = new Date(Date.now() + 9 * 3600 * 1000)
 const today = kstNow.toISOString().slice(0, 10)
 const jobsUrl = new URL('../public/data/jobs.json', import.meta.url)
+const COPY_ROOT = new URL(`../public/${COPY_DIR}/`, import.meta.url) // 공고 사본(마감 후 자동 삭제)
+let copied = 0
+let copyable = 0
 
 const baseHeaders = { 'User-Agent': UA, Referer: `${BASE}/user/ypRecruitment.do`, 'X-Requested-With': 'XMLHttpRequest' }
 
@@ -80,6 +84,10 @@ async function main() {
   const existing = Array.isArray(data.items) ? data.items : []
   const known = new Map(existing.filter((j) => j?.source === CLEANEYE_SOURCE).map((j) => [j.id, j]))
 
+  if (!DRY_OUT) {
+    const removed = await cleanupCopies(COPY_ROOT, today)
+    if (removed.length) console.log(`클린아이 사본: 마감 지난 ${removed.length}건 삭제`)
+  }
   const { rows, total } = await fetchAllRows()
   if (rows.length === 0) throw new Error('목록에서 공고를 읽지 못했습니다(화면 구조가 바뀌었을 수 있음)')
   const live = rows.filter((r) => r.end >= today)
@@ -103,9 +111,10 @@ async function main() {
     detail += 1
     let d = {}
     let codes = {}
+    let html = ''
     try {
       const res = await fetchRetry(viewUrl(row))
-      const html = await res.text()
+      html = await res.text()
       d = detailOf(html)
       codes = codesOf(html)
     } catch (e) {
@@ -113,13 +122,28 @@ async function main() {
     }
     await sleep(WAIT)
     if (!names) names = await fetchNames()
-    built.push(buildCleaneyeJob(row, { detail: d, codes, names: names ?? {} }, rules))
+    const job = buildCleaneyeJob(row, { detail: d, codes, names: names ?? {} }, rules)
+    // 사본: 상세를 읽은 공고는 사본을 만들고 사본 주소를 url 로 쓴다(원문 주소는 originalUrl). 드라이런·쓰기 실패 시 원문 주소를 그대로 쓴다.
+    job.originalUrl = viewUrl(row)
+    if (html && job.disabledOnly && !DRY_OUT) {
+      try {
+        await writeCopy(COPY_ROOT, job, html)
+        job.url = copyUrl(job.id)
+        copied += 1
+      } catch (e) {
+        console.error(`클린아이 ${row.id}: 사본 저장 실패(원문 주소 사용): ${e.message}`)
+      }
+    } else if (html && job.disabledOnly) {
+      copyable += 1
+    }
+    built.push(job)
   }
   if (skipped) console.log(`클린아이: 상세 상한(${MAX_DETAIL}건) 때문에 ${skipped}건은 다음 실행에서 읽습니다`)
 
   const shown = built.filter((j) => j.disabledOnly === true && j.end >= today)
   const r = mergeCleaneye(existing, built, today)
   console.log(`클린아이: 상세 조회 ${detail}건 → 장애인 전용 ${shown.length}건 → 기존 공고와 중복 ${r.duplicates}건 제외 → 새로 추가 ${r.added}건`)
+  console.log(DRY_OUT ? `클린아이 사본 가능(드라이런, 저장 안 함): ${copyable}건` : `클린아이 사본 저장: ${copied}건`)
 
   if (DRY_OUT) {
     const out = { sample: false, updatedAt: kstNow.toISOString().slice(0, 16).replace('T', ' '), items: r.items }
