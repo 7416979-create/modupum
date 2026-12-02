@@ -8,9 +8,11 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { loadHideIds, filterHidden } from './ai-review-lib.mjs'
 import { loadHolidays, jobCollectDecision, isForced } from './workday-lib.mjs'
 import { writeCopy, cleanupCopies, copyUrl, COPY_DIR } from './cleaneye-copy-lib.mjs'
+import { enqueueSave } from './review-lib.mjs'
+import { normOrg, normTitle } from './dedupe-lib.mjs'
 import {
   BASE, LIST_PATH, CODE_PATH, CLEANEYE_SOURCE,
-  listForm, codeForm, parseList, codeMapOf, detailOf, codesOf, viewUrl, isCandidateTitle, buildCleaneyeJob, mergeCleaneye,
+  listForm, codeForm, parseList, codeMapOf, detailOf, codesOf, viewUrl, isCandidateTitle, classifyTitle, buildCleaneyeJob, mergeCleaneye,
 } from './cleaneye-lib.mjs'
 
 const UA = 'modupum-bot (+https://modupum.kr)'
@@ -98,7 +100,13 @@ async function main() {
   let detail = 0
   let skipped = 0
   let names = null
+  const mixed = []
   for (const row of candidates) {
+    // 혼합 후보(제목 애매): 상세를 읽지 않고 판정 대기열로 보낸다. 판정 전에는 노출하지 않는다.
+    if (classifyTitle(row.title, rules) === 'mixed') {
+      mixed.push({ id: row.id, title: row.title, org: row.org, url: viewUrl(row), start: row.start, end: row.end, source: CLEANEYE_SOURCE, disabledOnly: false })
+      continue
+    }
     const prev = known.get(row.id)
     if (prev && prev.end >= today) {
       built.push(prev)
@@ -139,6 +147,18 @@ async function main() {
     built.push(job)
   }
   if (skipped) console.log(`클린아이: 상세 상한(${MAX_DETAIL}건) 때문에 ${skipped}건은 다음 실행에서 읽습니다`)
+  // 혼합 후보 중복: 같은 기관·정규화 제목·마감일이 이미 jobs.json 에 있으면 대기열에 넣지 않는다.
+  const mixedDup = mixed.filter((m) => existing.some((e) => e?.source !== CLEANEYE_SOURCE && normOrg(e.org) === normOrg(m.org) && normTitle(e.title) === normTitle(m.title) && e.end === m.end))
+  const mixedNew = mixed.filter((m) => !mixedDup.includes(m))
+  if (!DRY_OUT && mixedNew.length) {
+    try {
+      const queued = await enqueueSave(mixedNew, today, rules)
+      console.log(`클린아이 혼합 후보: 판정 대기열에 ${queued}건 추가(노출 안 함)`)
+    } catch (e) {
+      console.error(`클린아이 대기열 기록 실패(무시하고 계속): ${e.message}`)
+    }
+  }
+  console.log(`클린아이 혼합 후보: ${mixed.length}건(기존과 중복 ${mixedDup.length}건 제외, 대기열 대상 ${mixedNew.length}건)`)
 
   const shown = built.filter((j) => j.disabledOnly === true && j.end >= today)
   const r = mergeCleaneye(existing, built, today)

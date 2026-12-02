@@ -124,3 +124,28 @@ test('dedupeJobs 는 같은 공고가 나라일터와 클린아이에 있으면 
   assert.equal(r.items.length, 1)
   assert.equal(r.items[0].id, 'a')
 })
+
+import { classifyTitle } from './cleaneye-lib.mjs'
+
+test('제목 분류: 장애인 전용 표현·일자리 계약 유형은 전용, 슬래시·괄호 표기는 혼합 후보, 장애인 시설 직무는 제외', () => {
+  const c = (t) => classifyTitle(t, rules)
+  // 전용
+  assert.equal(c('경기연구원 성과확산부 계약직 행정원 모집 (육아휴직대체/장애인 제한)'), 'disabled')
+  assert.equal(c('2027년 경기도의료원 장애인일자리(일반형 전일제) 사업 참여자 모집공고'), 'disabled')
+  assert.equal(c('경기테크노파크 장애인 청년인턴(체험형) 채용 공고'), 'disabled')
+  assert.equal(c('구미전자정보기술원 장애인 계약직 직원채용공고'), 'disabled')
+  // 혼합 후보(판정 대기열)
+  assert.equal(c('화성시인재육성재단 2026년 제12차 직원 공개채용(도서관실무/장애인)'), 'mixed')
+  assert.equal(c('화성시인재육성재단 2026년 제12차 직원 공개채용(행정실무사/장애인)'), 'mixed')
+  assert.equal(c('(재)부산문화회관 2026년 제8차 직원(기간제:비정규직,단기목적성,장애인) 채용 공고'), 'mixed')
+  assert.equal(c('2027년 제1회 송도공원사업단 기간제근로자(일반, 장애) 채용 공고'), 'mixed')
+  assert.equal(c('대구도시개발공사 장애인 배드민턴 선수 채용공고'), 'disabled') // 12-02 대표님: 선수 공고도 노출(기관별로 각각)
+  // 제외
+  assert.equal(c('(재)진주시복지재단 수탁운영시설 진주시장애인종합복지관 사회복지사(정규직) 채용 공고'), 'skip')
+  assert.equal(c('양산시장애인복지관 사회복지사(기간제근로자) 채용 공고'), 'skip')
+  assert.equal(c('양산시장애인주간이용시설 기간제근로자(3급,4급) 공개경쟁 채용 공고'), 'skip')
+  assert.equal(c('대구광역시행복진흥사회서비스원 2027년 장애인체육선수 채용 공고'), 'disabled') // 12-02 대표님: 장애인 선수 채용 공고도 노출
+  // 우대·장애 표기 없음
+  assert.equal(c('2026년 장애인 우대 채용 공고'), 'skip')
+  assert.equal(c('2026년 제3차 직원 공개채용 공고'), 'none')
+})

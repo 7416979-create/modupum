@@ -110,8 +110,21 @@ export const isDisabledTitle = (title, rules) => {
   return Boolean(findDedicated(title))
 }
 
-// 제목 후보: 장애 표기가 있는 공고만 상세를 읽는다(상세 조회 수를 줄이기 위해).
-export const isCandidateTitle = (title, rules) => /장애/.test(title) && isDisabledTitle(title, rules)
+// 제목 기준 분류. none: 장애 표기 없음 / skip: 우대·합격 글, 장애인 시설·직무(복지관 사회복지사, 장애인체육 선수 등) /
+// disabled: 장애인 대상이 제목에 드러남(제한·전용·구분·전형, 장애인 계약직·청년인턴·일자리 등) / mixed: 애매함(슬래시·괄호 표기, 장애인 단독 표기 등) → 판정 대기열로 보내고 노출 안 함.
+const DISABLED_EXTRA = /장애인\s*(계약직|청년인턴|일자리|무기계약|체험형|공무직)|장애인\s*(체육\s*)?([가-힣]+\s*)?선수/
+const FACILITY_JOB = /장애인\s*(복지관|종합복지관|체육|복지시설|거주시설|직업재활시설|주간이용시설|시설)/
+export const classifyTitle = (title, rules) => {
+  const t = String(title ?? '')
+  if (!/장애/.test(t)) return 'none'
+  if (!titleOk(t)) return 'skip'
+  if (isDisabledTitle(t, rules) || DISABLED_EXTRA.test(t)) return 'disabled'
+  if (FACILITY_JOB.test(t)) return 'skip'
+  return 'mixed'
+}
+
+// 제목 후보: 장애 표기가 있고 제외가 아닌 공고(전용 또는 혼합 후보). 상세는 전용 후보에만 읽는다.
+export const isCandidateTitle = (title, rules) => ['disabled', 'mixed'].includes(classifyTitle(title, rules))
 
 // 근무지 이름('충청북도 청주시 …') → 시·도 + 시·군·구
 export const regionOf = (workPlace) => String(workPlace ?? '').split(' ').filter(Boolean).slice(0, 2).join(' ').slice(0, 30)
@@ -124,7 +137,7 @@ export const hiresOf = (text) => {
 
 // 공고 1건을 jobs.json 스키마로 만든다. detail(dt/dd 값), codes(코드값), names(코드표 {근무지, 보수, 채용구분}) 는 없어도 된다.
 export const buildCleaneyeJob = (row, { detail = {}, codes = {}, names = {} } = {}, rules) => {
-  const disabledOnly = isDisabledTitle(row.title, rules)
+  const disabledOnly = classifyTitle(row.title, rules) === 'disabled'
   const hit = disabledOnly ? findDedicated(row.title) : null
   return {
     id: row.id,
