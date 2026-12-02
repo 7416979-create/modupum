@@ -1,0 +1,126 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { listForm, codeForm, viewUrl, parseList, codeMapOf, detailOf, codesOf, isDisabledTitle, isCandidateTitle, regionOf, hiresOf, buildCleaneyeJob, mergeCleaneye, OPEN_STATUS, CLEANEYE_SOURCE } from './cleaneye-lib.mjs'
+import { dedupeJobs } from './dedupe-lib.mjs'
+
+const rules = JSON.parse(readFileSync(new URL('./keywords.json', import.meta.url), 'utf8'))
+
+const listJson = {
+  cnt: 2,
+  list: [
+    { status: '709001', empyear: '2026', ypEntId: 'B000064', entSeq: '000026', entName: '청주시문화산업진흥재단', entTitle: '2027년도 (재)청주시문화산업진흥재단 제1차 직원(기간제근로자) 공개채용 공고(뮤지엄숍, 카페C)', employGb: '703003', pubDate: '2026-12-02', pubEndDate: '2026-12-10' },
+    { status: '709001', empyear: '2026', ypEntId: 'B000070', entSeq: '000011', entName: '', entTitle: '', pubDate: '2026-12-02', pubEndDate: '2026-12-10' },
+  ],
+}
+
+const detailHtml = (fields) =>
+  `<div class="detail_inner">${Object.entries(fields).map(([k, v]) => `<dl>\n<dt>${k}</dt>\n<dd id="x">${v}</dd>\n</dl>`).join('\n')}</div>`
+
+test('목록 조건은 모집 중(709001)과 쪽 번호를 보낸다', () => {
+  const form = listForm(3)
+  assert.equal(form.get('status'), OPEN_STATUS)
+  assert.equal(form.get('pageIndex'), '3')
+  assert.equal(codeForm('P000005').get('dtlCd'), 'P000005')
+})
+
+test('목록 응답을 행으로 바꾸고 제목·마감일이 없는 행은 버린다', () => {
+  const rows = parseList(listJson)
+  assert.equal(rows.length, 1)
+  assert.equal(rows[0].id, 'cleaneye-2026-B000064-000026')
+  assert.equal(rows[0].org, '청주시문화산업진흥재단')
+  assert.equal(rows[0].end, '2026-12-10')
+  assert.equal(parseList({ list: [{ ...listJson.list[0], pubEndDate: '' }] }).length, 0)
+  assert.equal(parseList({ list: [{ ...listJson.list[0], empyear: '2024', pubEndDate: '2400-03-19' }] }).length, 0, '마감 연도 오타는 거른다')
+})
+
+test('원문 링크는 상세 화면 주소(GET)다', () => {
+  const row = parseList(listJson)[0]
+  assert.equal(viewUrl(row), 'https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=B000064&entSeq=000026')
+})
+
+test('상세 화면의 dt/dd 글과 스크립트 코드값을 읽는다', () => {
+  const html = detailHtml({ 채용인원: '2명', 우대사항: '장애인 우대', '접수기간 ': '2026-12-02 ~ 2026-12-10' }) +
+    "<script>var workPlace = '704011';\nvar yearincome = '706007';\nvar employGb = '703003';</script>"
+  const d = detailOf(html)
+  assert.equal(hiresOf(d.채용인원), 2)
+  assert.equal(d.우대사항, '장애인 우대')
+  assert.deepEqual(codesOf(html), { workPlace: '704011', yearincome: '706007', employGb: '703003' })
+  assert.equal(codeMapOf([{ code: '704011', codenm: '충청북도 청주시' }])['704011'], '충청북도 청주시')
+  assert.equal(codeMapOf({ data: [{ code: '704009', codenm: '경기도' }] })['704009'], '경기도')
+  assert.equal(regionOf('충청북도 청주시 청원구 상당로 314'), '충청북도 청주시')
+})
+
+test('제목에 장애인 전용 표현이 있으면 전용으로 본다', () => {
+  assert.equal(isDisabledTitle('[한국수자원공사] 사회형평적 인재 채용 공고(장애인 제한채용)', rules), true)
+  assert.equal(isDisabledTitle('2026년 장애인 구분모집 직원 공고', rules), true)
+  assert.equal(isDisabledTitle('장애인만 지원 가능한 기간제 채용', rules), true)
+})
+
+test('우대·가점 문구만 있는 제목, 장애 표기가 없는 제목, 포함(여러 직종) 제목은 전용으로 보지 않는다', () => {
+  assert.equal(isDisabledTitle('2026년 장애인 우대 채용 공고', rules), false)
+  assert.equal(isDisabledTitle('2026년 제3차 직원 공개채용 공고', rules), false)
+  assert.equal(isDisabledTitle('2026년 장애인 제한 채용(사무, 시설 포함)', rules), false)
+  assert.equal(isCandidateTitle('2026년 장애인 우대 채용 공고', rules), false)
+  assert.equal(isCandidateTitle('2026년 장애인 제한채용 공고', rules), true)
+})
+
+test('공고 객체: 제목 기준 전용이면 노출, 표시 정보(근무지·보수·인원)는 코드표로 채운다', () => {
+  const row = { id: 'cleaneye-2026-A-1', empyear: '2026', ypEntId: 'A', entSeq: '1', org: '화성시인재육성재단', title: '화성시인재육성재단 장애인 제한채용 공고', start: '2026-12-01', end: '2026-12-09' }
+  const job = buildCleaneyeJob(row, {
+    detail: { 채용인원: '3명' },
+    codes: { workPlace: '704011', yearincome: '706007' },
+    names: { workPlace: { 704011: '경기도 화성시 봉담읍' }, yearincome: { 706007: '2200만원 이상' } },
+  }, rules)
+  assert.equal(job.disabledOnly, true)
+  assert.equal(job.source, CLEANEYE_SOURCE)
+  assert.equal(job.region, '경기도 화성시')
+  assert.equal(job.hires, 3)
+  assert.equal(job.pay, '2200만원 이상')
+  assert.equal(job.url, 'https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=A&entSeq=1')
+})
+
+test('상세 없이도 목록 정보만으로 공고를 만든다(표시 항목만 빈 값)', () => {
+  const row = { id: 'cleaneye-2026-A-9', empyear: '2026', ypEntId: 'A', entSeq: '9', org: '기관', title: '기관 장애인 제한 채용', start: '', end: '2026-12-09' }
+  const job = buildCleaneyeJob(row, {}, rules)
+  assert.equal(job.disabledOnly, true)
+  assert.equal(job.region, '')
+  assert.equal(job.hires, null)
+})
+
+test('합치기: 나라일터·공공데이터에 같은 공고가 있으면 이미 있는 쪽을 남기고, 같은 기관·마감이어도 제목이 다르면 둘 다 남긴다', () => {
+  const today = '2026-12-02'
+  const existing = [
+    { id: 'gojobs-1', title: '[화성시인재육성재단] 장애인 제한 직원 채용 공고', org: '화성시인재육성재단', end: '2026-12-09', source: '나라일터', disabledOnly: true, url: 'https://x/copy/1' },
+  ]
+  const clean = [
+    { id: 'cleaneye-a', title: '[화성시인재육성재단] 장애인 제한 직원 채용 공고', org: '화성시인재육성재단', end: '2026-12-09', source: CLEANEYE_SOURCE, disabledOnly: true, url: 'https://job.cleaneye.go.kr/a' },
+    { id: 'cleaneye-b', title: '아산시시설관리공단 장애인 제한 (휴직대체-행정)', org: '아산시시설관리공단', end: '2026-12-14', source: CLEANEYE_SOURCE, disabledOnly: true, url: 'https://job.cleaneye.go.kr/b' },
+    { id: 'cleaneye-c', title: '아산시시설관리공단 장애인 제한 (휴직대체-시설관리)', org: '아산시시설관리공단', end: '2026-12-14', source: CLEANEYE_SOURCE, disabledOnly: true, url: 'https://job.cleaneye.go.kr/c' },
+    { id: 'cleaneye-d', title: '마감된 장애인 제한 공고', org: '기관', end: '2026-11-01', source: CLEANEYE_SOURCE, disabledOnly: true, url: 'https://job.cleaneye.go.kr/d' },
+    { id: 'cleaneye-e', title: '일반 공고', org: '기관', end: '2026-12-20', source: CLEANEYE_SOURCE, disabledOnly: false, url: 'https://job.cleaneye.go.kr/e' },
+  ]
+  const r = mergeCleaneye(existing, clean, today)
+  const ids = r.items.map((j) => j.id)
+  assert.ok(ids.includes('gojobs-1'))
+  assert.equal(ids.includes('cleaneye-a'), false, '나라일터와 같은 공고는 뺀다')
+  assert.ok(ids.includes('cleaneye-b') && ids.includes('cleaneye-c'), '제목이 다르면 둘 다 남긴다')
+  assert.equal(ids.includes('cleaneye-d'), false, '마감 지난 공고는 뺀다')
+  assert.equal(ids.includes('cleaneye-e'), false, '전용이 아니면 뺀다')
+  assert.equal(r.added, 2)
+})
+
+test('합치기: 이전 클린아이 분은 지우고 새 목록으로 바꾼다', () => {
+  const existing = [{ id: 'cleaneye-old', title: '옛 공고', org: '기관', end: '2026-12-09', source: CLEANEYE_SOURCE, disabledOnly: true, url: 'u' }]
+  const r = mergeCleaneye(existing, [], '2026-12-02')
+  assert.equal(r.items.length, 0)
+})
+
+test('dedupeJobs 는 같은 공고가 나라일터와 클린아이에 있으면 API·먼저 있던 쪽을 하나로 남긴다', () => {
+  const r = dedupeJobs([
+    { id: 'a', title: '[한국소방산업기술원] 장애인 제한 채용 공고', org: '한국소방산업기술원', end: '2026-12-09', url: 'https://x/1' },
+    { id: 'b', title: '한국소방산업기술원 장애인 제한 채용', org: '한국소방산업기술원', end: '2026-12-09', url: 'https://x/2', source: CLEANEYE_SOURCE },
+  ])
+  assert.equal(r.items.length, 1)
+  assert.equal(r.items[0].id, 'a')
+})
