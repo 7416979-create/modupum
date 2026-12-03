@@ -22,16 +22,6 @@
       "addedAt": "2026-10-29T23:53:59.017Z"
     },
     {
-      "id": "kead-217670",
-      "title": "[대전지역본부] 한국청소년정책연구원 행정원(정보보안 및 정보시스템 운영)",
-      "org": "한국장애인고용공단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=217670&menuId=MENU2201",
-      "end": "2026-12-02",
-      "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-11-17T08:37:58.449Z"
-    },
-    {
       "id": "307297",
       "title": "2027년 세종학당재단 상반기 체험형 청년인턴 채용 공고",
       "org": "세종학당재단",
@@ -314,6 +304,36 @@
       "status": "ai-ambiguous",
       "reason": "애매는 대기열",
       "addedAt": "2026-12-02T05:32:09.616Z"
+    },
+    {
+      "id": "kead-218031",
+      "title": "[t서울북부지사] 서울의료원 기간제근로자 3명 모집(~12.11 16시).",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218031&menuId=MENU2201",
+      "end": "2026-12-11",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-03T02:30:22.278Z"
+    },
+    {
+      "id": "kead-218027",
+      "title": "[서울북부지사] 서울특별시북부병원 의무보조원(B) 계약직 1명 모집(~12.13. 14시)",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218027&menuId=MENU2201",
+      "end": "2026-12-13",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-03T02:30:22.278Z"
+    },
+    {
+      "id": "kead-218020",
+      "title": "[경기동부지사] 88관광개발 골프장 내 세탁업무 1명 모집(~12.15)",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218020&menuId=MENU2201",
+      "end": "2026-12-15",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-03T02:30:22.278Z"
     }
   ]
 }

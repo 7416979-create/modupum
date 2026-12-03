@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "items": [
     {
       "id": "mohw-1492758",
@@ -9,6 +9,22 @@
       "source": "보건복지부 보도자료",
       "date": "2026-12-02",
       "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492758"
+    },
+    {
+      "id": "mohw-notice-1492765",
+      "title": "보건복지부 장애인자립기반과 파견근무자 모집 공고",
+      "summary": "보건복지부 장애인자립기반과 파견근무자 모집 공고",
+      "source": "보건복지부 공고",
+      "date": "2026-12-02",
+      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492765"
+    },
+    {
+      "id": "seoul-welfare-585103",
+      "title": "(추천명단)(#인천)'송도 대광로제비앙 모아엘가' 서울시 장애인 특별공급 기관추천 명단",
+      "summary": "(추천명단)(#인천)'송도 대광로제비앙 모아엘가' 서울시 장애인 특별공급 기관추천 명단",
+      "source": "서울시 복지 소식",
+      "date": "2026-12-02",
+      "url": "https://news.seoul.go.kr/welfare/archives/585103"
     },
     {
       "id": "mohw-1492740",
