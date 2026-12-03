@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-03 13:24",
+  "updatedAt": "2026-12-03 19:49",
   "items": [
     {
       "id": "307217",
@@ -119,7 +119,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-03 13:23",
+      "copiedAt": "2026-12-03 19:48",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 3일(목) 17:00까지 (마감 날은 17:00까지만 받아요)",
@@ -160,7 +160,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-03 13:23",
+      "copiedAt": "2026-12-03 19:48",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 3일(목) 18:00까지 (마감 날은 18:00까지 도착분만 받아요)",
@@ -237,7 +237,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-03 13:23",
+      "copiedAt": "2026-12-03 19:48",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 4일(금) 17:00까지 (마감 날은 17:00까지 도착분에 한함)",
@@ -273,7 +273,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-03 13:23",
+      "copiedAt": "2026-12-03 19:48",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 4일(금)까지예요. 등기우편은 우체국 소인이 12월 4일(금)까지 찍히면 유효해요.",
@@ -315,7 +315,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-03 13:23",
+      "copiedAt": "2026-12-03 19:48",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 4일(금) 18:00까지",
@@ -576,7 +576,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-03 13:23"
+      "copiedAt": "2026-12-03 19:48"
     },
     {
       "id": "307234",
@@ -621,7 +621,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-03 13:23",
+      "copiedAt": "2026-12-03 19:48",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 10일(목)까지 (접수 시간은 평일 09:00~18:00)",
@@ -802,7 +802,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-03 13:23",
+      "copiedAt": "2026-12-03 19:48",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 11일(금) 18:00까지",
@@ -953,7 +953,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-03 13:23",
+      "copiedAt": "2026-12-03 19:48",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 14일까지예요. 접수는 2026년 11월 30일부터 받아요.",
@@ -974,6 +974,28 @@
         "model": "haiku",
         "trialUntil": "2026-11-12"
       }
+    },
+    {
+      "id": "307817",
+      "title": "서울대학교치과병원 단시간근무자(장애인 제한경쟁) 채용 공고",
+      "org": "서울대학교치과병원",
+      "region": "서울",
+      "hires": 2,
+      "start": "2026-12-03",
+      "end": "2026-12-15",
+      "url": "https://snudh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274463",
+      "disabledOnly": true
+    },
+    {
+      "id": "307771",
+      "title": "한국원자력안전기술원 2027년 1차 청년인턴(장애) 공개채용 공고",
+      "org": "한국원자력안전기술원",
+      "region": "대전",
+      "hires": 6,
+      "start": "2026-11-30",
+      "end": "2026-12-15",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307771",
+      "disabledOnly": true
     },
     {
       "id": "307678",
@@ -1060,7 +1082,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-03 13:23",
+      "copiedAt": "2026-12-03 19:48",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 16일(수) 17:00까지",
@@ -1212,5 +1234,5 @@
       }
     }
   ],
-  "keadCheckedAt": "2026-12-03 13:24"
+  "keadCheckedAt": "2026-12-03 19:49"
 }
