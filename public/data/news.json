@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "items": [
     {
       "id": "mohw-1492794",
@@ -9,6 +9,22 @@
       "source": "보건복지부 보도자료",
       "date": "2026-12-04",
       "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492794"
+    },
+    {
+      "id": "seoul-welfare-585159",
+      "title": "(추천명단)(#의정부)'의정부법조타운 S3블록' 서울시 장애인 특별공급 기관추천 명단",
+      "summary": "(추천명단)(#의정부)'의정부법조타운 S3블록' 서울시 장애인 특별공급 기관추천 명단",
+      "source": "서울시 복지 소식",
+      "date": "2026-12-04",
+      "url": "https://news.seoul.go.kr/welfare/archives/585159"
+    },
+    {
+      "id": "seoul-welfare-585154",
+      "title": "(추천명단)(#의정부)'의정부법조타운 S1블록' 서울시 장애인 특별공급 기관추천 명단",
+      "summary": "(추천명단)(#의정부)'의정부법조타운 S1블록' 서울시 장애인 특별공급 기관추천 명단",
+      "source": "서울시 복지 소식",
+      "date": "2026-12-04",
+      "url": "https://news.seoul.go.kr/welfare/archives/585154"
     },
     {
       "id": "mohw-1492779",
