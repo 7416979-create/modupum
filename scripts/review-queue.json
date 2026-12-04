@@ -344,6 +344,26 @@
       "source": "KEAD",
       "status": "pending",
       "addedAt": "2026-12-03T10:51:18.030Z"
+    },
+    {
+      "id": "kead-218057",
+      "title": "[인천지사] 인천소방고등학교 청소원 채용",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218057&menuId=MENU2201",
+      "end": "2026-12-15",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-04T01:36:39.617Z"
+    },
+    {
+      "id": "kead-218048",
+      "title": "[경기지역본부] 2026년 제1차 경기신용보증재단 청년인턴 채용 공고(재택근무 ~12.13.마감)",
+      "org": "경기신용보증재단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218048&menuId=MENU2201",
+      "end": "2026-12-13",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-04T01:36:39.617Z"
     }
   ]
 }
