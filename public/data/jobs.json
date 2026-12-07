@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-07 02:38",
+  "updatedAt": "2026-12-07 18:06",
   "items": [
     {
       "id": "307331",
@@ -238,7 +238,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-04 14:46"
+      "copiedAt": "2026-12-07 18:05"
     },
     {
       "id": "307234",
@@ -283,7 +283,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-04 14:46",
+      "copiedAt": "2026-12-07 18:05",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 10일(목)까지 (접수 시간은 평일 09:00~18:00)",
@@ -464,7 +464,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-04 14:46",
+      "copiedAt": "2026-12-07 18:05",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 11일(금) 18:00까지",
@@ -641,6 +641,20 @@
       }
     },
     {
+      "id": "gojobs-401406",
+      "title": "[여수출입국·외국인사무소] 2026년도 제1회 공무직근로자(사무보조원) 장애인 제한경쟁 채용 공고",
+      "org": "법무부 여수출입국.외국인사무소",
+      "region": "",
+      "hires": null,
+      "start": "2026-12-07",
+      "end": "2026-12-14",
+      "url": "https://modupum.kr/gojobs/401406/",
+      "disabledOnly": true,
+      "orgType": "국가기관",
+      "source": "나라일터",
+      "copiedAt": "2026-12-07 18:05"
+    },
+    {
       "id": "gojobs-400914",
       "title": "한국노인인력개발원 기간제 근로자(장애인 제한경쟁) 채용 공고",
       "org": "한국노인인력개발원",
@@ -652,7 +666,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-04 14:46",
+      "copiedAt": "2026-12-07 18:05",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 14일까지예요. 접수는 2026년 11월 30일부터 받아요.",
@@ -833,7 +847,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-04 14:46",
+      "copiedAt": "2026-12-07 18:05",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 16일(수) 17:00까지",
@@ -1056,5 +1070,5 @@
       }
     }
   ],
-  "keadCheckedAt": "2026-12-07 02:38"
+  "keadCheckedAt": "2026-12-07 18:06"
 }

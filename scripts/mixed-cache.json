@@ -3038,6 +3038,12 @@
    "tries": 0,
    "checkedAt": "2026-12-03"
   },
+  "307782": {
+   "state": "no",
+   "end": "2026-12-22",
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
   "307784": {
    "state": "no",
    "end": "2026-12-17",
@@ -3230,11 +3236,23 @@
    "tries": 0,
    "checkedAt": "2026-12-03"
   },
+  "307818": {
+   "state": "no",
+   "end": "2026-12-09",
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
   "307819": {
    "state": "no",
    "end": "2026-12-15",
    "tries": 0,
    "checkedAt": "2026-12-03"
+  },
+  "307820": {
+   "state": "no",
+   "end": "2026-12-20",
+   "tries": 0,
+   "checkedAt": "2026-12-07"
   },
   "307822": {
    "state": "no",
@@ -3308,95 +3326,227 @@
    "tries": 0,
    "checkedAt": "2026-12-04"
   },
-  "307847": {
-   "state": "noText",
-   "why": "첨부 처리 실패: fetch failed",
+  "307841": {
+   "state": "no",
    "end": "2026-12-18",
-   "tries": 1,
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
+  "307842": {
+   "state": "no",
+   "end": "2026-12-18",
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
+  "307843": {
+   "state": "no",
+   "end": "2026-12-18",
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
+  "307844": {
+   "state": "no",
+   "end": "2026-12-14",
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
+  "307845": {
+   "state": "no",
+   "end": "2026-12-14",
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
+  "307846": {
+   "state": "no",
+   "end": "2026-12-10",
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
+  "307847": {
+   "state": "no",
+   "end": "2026-12-18",
+   "tries": 0,
    "checkedAt": "2026-12-07"
   },
   "307848": {
-   "state": "noText",
-   "why": "첨부 처리 실패: fetch failed",
+   "state": "no",
    "end": "2026-12-14",
-   "tries": 1,
+   "tries": 0,
    "checkedAt": "2026-12-07"
   },
   "307849": {
-   "state": "noText",
-   "why": "첨부 처리 실패: fetch failed",
+   "state": "no",
    "end": "2026-12-14",
-   "tries": 1,
+   "tries": 0,
    "checkedAt": "2026-12-07"
   },
   "307850": {
-   "state": "noText",
-   "why": "첨부 처리 실패: fetch failed",
+   "state": "no",
    "end": "2026-12-22",
-   "tries": 1,
+   "tries": 0,
    "checkedAt": "2026-12-07"
   },
   "307851": {
-   "state": "noText",
-   "why": "첨부 처리 실패: fetch failed",
+   "state": "no",
    "end": "2026-12-18",
-   "tries": 1,
+   "tries": 0,
    "checkedAt": "2026-12-07"
   },
   "307853": {
-   "state": "noText",
-   "why": "첨부 처리 실패: fetch failed",
+   "state": "no",
    "end": "2026-12-21",
-   "tries": 1,
+   "tries": 0,
    "checkedAt": "2026-12-07"
   },
   "307854": {
    "state": "noText",
-   "why": "첨부 처리 실패: fetch failed",
+   "why": "지원 안 하는 형식(직무기술서.zip)",
    "end": "2026-12-14",
-   "tries": 1,
+   "tries": 2,
    "checkedAt": "2026-12-07"
   },
   "307856": {
-   "state": "noText",
-   "why": "첨부 처리 실패: fetch failed",
+   "state": "no",
    "end": "2026-12-18",
-   "tries": 1,
+   "tries": 0,
    "checkedAt": "2026-12-07"
   },
   "307857": {
-   "state": "noText",
-   "why": "첨부 처리 실패: fetch failed",
+   "state": "no",
    "end": "2026-12-09",
-   "tries": 1,
+   "tries": 0,
    "checkedAt": "2026-12-07"
   },
   "307858": {
-   "state": "noText",
-   "why": "첨부 처리 실패: fetch failed",
+   "state": "no",
    "end": "2026-12-09",
-   "tries": 1,
+   "tries": 0,
    "checkedAt": "2026-12-07"
   },
   "307862": {
-   "state": "noText",
-   "why": "첨부 처리 실패: fetch failed",
+   "state": "no",
    "end": "2026-12-18",
-   "tries": 1,
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
+  "307865": {
+   "state": "no",
+   "end": "2026-12-14",
+   "tries": 0,
    "checkedAt": "2026-12-07"
   },
   "307866": {
-   "state": "noText",
-   "why": "첨부 처리 실패: fetch failed",
+   "state": "no",
    "end": "2026-12-22",
-   "tries": 1,
+   "tries": 0,
    "checkedAt": "2026-12-07"
   },
   "307867": {
-   "state": "noText",
-   "why": "첨부 처리 실패: fetch failed",
+   "state": "no",
    "end": "2026-12-14",
-   "tries": 1,
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
+  "307868": {
+   "state": "no",
+   "end": "2026-12-09",
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
+  "307869": {
+   "state": "no",
+   "end": "2026-12-18",
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
+  "307870": {
+   "state": "no",
+   "end": "2026-12-14",
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
+  "307871": {
+   "state": "no",
+   "end": "2026-12-22",
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
+  "307872": {
+   "state": "no",
+   "end": "2026-12-22",
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
+  "307873": {
+   "state": "no",
+   "end": "2026-12-21",
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
+  "307874": {
+   "state": "no",
+   "end": "2026-12-14",
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
+  "307875": {
+   "state": "no",
+   "end": "2027-12-06",
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
+  "307877": {
+   "state": "no",
+   "end": "2026-12-21",
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
+  "307879": {
+   "state": "no",
+   "end": "2026-12-10",
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
+  "307880": {
+   "state": "no",
+   "end": "2026-12-22",
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
+  "307881": {
+   "state": "no",
+   "end": "2026-12-17",
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
+  "307882": {
+   "state": "no",
+   "end": "2026-12-21",
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
+  "307883": {
+   "state": "no",
+   "end": "2026-12-17",
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
+  "307889": {
+   "state": "no",
+   "end": "2026-12-14",
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
+  "307890": {
+   "state": "no",
+   "end": "2026-12-21",
+   "tries": 0,
+   "checkedAt": "2026-12-07"
+  },
+  "307891": {
+   "state": "no",
+   "end": "2026-12-14",
+   "tries": 0,
    "checkedAt": "2026-12-07"
   }
  }

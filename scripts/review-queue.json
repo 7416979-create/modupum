@@ -302,6 +302,36 @@
       "source": "KEAD",
       "status": "pending",
       "addedAt": "2026-12-04T05:37:43.370Z"
+    },
+    {
+      "id": "kead-218106",
+      "title": "[경기지역본부] 경기문화재단 제11차 기간제 근로자 채용 공고(~12.14. 15:00 마감)",
+      "org": "경기문화재단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218106&menuId=MENU2201",
+      "end": "2026-12-14",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-07T09:07:39.191Z"
+    },
+    {
+      "id": "kead-218080",
+      "title": "[인천지사] 2026년도 인천광역시계양구시설관리공단 제10회 직원(기간제근로자) 공개채용",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218080&menuId=MENU2201",
+      "end": "2026-12-09",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-07T09:07:39.191Z"
+    },
+    {
+      "id": "kead-218078",
+      "title": "[인천지사] 2026년도 인천광역시계양구시설관리공단 구립계산노인복지센터장 공개채용",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218078&menuId=MENU2201",
+      "end": "2026-12-09",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-07T09:07:39.191Z"
     }
   ]
 }
