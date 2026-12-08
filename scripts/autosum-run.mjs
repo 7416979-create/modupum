@@ -76,7 +76,7 @@ try {
       } else {
         let ai = await askHaiku(job, ex.text, path.join(wd, 'ai'))
         if (ai.error) ai = await askHaiku(job, ex.text, path.join(wd, 'ai')) // 한 번 더 시도
-        if (isAuthError(ai.error)) { authFail = true; console.log(`Claude 로그인 만료: ${ai.error}`); break }
+        if (isAuthError(ai.error)) { authFail = true; console.log(`AI 인증 확인 필요: ${ai.error}`); break }
         if (ai.error) o.reasons.push(`요약 생성 실패: ${ai.error}`)
         else {
           await writeFile(path.join(wd, 'ai.json'), JSON.stringify(ai.json, null, 2))
@@ -93,7 +93,7 @@ try {
           o.ok = v.ok
           o.reasons.push(...v.reasons)
           o.easy = v.easy ?? ai.json.easy
-          o.model = 'haiku'
+          o.model = ai.model || 'haiku'
         }
       }
     } catch (e) {
@@ -160,8 +160,9 @@ try {
         break
       } catch (e) {
         console.log(`푸시 거절(${round}회): 최신으로 맞춰 다시 시도`)
-        git('fetch', 'origin', 'main')
-        git('reset', '--hard', 'origin/main')
+        git('reset', '--soft', 'HEAD~1')
+        git('checkout', '--', 'public/data/jobs.json', 'scripts/pending.json', 'logs')
+        git('pull', '--rebase', '--autostash', 'origin', 'main')
         if (round === 4) throw new Error('푸시 4번 실패')
       }
     }

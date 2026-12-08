@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { splitBlank, mixedEligible, mixedNote, needsSummary, buildPending, carryVerified, applyResults, verifyEasy, updateReview, numTokens, linkTokens, isAuthError, NO_INFO, deadlineLimitHours, firstClockHour } from './autosum-lib.mjs'
 import { mergeKead } from './kead-lib.mjs'
 import { attachmentLinks, htmlToText, alioDetailUrl } from './autosum-extract.mjs'
+import { askGemini, askGeminiWithFailover, isQuotaError, parseModelJson, resolveGeminiKey, resolveGeminiKeys } from './autosum-ai.mjs'
 
 const today = '2026-10-29'
 const src = `채용 공고\n접수기간 2026. 10. 15. ~ 10. 30. 18:00\n근무지 대전청사 월 2,160,000원 세전\n모집인원 장애 전형 5명\n문의 042-620-6239\n${'지원 자격은 장애인 등록을 한 사람이며 공고 내용을 자세히 읽어야 합니다. '.repeat(10)}`
@@ -242,7 +243,72 @@ test('JOB-ALIO 상세 주소는 숫자 id 만 만든다', () => {
   assert.equal(attachmentLinks('<a href="https://www.alio.go.kr/download/download.json?fileNo=1">공고문.pdf</a>', 'https://job.alio.go.kr/').length, 1)
 })
 
-test('로그인 만료는 공고 실패와 구분한다', () => {
+test('로그인 만료·API키 오류는 공고 실패와 구분한다', () => {
   assert.ok(isAuthError('claude 종료코드 1: Failed to authenticate: OAuth session expired and could not be refreshed'))
+  assert.ok(isAuthError('GEMINI_API_KEY 환경변수 미설정(사용자 환경변수 등록 필요)'))
+  assert.ok(isAuthError('Gemini API 인증 오류(GEMINI_API_KEY 확인 필요): HTTP 403'))
   assert.ok(!isAuthError('claude 종료코드 1: 응답에 JSON 없음'))
+})
+
+test('Gemini API 호출은 헤더로만 키를 전달하고 JSON 응답과 인증 오류를 처리한다', async () => {
+  let calledUrl = ''
+  let calledHeaders = {}
+  const okFetch = async (url, opts) => {
+    calledUrl = url
+    calledHeaders = opts.headers
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({
+        candidates: [{ content: { parts: [{ text: JSON.stringify({ easy, evidence: ev }) }] } }],
+      }),
+    }
+  }
+  const r = await askGemini('테스트 프롬프트', 'TEST_KEY_ONLY', okFetch, 'gemini-3.5-flash')
+  assert.equal(r.model, 'gemini-3.5-flash')
+  assert.ok(!calledUrl.includes('TEST_KEY_ONLY'))
+  assert.equal(calledHeaders['x-goog-api-key'], 'TEST_KEY_ONLY')
+  assert.ok(verifyEasy(r.json.easy, r.json.evidence, src).ok)
+
+  const authFailFetch = async () => ({
+    ok: false,
+    status: 400,
+    text: async () => 'API_KEY_INVALID for AIzaSyDummySecretValue1234567890 and AQ.Ab8RN6DummySecretValue123456',
+  })
+  const rErr = await askGemini('테스트 프롬프트', 'TEST_KEY_ONLY', authFailFetch, 'gemini-3.5-flash')
+  assert.ok(isAuthError(rErr.error))
+  assert.ok(!rErr.error.includes('AIzaSy') && !rErr.error.includes('AQ.Ab8RN6'))
+  assert.equal(resolveGeminiKey({ AUTOSUM_SKIP_REG_ENV: '1' }), '')
+  assert.ok(parseModelJson('```json\n{"a":1}\n```').json.a === 1)
+})
+
+test('Gemini API 2키 분리 인식(중복 제거) 및 429 할당량 초과 시 다음 키 자동 교대', async () => {
+  const keys = resolveGeminiKeys({
+    AUTOSUM_SKIP_REG_ENV: '1',
+    GEMINI_API_KEY_MODUPUM: 'KEY_A',
+    GEMINI_API_KEY: 'KEY_A',
+    GEMINI_API_KEY_PERSONAL: 'KEY_B',
+  })
+  assert.deepEqual(keys.map((k) => k.label), ['MODUPUM', 'PERSONAL'])
+  assert.ok(isQuotaError('Gemini API HTTP 429: RESOURCE_EXHAUSTED'))
+
+  const triedKeys = []
+  const failoverFetch = async (_url, opts) => {
+    const k = opts.headers['x-goog-api-key']
+    triedKeys.push(k)
+    if (k === 'KEY_A') {
+      return { ok: false, status: 429, text: async () => 'RESOURCE_EXHAUSTED quota exceeded' }
+    }
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({
+        candidates: [{ content: { parts: [{ text: JSON.stringify({ easy, evidence: ev }) }] } }],
+      }),
+    }
+  }
+  const r = await askGeminiWithFailover('테스트', keys, failoverFetch, 'gemini-3.5-flash')
+  assert.equal(r.error, undefined)
+  assert.equal(r.keyLabel, 'PERSONAL')
+  assert.deepEqual(triedKeys, ['KEY_A', 'KEY_B'])
 })
