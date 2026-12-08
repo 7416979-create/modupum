@@ -1,0 +1,84 @@
+name: link-check
+
+on:
+  schedule:
+    # 한국시간 매일 14:35 = UTC 05:35 (14시 공고 수집·배포 직후, PC 전원과 무관하게 클라우드 실행)
+    - cron: '35 5 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/link-check.yml'
+      - 'scripts/check-job-links*.mjs'
+      - 'src/jobLink.js'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: link-check
+  cancel-in-progress: false
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run link unit tests
+        run: node --test scripts/job-link.test.mjs scripts/check-job-links-lib.test.mjs
+      - name: Check live job links (PC + iPhone UA)
+        id: check
+        continue-on-error: true
+        env:
+          MODUPUM_NTFY_TOPIC: ${{ secrets.MODUPUM_NTFY_TOPIC }}
+        run: |
+          set +e
+          node scripts/check-job-links.mjs --ntfy --out "$RUNNER_TEMP/link-check.json" > "$RUNNER_TEMP/link-check.txt" 2>&1
+          RC=$?
+          cat "$RUNNER_TEMP/link-check.txt"
+          {
+            echo "## 모두품 공고 링크 PC·모바일 클라우드 검증"
+            echo '```text'
+            cat "$RUNNER_TEMP/link-check.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $RC
+      - name: Upload link check report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: link-check-report
+          path: |
+            ${{ runner.temp }}/link-check.json
+            ${{ runner.temp }}/link-check.txt
+          retention-days: 14
+      - name: Open issue on failure
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TODAY=$(TZ=Asia/Seoul date +%F)
+          TITLE="[링크 오류] ${TODAY}"
+          gh label create link-check --color b60205 --description "공고 원문 링크 PC·모바일 검증 오류" 2>/dev/null || true
+          EXISTING=$(gh issue list --state all --label link-check --search "\"$TITLE\" in:title" --json title --jq "[.[] | select(.title==\"$TITLE\")] | length")
+          if [ "$EXISTING" != "0" ]; then
+            echo "오늘 링크 오류 이슈가 이미 있음, 생성 생략"
+          else
+            {
+              echo "GitHub Actions 클라우드(해외 IP)에서 모두품 접수 중 공고 원문 링크 PC·모바일 검증 중 오류가 감지되었습니다."
+              echo
+              echo '```text'
+              cat "$RUNNER_TEMP/link-check.txt"
+              echo '```'
+              echo
+              echo "실행 로그: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            } > "$RUNNER_TEMP/body.md"
+            gh issue create --title "$TITLE" --label link-check --body-file "$RUNNER_TEMP/body.md"
+          fi
+      - name: Fail job if link check failed
+        if: steps.check.outcome == 'failure'
+        run: exit 1
