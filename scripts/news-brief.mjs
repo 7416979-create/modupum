@@ -45,10 +45,31 @@ const readWindowsUserEnv = (name) => {
   }
 }
 
-const resolveGeminiKey = () => {
-  const direct = (process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || '').trim()
+const readEnvOrUserEnv = (name) => {
+  const direct = (process.env[name] || '').trim()
   if (direct) return direct
-  return readWindowsUserEnv('GEMINI_API_KEY') || readWindowsUserEnv('GOOGLE_API_KEY')
+  return readWindowsUserEnv(name)
+}
+
+// 모두품 전용 키를 1순위로 쓰고, 429 할당량 초과 시 개인·예비 키로 자동 교대(중복값 제거)
+const resolveGeminiKeys = () => {
+  const order = [
+    ['MODUPUM', 'GEMINI_API_KEY_MODUPUM'],
+    ['DEFAULT', 'GEMINI_API_KEY'],
+    ['PERSONAL', 'GEMINI_API_KEY_PERSONAL'],
+    ['KEY_2', 'GEMINI_API_KEY_2'],
+    ['GOOGLE', 'GOOGLE_API_KEY'],
+  ]
+  const out = []
+  const seen = new Set()
+  for (const [label, envName] of order) {
+    const val = readEnvOrUserEnv(envName)
+    if (val && !seen.has(val)) {
+      seen.add(val)
+      out.push({ label, key: val })
+    }
+  }
+  return out
 }
 
 async function callGemini(prompt, apiKey) {
@@ -94,7 +115,11 @@ const aiLimit = limitIdx >= 0 ? Number(args[limitIdx + 1]) || Infinity : Infinit
 const todayKst = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10)
 const raw = JSON.parse(await readFile(NEWS_URL, 'utf8'))
 const prevItems = Array.isArray(raw.items) ? raw.items : []
-const apiKey = resolveGeminiKey()
+const apiKeys = resolveGeminiKeys()
+let activeKeyIdx = 0
+if (apiKeys.length > 0) {
+  console.log(`[GEMINI_KEYS] 사용 가능 키 ${apiKeys.length}개 (${apiKeys.map((k) => k.label).join(' -> ')})`)
+}
 
 let aiCalls = 0
 let aiVerified = 0
@@ -183,23 +208,32 @@ for (const item of prevItems) {
     continue
   }
 
-  if (!apiKey) {
-    console.error('GEMINI_API_KEY 가 없어 공공누리 1유형 AI 브리핑을 건너뜁니다.')
+  if (apiKeys.length === 0) {
+    console.error('GEMINI_API_KEY_MODUPUM / GEMINI_API_KEY 가 없어 공공누리 1유형 AI 브리핑을 건너뜁니다.')
     nextItems.push(item)
     continue
   }
 
   if (aiCalls > 0 && AI_DELAY_MS > 0) await sleep(AI_DELAY_MS)
   aiCalls += 1
-  let aiRes = await callGemini(buildBriefPrompt(item, bodyText), apiKey)
-  // 첫 429/503에서는 1회 15초 대기 후 재시도. 이미 직전 항목이 쿼터 초과(429)였으면 대기 없이 즉시 조기 중단 판정.
+  let aiRes = await callGemini(buildBriefPrompt(item, bodyText), apiKeys[activeKeyIdx].key)
+  // 429 할당량 초과 시 다음 예비 키가 있으면 즉시 전환하여 재시도
+  while (aiRes.error && isQuotaExceededError(aiRes.error) && activeKeyIdx + 1 < apiKeys.length) {
+    const prevLbl = apiKeys[activeKeyIdx].label
+    activeKeyIdx += 1
+    const nextLbl = apiKeys[activeKeyIdx].label
+    consecutiveQuotaErrors = 0
+    console.log(`[KEY_SWITCH] ${prevLbl} 할당량 초과 -> ${nextLbl} 키로 자동 전환 재시도`)
+    aiRes = await callGemini(buildBriefPrompt(item, bodyText), apiKeys[activeKeyIdx].key)
+  }
+  // 일시적 429/503에서는 1회 15초 대기 후 재시도(이미 직전 항목이 최종 키 쿼터 초과였으면 즉시 중단 판정)
   if (
     aiRes.error &&
     /HTTP 429|HTTP 503/.test(aiRes.error) &&
     !(consecutiveQuotaErrors >= 1 && isQuotaExceededError(aiRes.error))
   ) {
     await sleep(15000)
-    aiRes = await callGemini(buildBriefPrompt(item, bodyText), apiKey)
+    aiRes = await callGemini(buildBriefPrompt(item, bodyText), apiKeys[activeKeyIdx].key)
   }
   if (aiRes.error) {
     aiFailed += 1

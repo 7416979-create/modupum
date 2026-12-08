@@ -783,8 +783,17 @@
       "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492628",
       "license": "KOGL_1_VERIFIED",
       "category": "수당·생활지원",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "relevance": "정책동향",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08",
+      "excludeReason": "제4차 기초생활보장 종합계획 수립에 따른 향후 정책 추진 방향 안내입니다.",
+      "brief": {
+        "easyTitle": "중증장애인 가구 생계·의료급여 부양의무자 기준 전면 폐지 추진",
+        "who": "중증장애인 가구가 대상이에요.",
+        "what": "중증장애인 가구의 생계·의료급여 부양의무자 기준 전면 폐지를 추진하고, 생계급여 선정기준을 2028년부터 매년 1%p씩 인상해 기준 중위소득 35%까지 높여요.",
+        "when": "원문에 별도 신청·시행 일정이 안 나와 있어요."
+      },
+      "briefVerified": true
     },
     {
       "id": "seoul-welfare-584846",
@@ -846,8 +855,17 @@
       "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492621",
       "license": "KOGL_1_VERIFIED",
       "category": "돌봄·활동지원",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "relevance": "정책동향",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08",
+      "excludeReason": "발달장애인 돌봄 종사자와 서비스 제공기관을 대상으로 한 공제 확대 정책으로, 장애인 개인이 직접 신청하는 내용은 아니에요.",
+      "brief": {
+        "easyTitle": "발달장애인 돌봄 종사자 종합공제 보장이 확대돼요",
+        "who": "발달장애인 최중증 통합돌봄, 긴급돌봄, 주간·방과 후 활동 서비스 제공기관과 지역장애아동·발달장애인지원센터 등이 대상이에요.",
+        "what": "대체인력 사고도 보상받고 지역장애아동지원센터도 가입이 확대되며, 사고당 최대 10억 원을 보장하는 중대사고 배상책임 담보가 새로 신설돼요.",
+        "when": "개선 내용은 11월 22일부터 자동 적용되며, 가입은 한국사회복지공제회 누리집에서 신청하고 문의는 상담센터(02-3667-8830)로 할 수 있어요."
+      },
+      "briefVerified": true
     },
     {
       "id": "koddi-press-7430949",
@@ -1133,8 +1151,10 @@
       "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72000",
       "license": "KOGL_1_VERIFIED",
       "category": "정책·권익",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "relevance": "제외",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08",
+      "excludeReason": "단순 시상식 및 수상 소식을 전하는 내용으로 장애인·가족이 직접 신청하거나 이용할 수 있는 일상 혜택 정보가 없습니다."
     },
     {
       "id": "mohw-1492560",
@@ -1145,8 +1165,17 @@
       "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492560",
       "license": "KOGL_1_VERIFIED",
       "category": "의료·재활",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "relevance": "정책동향",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08",
+      "excludeReason": "발달장애인 의료현장 방문 및 응급의료 연계 방안 논의에 관한 정책동향 보도자료입니다.",
+      "brief": {
+        "easyTitle": "발달장애인 응급의료 연계 방안을 논의했어요",
+        "who": "원문에 별도 이용 대상이 안 나와 있어요.",
+        "what": "보건복지부가 서울대학교병원 발달장애인 거점병원·행동발달증진센터를 방문해 발달장애인의 의료접근성 높이기와 응급의료 체계 연계 방안을 논의했어요.",
+        "when": "원문에 별도 신청·시행 일정이 안 나와 있어요."
+      },
+      "briefVerified": true
     },
     {
       "id": "seoul-welfare-584709",
@@ -1275,9 +1304,11 @@
       "date": "2026-11-12",
       "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=71976",
       "license": "KOGL_1_VERIFIED",
-      "category": "돌봄·활동지원",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "category": "정책·권익",
+      "relevance": "제외",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08",
+      "excludeReason": "장애인·가족의 실생활과 직접적인 관련이 없는 일반 지역 시민사회 활성화 공론장 개최 소식입니다."
     },
     {
       "id": "seoul-welfare-584616",
@@ -1378,9 +1409,11 @@
       "date": "2026-11-10",
       "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=71957",
       "license": "KOGL_1_VERIFIED",
-      "category": "돌봄·활동지원",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "category": "정책·권익",
+      "relevance": "제외",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08",
+      "excludeReason": "기업과 공익단체의 협력 성과를 공유하는 단순 행사에 관한 내용으로 국내 장애인의 일상생활과 직접적인 관련이 없습니다."
     },
     {
       "id": "koddi-press-7430845",
@@ -1762,8 +1795,16 @@
       "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492420",
       "license": "KOGL_1_VERIFIED",
       "category": "정책·권익",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "relevance": "핵심생활",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08",
+      "brief": {
+        "easyTitle": "가정위탁 장애아동과 주야간보호시설도 주차표지를 받아요",
+        "who": "보행상 장애가 있는 아동을 가정위탁하는 보호자와 주·야간보호서비스를 제공하는 재가노인복지시설, 장기요양기관이 대상이에요.",
+        "what": "장애인전용주차구역 주차표지를 발급받을 수 있는 범위가 넓어지고, 노인의료복지시설과 경로당은 장애인 화장실 내 영유아용 거치대를 설치하지 않을 수 있게 돼요.",
+        "when": "원문에 별도 신청·시행 일정이 안 나와 있어요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-notice-1492401",
@@ -1982,8 +2023,17 @@
       "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492270",
       "license": "KOGL_1_VERIFIED",
       "category": "의료·재활",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "relevance": "정책동향",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08",
+      "excludeReason": "보조기기 연구 성과를 전시하는 행사 안내로, 개인이 직접 보조기기 지원을 신청하는 사업은 아니에요.",
+      "brief": {
+        "easyTitle": "2026년 보조기기 메이커 페어에서 성과 23종을 전시해요",
+        "who": "전시회에 참관 등록한 관람객이면 누구나 관람할 수 있어요.",
+        "what": "국립재활원에서 능동회피 휠체어 등 장애인과 노인을 위해 개발해 온 보조기기 23종 연구성과를 선보여요.",
+        "when": "10월 21일(수)부터 23일(금)까지 서울 코엑스 D홀에서 열리는 2026 홈케어·재활·복지전시회에서 관람할 수 있어요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-notice-1492271",
@@ -2031,9 +2081,18 @@
       "date": "2026-10-15",
       "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492236&tag=&nPage=1",
       "license": "KOGL_1_VERIFIED",
-      "category": "수당·생활지원",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "category": "정책·권익",
+      "relevance": "정책동향",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08",
+      "excludeReason": "사회서비스 전자바우처 부정수급을 막기 위한 정부의 전주기 관리 강화 방안 발표로, 개인 신청·혜택 사업이 아닌 정책 추진 방향 내용이에요.",
+      "brief": {
+        "easyTitle": "전자바우처 부정수급 막는 전주기 관리 강화 방안이 발표되었어요",
+        "who": "장애인활동지원 서비스 등 사회서비스 전자바우처를 이용하거나 제공하는 기관과 인력이 관련되어 있어요.",
+        "what": "위치정보 검증과 QR·생체인증 결제를 늘려 허위 결제를 사전에 막고, 과징금을 부정수급 금액의 최대 5배까지 부과하는 등 제재 기준을 강화해요.",
+        "when": "보건복지부는 10월 16일 금요일에 강안을 발표했으며, 내년까지 결제앱 기능 개선을 추진하고 단계적으로 위치정보 검증 등을 적용할 예정이에요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-1492211",
@@ -2043,9 +2102,17 @@
       "date": "2026-10-13",
       "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492211&tag=&nPage=1",
       "license": "KOGL_1_VERIFIED",
-      "category": "의료·재활",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "category": "돌봄·활동지원",
+      "relevance": "핵심생활",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08",
+      "brief": {
+        "easyTitle": "최중증 발달장애인·희귀질환자 가족 활동지원이 2028년까지 연장돼요",
+        "who": "최중증 발달장애인 및 희귀질환자인 활동지원급여 수급자와 그 가족이 대상이에요.",
+        "what": "활동지원인력을 구하기 힘든 경우 가족이 활동지원 서비스를 제공할 수 있는 허용 기간이 연장되었어요.",
+        "when": "기존 2026년 10월 31일까지였던 허용 기간이 2028년 12월 31일까지로 2년 2개월 연장되었어요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-1492214",
@@ -2055,9 +2122,18 @@
       "date": "2026-10-13",
       "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492214",
       "license": "KOGL_1_VERIFIED",
-      "category": "수당·생활지원",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "category": "정책·권익",
+      "relevance": "정책동향",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08",
+      "excludeReason": "장애인 개인예산제 현장방문 사례와 향후 시범사업 추진 방향을 다룬 정책동향 보도자료입니다.",
+      "brief": {
+        "easyTitle": "장애인 개인예산제로 원하는 서비스를 직접 선택해요",
+        "who": "장애인 활동지원, 발달 주간·방과후활동, 발달재활 등 4개 바우처 중 하나 이상 수급자격이 있는 장애인을 대상으로 해요.",
+        "what": "바우처의 일부를 개인예산으로 바꿔 스스로 세운 계획에 따라 필요한 재화나 서비스를 구매할 수 있어요.",
+        "when": "현재 3차 시범사업이 진행 중이며, 내년도 4차 시범사업에는 카드를 도입해 편의성을 늘릴 예정이에요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-1492210",
@@ -2068,8 +2144,17 @@
       "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492210",
       "license": "KOGL_1_VERIFIED",
       "category": "돌봄·활동지원",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "relevance": "정책동향",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08",
+      "excludeReason": "전국 229개 시군구의 지역사회 통합돌봄 실태조사 결과와 향후 확충 방향을 다룬 정책 발표 내용이에요.",
+      "brief": {
+        "easyTitle": "지역사회 통합돌봄 첫 실태조사 결과 발표",
+        "who": "돌봄이 필요한 노인과 65세 미만 장애인이 주요 대상이에요.",
+        "what": "지역별 돌봄 수요와 서비스 공급 현황을 분석했으며, 조사 결과를 바탕으로 지역별 맞춤형 돌봄 서비스를 보완해 나갈 계획이에요.",
+        "when": "지방정부는 11월과 12월까지 지역계획을 수립하고, 재택의료센터 확충 등은 2030년까지 단계적으로 추진돼요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-notice-1492205",
@@ -2111,5 +2196,6 @@
       "subTag": "기관소식",
       "briefCheckedAt": "2026-12-08"
     }
-  ]
+  ],
+  "briefUpdatedAt": "2026-12-08"
 }
