@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-08 15:00",
+  "updatedAt": "2026-12-08 17:30",
   "items": [
     {
       "id": "307341",
@@ -47,7 +47,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-08 15:00"
+      "copiedAt": "2026-12-08 17:29"
     },
     {
       "id": "307234",
@@ -92,7 +92,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-08 15:00",
+      "copiedAt": "2026-12-08 17:29",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 10일(목)까지 (접수 시간은 평일 09:00~18:00)",
@@ -273,7 +273,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-08 15:00",
+      "copiedAt": "2026-12-08 17:29",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 11일(금) 18:00까지",
@@ -461,7 +461,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-08 15:00",
+      "copiedAt": "2026-12-08 17:29",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 14일(월) 18:00까지",
@@ -502,7 +502,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-08 15:00",
+      "copiedAt": "2026-12-08 17:29",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 14일까지예요. 접수는 2026년 11월 30일부터 받아요.",
@@ -523,6 +523,41 @@
         "model": "haiku",
         "trialUntil": "2026-11-12"
       }
+    },
+    {
+      "id": "kead-217974",
+      "title": "[경기북부지사] 한국노인인력개발원 기간제 근로자(장애인 제한경쟁) 채용 공고",
+      "org": "한국장애인고용공단",
+      "region": "경기도 고양시",
+      "hires": null,
+      "start": "2026-12-02",
+      "end": "2026-12-14",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=217974&menuId=MENU2201",
+      "disabledOnly": true,
+      "disabledEvidence": "[경기북부지사] 한국노인인력개발원 기간제 근로자(장애인 제한경쟁) 채용 공고",
+      "orgType": "공공기관",
+      "source": "KEAD",
+      "sourceLabel": "한국장애인고용공단(KEAD)",
+      "summary": {
+        "채용인원": "확인 안 됨",
+        "고용형태": "확인 안 됨",
+        "접수방법": "확인 안 됨",
+        "장애인관련": [
+          "확인 안 됨"
+        ]
+      },
+      "notes": []
+    },
+    {
+      "id": "307929",
+      "title": "[한국수자원공사] 용담댐지사 사회형평적 인재 단기계약근로자(물문화관 운영지원) 채용 공고(장애인 제한채용)",
+      "org": "한국수자원공사",
+      "region": "전북",
+      "hires": 2,
+      "start": "2026-12-08",
+      "end": "2026-12-15",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307929",
+      "disabledOnly": true
     },
     {
       "id": "307817",
@@ -697,7 +732,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-08 15:00",
+      "copiedAt": "2026-12-08 17:29",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 16일(수) 17:00까지",
@@ -831,7 +866,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-08 15:00"
+      "copiedAt": "2026-12-08 17:29"
     },
     {
       "id": "307834",
@@ -956,5 +991,5 @@
       }
     }
   ],
-  "keadCheckedAt": "2026-12-08 15:00"
+  "keadCheckedAt": "2026-12-08 17:30"
 }
