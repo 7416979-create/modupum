@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { jobHash, jobShareUrl, jobIdFromHash, parseRoute, pageOfId } from '../src/jobLink.js'
+import { jobHash, jobShareUrl, jobIdFromHash, parseRoute, pageOfId, isAlioMobileUa, alioIdxFromUrl, alioUrls, resolveJobUrl } from '../src/jobLink.js'
 
 const ROUTES = ['home', 'welfare', 'jobs', 'apply', 'calendar', 'news', 'about', 'rare']
 
@@ -44,4 +44,31 @@ test('공고가 몇 쪽에 있는지 센다', () => {
   assert.equal(pageOfId(items, 'x-10', 10), 2)
   assert.equal(pageOfId(items, 'x-24', 10), 3)
   assert.equal(pageOfId(items, 'nope', 10), 0)
+})
+
+test('잡알리오 주소에서 공고 번호를 뽑고 PC·모바일 쌍을 만든다', () => {
+  assert.equal(alioIdxFromUrl('https://job.alio.go.kr/recruitview.do?idx=307910'), '307910')
+  assert.equal(alioIdxFromUrl('https://job.alio.go.kr/mobile2021/recruit/recruitView.do?idx=307910'), '307910')
+  assert.equal(alioIdxFromUrl('https://modupum.kr/gojobs/123/'), '')
+  assert.deepEqual(alioUrls('https://job.alio.go.kr/recruitview.do?idx=307910'), {
+    idx: '307910',
+    pc: 'https://job.alio.go.kr/recruitview.do?idx=307910',
+    mobile: 'https://job.alio.go.kr/mobile2021/recruit/recruitView.do?idx=307910',
+  })
+  assert.equal(alioUrls('https://job.cleaneye.go.kr/test'), null)
+})
+
+test('잡알리오 원문 주소는 스마트폰 UA 면 모바일 상세로, PC 면 PC 상세로 보정한다', () => {
+  const pcUrl = 'https://job.alio.go.kr/recruitview.do?idx=307910'
+  const mobUrl = 'https://job.alio.go.kr/mobile2021/recruit/recruitView.do?idx=307910'
+  const iosUa = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148'
+  const andUa = 'Mozilla/5.0 (Linux; Android 14; SM-S918N) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36'
+  const pcUa = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36'
+  assert.equal(isAlioMobileUa(iosUa), true)
+  assert.equal(isAlioMobileUa(andUa), true)
+  assert.equal(isAlioMobileUa(pcUa), false)
+  assert.equal(resolveJobUrl(pcUrl, iosUa), mobUrl)
+  assert.equal(resolveJobUrl(pcUrl, andUa), mobUrl)
+  assert.equal(resolveJobUrl(pcUrl, pcUa), pcUrl)
+  assert.equal(resolveJobUrl('https://modupum.kr/gojobs/123/', andUa), 'https://modupum.kr/gojobs/123/')
 })

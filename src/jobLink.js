@@ -27,3 +27,32 @@ export const pageOfId = (items, id, pageSize) => {
   const idx = items.findIndex((i) => String(i.id) === String(id))
   return idx < 0 ? 0 : Math.floor(idx / pageSize) + 1
 }
+
+// 잡알리오(job.alio.go.kr) PC 상세는 모바일 UA 로 열면 /mobile2021/home.do 로 튕긴다.
+// 실제 잡알리오 mobileCheck() 정규식과 동일 기준으로 판별해 모바일 상세 주소로 보정한다.
+const ALIO_MOBILE_UA = /iPhone|iPod|Windows CE|Symbian|BlackBerry|Android/i
+const ALIO_IDX_RE = /^https?:\/\/job\.alio\.go\.kr\/(?:recruitview\.do|mobile2021\/recruit\/recruitView\.do)\?idx=(\d+)(?:&.*)?$/i
+
+export const isAlioMobileUa = (ua) =>
+  ALIO_MOBILE_UA.test(String(ua ?? (typeof navigator !== 'undefined' ? navigator.userAgent : '')))
+
+export const alioIdxFromUrl = (url) => {
+  const m = String(url || '').trim().match(ALIO_IDX_RE)
+  return m ? m[1] : ''
+}
+
+export const alioUrls = (url) => {
+  const idx = alioIdxFromUrl(url)
+  if (!idx) return null
+  return {
+    idx,
+    pc: `https://job.alio.go.kr/recruitview.do?idx=${idx}`,
+    mobile: `https://job.alio.go.kr/mobile2021/recruit/recruitView.do?idx=${idx}`,
+  }
+}
+
+export const resolveJobUrl = (url, ua) => {
+  const pair = alioUrls(url)
+  if (!pair) return url
+  return isAlioMobileUa(ua) ? pair.mobile : pair.pc
+}

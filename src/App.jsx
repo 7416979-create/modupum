@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { jobShareUrl, parseRoute, pageOfId } from './jobLink'
+import { jobShareUrl, parseRoute, pageOfId, alioUrls, isAlioMobileUa } from './jobLink'
 import { isNew, periodOf, needsRegion, unknownLabel, UNKNOWN_PERIOD_LABEL, newestNew, showTabNew } from './status'
 
 const TABS = [
@@ -756,10 +756,27 @@ function Jobs({ focusId = '' }) {
                       <div><dt>장애인 관련 문구</dt><dd>{infoOr((i.summary.장애인관련 ?? []).join(' / '))}</dd></div>
                     </dl>
                   )}
-                  <div className="detail-actions">
-                    <ExternalLink href={i.url} track={{ tab: 'jobs', org: i.sourceLabel }} label={`${orgLabel(i.title, i.org)} 원문 보기${i.sourceLabel ? ` · 출처 ${i.sourceLabel}` : ''}`}>원문 보기{i.sourceLabel ? ` · 출처 ${i.sourceLabel}` : ''}</ExternalLink>
-                    <ShareButton item={i} />
-                  </div>
+                  {(() => {
+                    const alio = alioUrls(i.url)
+                    const mobileAlio = alio ? isAlioMobileUa() : false
+                    const primaryHref = alio ? (mobileAlio ? alio.mobile : alio.pc) : i.url
+                    return (
+                      <>
+                        <div className="detail-actions">
+                          <ExternalLink href={primaryHref} track={{ tab: 'jobs', org: i.sourceLabel }} label={`${orgLabel(i.title, i.org)} 원문 보기${i.sourceLabel ? ` · 출처 ${i.sourceLabel}` : ''}`}>원문 보기{i.sourceLabel ? ` · 출처 ${i.sourceLabel}` : ''}</ExternalLink>
+                          <ShareButton item={i} />
+                        </div>
+                        {alio && (
+                          <p className="copy-note">
+                            {mobileAlio ? '스마트폰에 맞춰 잡알리오 모바일 화면으로 열려요.' : '잡알리오 PC 화면으로 열려요.'}{' '}
+                            <ExternalLink href={mobileAlio ? alio.pc : alio.mobile} track={{ tab: 'jobs-alt', org: i.sourceLabel }} label={`${orgLabel(i.title, i.org)} ${mobileAlio ? 'PC 화면' : '모바일 화면'}으로 보기`}>
+                              {mobileAlio ? 'PC 화면으로 보기' : '모바일 화면으로 보기'}
+                            </ExternalLink>
+                          </p>
+                        )}
+                      </>
+                    )
+                  })()}
                   {i.source === '나라일터' && (
                     <p className="copy-note">모두품이 보관한 사본이에요. 최종 확인은 나라일터에서 해 주세요.{i.copiedAt ? ` (수집 ${i.copiedAt})` : ''}</p>
                   )}

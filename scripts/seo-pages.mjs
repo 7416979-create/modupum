@@ -1,6 +1,7 @@
 // 검색엔진용 정적 페이지: 앱은 #/ 주소라 공고·지역 화면이 검색에 잡히지 않는다.
 // vite build 뒤에 dist/chaeyong/ 아래에 공고 모음·지역별·공고별 HTML 과 sitemap.xml 을 만든다(공고 내용은 jobs.json 그대로).
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises'
+import { alioUrls } from '../src/jobLink.js'
 
 const SITE = 'https://modupum.kr'
 const DIST = new URL('../dist/', import.meta.url)
@@ -102,13 +103,17 @@ ${regionNav(counts)}<ul>${list.map(item).join('\n')}</ul><a class="go" href="/#/
     const rows = ['무슨일고용', '어디서', '누가', '몇명', '무슨일', '일하는시간', '급여', '접수', '문의']
       .filter((k) => one(e[k]))
       .map((k) => `<dt>${{ 무슨일고용: '일 · 고용 형태', 어디서: '근무지', 누가: '지원 자격', 몇명: '뽑는 인원', 무슨일: '하는 일', 일하는시간: '근무 시간', 급여: '급여', 접수: '접수 방법', 문의: '문의' }[k]}</dt><dd>${esc(one(e[k]))}</dd>`)
+    const alio = alioUrls(j.url)
+    const linkHtml = alio
+      ? `<p><a id="orig-link" href="${esc(alio.pc)}" rel="nofollow noopener">원문 공고 보기 (PC)</a> · <a href="${esc(alio.mobile)}" rel="nofollow noopener">모바일 화면으로 보기</a></p><script>if(/iPhone|iPod|Windows CE|Symbian|BlackBerry|Android/i.test(navigator.userAgent)){var a=document.getElementById('orig-link');if(a){a.href=${JSON.stringify(alio.mobile)};a.textContent='원문 공고 보기 (모바일)';}}</script>`
+      : `<p><a href="${esc(j.url)}" rel="nofollow noopener">원문 공고 보기</a></p>`
     await write(path, page({
       path,
       title: `${j.org} 장애인 채용 (${md(j.end)} 마감) | 모두품`,
       desc: `${j.title}. ${md(j.end)} 마감${j.hires ? `, ${j.hires}명` : ''}. ${one(e.무슨일).slice(0, 80)}`,
       body: `<h1>${esc(j.title)}</h1><p class="sub"><span class="d">${md(j.end)} 마감</span> · ${esc(j.org)}${j.region ? ` · ${esc(j.region)}` : ''}${j.mixed ? ' · 일부 모집 분야만 장애인 대상' : ''}</p>
 ${rows.length ? `<dl>${rows.join('')}</dl>` : '<p>자세한 조건은 원문 공고에서 확인해 주세요.</p>'}
-<p><a href="${esc(j.url)}" rel="nofollow noopener">원문 공고 보기</a></p>
+${linkHtml}
 <a class="go" href="/#/jobs/${encodeURIComponent(j.id)}">모두품에서 보기</a>`,
     }))
   }
