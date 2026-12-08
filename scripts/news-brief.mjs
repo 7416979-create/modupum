@@ -13,6 +13,7 @@ import { execFileSync } from 'node:child_process'
 import { validateNews } from './news-lib.mjs'
 import {
   isKogl1Candidate,
+  isQuotaExceededError,
   extractArticleBody,
   detectKogl,
   classifyRuleOnly,
@@ -26,6 +27,7 @@ import {
 const NEWS_URL = new URL('../public/data/news.json', import.meta.url)
 const GEMINI_MODEL = process.env.NEWS_BRIEF_GEMINI_MODEL || process.env.AUTOSUM_GEMINI_MODEL || 'gemini-3.5-flash'
 const AI_DELAY_MS = Number(process.env.NEWS_BRIEF_DELAY_MS ?? 6500)
+const MAX_CONSECUTIVE_QUOTA_ERRORS = 2
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 const readWindowsUserEnv = (name) => {
@@ -99,9 +101,16 @@ let aiVerified = 0
 let aiFailed = 0
 let ruleCount = 0
 let skipped = 0
+let checkedAdded = 0
+let consecutiveQuotaErrors = 0
+let quotaAborted = false
 
 const nextItems = []
 for (const item of prevItems) {
+  if (quotaAborted) {
+    nextItems.push(item)
+    continue
+  }
   if (!force && item.briefCheckedAt) {
     skipped += 1
     nextItems.push(item)
@@ -112,6 +121,7 @@ for (const item of prevItems) {
   if (!isKogl1Candidate(item)) {
     const rule = classifyRuleOnly(item)
     ruleCount += 1
+    checkedAdded += 1
     nextItems.push({
       ...item,
       license: 'KOGL_4_LINK_ONLY',
@@ -159,6 +169,7 @@ for (const item of prevItems) {
   if (kogl !== 'TYPE_1' || bodyText.length < 150) {
     const rule = classifyRuleOnly(item)
     ruleCount += 1
+    checkedAdded += 1
     nextItems.push({
       ...item,
       license: kogl === 'NO_MODIFY' ? 'KOGL_NO_MODIFY_BLOCKED' : 'KOGL_UNVERIFIED_LINK_ONLY',
@@ -181,13 +192,31 @@ for (const item of prevItems) {
   if (aiCalls > 0 && AI_DELAY_MS > 0) await sleep(AI_DELAY_MS)
   aiCalls += 1
   let aiRes = await callGemini(buildBriefPrompt(item, bodyText), apiKey)
-  if (aiRes.error && /HTTP 429|HTTP 503/.test(aiRes.error)) {
+  // 첫 429/503에서는 1회 15초 대기 후 재시도. 이미 직전 항목이 쿼터 초과(429)였으면 대기 없이 즉시 조기 중단 판정.
+  if (
+    aiRes.error &&
+    /HTTP 429|HTTP 503/.test(aiRes.error) &&
+    !(consecutiveQuotaErrors >= 1 && isQuotaExceededError(aiRes.error))
+  ) {
     await sleep(15000)
     aiRes = await callGemini(buildBriefPrompt(item, bodyText), apiKey)
   }
   if (aiRes.error) {
     aiFailed += 1
     console.error(`[AI_ERR] ${item.id}: ${aiRes.error}`)
+    if (isQuotaExceededError(aiRes.error)) {
+      consecutiveQuotaErrors += 1
+      // 쿼터 초과 항목은 briefCheckedAt 미기입·원본 유지해 다음 실행에서 이어서 처리
+      nextItems.push(item)
+      if (consecutiveQuotaErrors >= MAX_CONSECUTIVE_QUOTA_ERRORS) {
+        quotaAborted = true
+        console.error(
+          `[QUOTA_ABORT] 일일/할당량 초과 429가 연속 ${consecutiveQuotaErrors}회 발생해 나머지 처리를 즉시 중단합니다.`
+        )
+      }
+      continue
+    }
+    consecutiveQuotaErrors = 0
     const rule = classifyRuleOnly(item)
     nextItems.push({
       ...item,
@@ -198,10 +227,12 @@ for (const item of prevItems) {
     })
     continue
   }
+  consecutiveQuotaErrors = 0
 
   const v = verifyBrief(aiRes.json, bodyText)
   if (v.ok) {
     aiVerified += 1
+    checkedAdded += 1
     const base = {
       ...item,
       license: 'KOGL_1_VERIFIED',
@@ -228,6 +259,7 @@ for (const item of prevItems) {
     console.log(`[AI_OK] ${item.id} -> ${base.relevance} | ${base.category} | ${base.brief?.easyTitle || base.title.slice(0, 32)}`)
   } else {
     aiFailed += 1
+    checkedAdded += 1
     console.error(`[VERIFY_FAIL] ${item.id}: ${v.reasons.join('; ')}`)
     const rule = classifyRuleOnly(item)
     nextItems.push({
@@ -260,11 +292,15 @@ for (const it of finalItems) {
   if (it.duplicateOf) stats.중복 += 1
 }
 
-if (!dryRun) {
+const saved = !dryRun && checkedAdded > 0
+if (saved) {
   await writeFile(NEWS_URL, `${JSON.stringify({ ...raw, briefUpdatedAt: todayKst, items: finalItems }, null, 2)}\n`, 'utf8')
+} else if (!dryRun && checkedAdded === 0) {
+  console.log('[SKIP_SAVE] 신규 처리 완료 0건으로 news.json 저장을 생략합니다.')
 }
 
+const statusLabel = dryRun ? 'DRY-RUN' : saved ? 'SAVED' : 'NO_CHANGES'
 console.log(
-  `\n완료(${dryRun ? 'DRY-RUN' : 'SAVED'}) | 전체 ${finalItems.length}건 | AI호출 ${aiCalls}(통과 ${aiVerified}, 실패 ${aiFailed}) | 규칙 ${ruleCount} | 건너뜀 ${skipped}`
+  `\n완료(${statusLabel}${quotaAborted ? '/QUOTA_ABORT' : ''}) | 전체 ${finalItems.length}건 | 신규완료 ${checkedAdded} | AI호출 ${aiCalls}(통과 ${aiVerified}, 실패 ${aiFailed}) | 규칙 ${ruleCount} | 건너뜀 ${skipped}`
 )
 console.log('집계:', JSON.stringify(stats))

@@ -4,6 +4,7 @@ import { validateNews } from './news-lib.mjs'
 import {
   isKogl4Source,
   isKogl1Candidate,
+  isQuotaExceededError,
   detectKogl,
   extractArticleBody,
   classifyRuleOnly,
@@ -129,4 +130,15 @@ test('동일 제목 중복 감지 및 validateNews 하위 호환', () => {
   assert.equal(items[1].duplicateOf, 'mohw-1492740')
   assert.equal(items[1].relevance, '제외')
   assert.deepEqual(validateNews(items), [])
+})
+
+test('429 일일 쿼터 초과 오류 판정: 할당량 429만 조기 중단 대상', () => {
+  assert.equal(
+    isQuotaExceededError('HTTP 429: {"error":{"code":429,"message":"You exceeded your current quota, please check your plan"}}'),
+    true
+  )
+  assert.equal(isQuotaExceededError('HTTP 429: RESOURCE_EXHAUSTED'), true)
+  assert.equal(isQuotaExceededError('HTTP 503: Service Unavailable'), false)
+  assert.equal(isQuotaExceededError('HTTP 400: invalid argument'), false)
+  assert.equal(isQuotaExceededError(''), false)
 })

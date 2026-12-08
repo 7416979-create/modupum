@@ -12,6 +12,12 @@ export const KOGL1_CANDIDATE_PREFIXES = ['mohw-', 'moel-', 'gg-bodo-']
 export const isKogl4Source = (item) => KOGL4_PREFIXES.some((p) => String(item?.id || '').startsWith(p))
 export const isKogl1Candidate = (item) => !isKogl4Source(item) && KOGL1_CANDIDATE_PREFIXES.some((p) => String(item?.id || '').startsWith(p))
 
+// Gemini API 일일/할당량 초과(HTTP 429) 판정 — 조기 중단 가드용
+export const isQuotaExceededError = (errMsg) => {
+  const s = String(errMsg || '')
+  return /HTTP\s*429/i.test(s) && /exceeded your current quota|RESOURCE_EXHAUSTED|quota/i.test(s)
+}
+
 // 대조용 정규화 (autosum-lib.mjs 와 동일 기준)
 export const squash = (s) =>
   String(s ?? '')
