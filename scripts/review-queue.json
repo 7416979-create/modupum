@@ -277,6 +277,26 @@
       "source": "KEAD",
       "status": "pending",
       "addedAt": "2026-12-08T03:15:16.422Z"
+    },
+    {
+      "id": "kead-218118",
+      "title": "[서울동부지사] 중앙보훈병원 체험형 청년인턴(든든 동행 파트너) 채용(12.17(목) 오전 09:00 접수마감)",
+      "org": "한국보훈복지의료공단 중앙보훈병원",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218118&menuId=MENU2201",
+      "end": "2026-12-17",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-08T04:22:23.031Z"
+    },
+    {
+      "id": "kead-218117",
+      "title": "[서울동부지사] 중앙보훈병원 체험형 청년인턴(장애예술인(화가)) 채용(12/17(목), 09:00 접수마감)",
+      "org": "한국보훈복지의료공단 중앙보훈병원",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218117&menuId=MENU2201",
+      "end": "2026-12-17",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-08T04:22:23.031Z"
     }
   ]
 }

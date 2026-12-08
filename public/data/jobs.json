@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-08 12:14",
+  "updatedAt": "2026-12-08 13:20",
   "items": [
     {
       "id": "307341",
@@ -47,7 +47,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-08 12:12"
+      "copiedAt": "2026-12-08 13:19"
     },
     {
       "id": "307234",
@@ -92,7 +92,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-08 12:12",
+      "copiedAt": "2026-12-08 13:19",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 10일(목)까지 (접수 시간은 평일 09:00~18:00)",
@@ -273,7 +273,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-08 12:12",
+      "copiedAt": "2026-12-08 13:19",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 11일(금) 18:00까지",
@@ -461,7 +461,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-08 12:12",
+      "copiedAt": "2026-12-08 13:19",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 14일(월) 18:00까지",
@@ -502,7 +502,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-08 12:12",
+      "copiedAt": "2026-12-08 13:19",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 14일까지예요. 접수는 2026년 11월 30일부터 받아요.",
@@ -599,6 +599,20 @@
       }
     },
     {
+      "id": "307913",
+      "title": "[순천병원] 2026년도 하반기 청년(체험형)인턴 장애전형 채용 공고",
+      "org": "근로복지공단",
+      "region": "전남광주",
+      "hires": 6,
+      "start": "2026-12-08",
+      "end": "2026-12-15",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307913",
+      "disabledOnly": true,
+      "mixed": true,
+      "mixedEvidence": "| 장애인 전형",
+      "mixedSource": "첨부: 261208 [순천병원] 26년도 하반기 청년(체험형)인턴 장애전형 채용 공고문.hwp"
+    },
+    {
       "id": "307678",
       "title": "한국한의약진흥원 2026년도 제4차 채용(육아휴직대체 계약직 및 사회형평적(장애인)청년인턴)",
       "org": "한국한의약진흥원",
@@ -683,7 +697,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-08 12:12",
+      "copiedAt": "2026-12-08 13:19",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 16일(수) 17:00까지",
@@ -817,7 +831,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-08 12:12"
+      "copiedAt": "2026-12-08 13:19"
     },
     {
       "id": "307834",
@@ -942,5 +956,5 @@
       }
     }
   ],
-  "keadCheckedAt": "2026-12-08 12:14"
+  "keadCheckedAt": "2026-12-08 13:20"
 }
