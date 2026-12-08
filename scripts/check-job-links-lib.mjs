@@ -15,6 +15,8 @@ const GENERIC_JS_MOBILE_RE =
   /navigator\.userAgent\.match\([^)]*(?:iPhone|Android|Mobile)[^)]*\)[\s\S]{0,300}location\.href\s*=\s*["']([^"']+)["']/i
 const DEAD_PAGE_RE =
   /(?:삭제된\s*(?:공고|게시물|글)|존재하지\s*않는\s*(?:공고|게시물|페이지)|페이지를\s*찾을\s*수\s*없|잘못된\s*접근입니다|404\s*Not\s*Found|권한이\s*없습니다)/i
+const CLOUD_GEO_ERR_RE =
+  /UND_ERR_CONNECT_TIMEOUT|TimeoutError|ETIMEDOUT|ECONNRESET|ECONNREFUSED|ABORT_ERR|UND_ERR_SOCKET/i
 
 export function targetUrlsForJob(job) {
   const raw = String(job?.url || '').trim()
@@ -36,9 +38,13 @@ export function stripHtml(html) {
 }
 
 // URL·응답 상태·최종 URL·HTML 본문을 받아 이상 여부(ok / warn / fail)를 판정한다.
-export function evaluateResponse({ mode, requestedUrl, finalUrl, status, html, error, job }) {
+export function evaluateResponse({ mode, requestedUrl, finalUrl, status, html, error, job, cloudMode = false }) {
   if (error) {
-    return { level: 'fail', code: 'NETWORK_ERROR', detail: String(error) }
+    const errStr = String(error)
+    if (cloudMode && sourceOfJob(job) === '기관직접' && CLOUD_GEO_ERR_RE.test(errStr)) {
+      return { level: 'warn', code: 'CLOUD_GEO_TIMEOUT', detail: `해외 IP 연결 지연/차단 (${errStr})` }
+    }
+    return { level: 'fail', code: 'NETWORK_ERROR', detail: errStr }
   }
   if (status >= 400 || status === 0) {
     return { level: 'fail', code: `HTTP_${status}`, detail: `HTTP ${status} 오류` }

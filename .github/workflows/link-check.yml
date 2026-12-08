@@ -2,8 +2,8 @@ name: link-check
 
 on:
   schedule:
-    # 한국시간 매일 14:35 = UTC 05:35 (14시 공고 수집·배포 직후, PC 전원과 무관하게 클라우드 실행)
-    - cron: '35 5 * * *'
+    # 한국시간 매일 14:50 = UTC 05:50 (PC 스케줄러 14:35 실행 후 15분 대기, PC가 꺼져 있을 때만 클라우드 대체 검증)
+    - cron: '50 5 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -28,27 +28,51 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Check if PC already verified today
+        id: pc
+        run: |
+          TODAY=$(TZ=Asia/Seoul date +%F)
+          PC_DATE=""
+          PC_SUMMARY=""
+          if git fetch --depth=1 origin link-check-state 2>/dev/null; then
+            PC_JSON=$(git show FETCH_HEAD:pc-heartbeat.json 2>/dev/null || true)
+            PC_DATE=$(node -e "try{console.log(JSON.parse(process.argv[1]).date||'')}catch{}" "$PC_JSON")
+            PC_SUMMARY=$(node -e "try{const d=JSON.parse(process.argv[1]);console.log('정상 '+d.ok+'/'+d.total+' · 경고 '+d.warn+' · 오류 '+d.fail)}catch{}" "$PC_JSON")
+          fi
+          echo "today=$TODAY" >> "$GITHUB_OUTPUT"
+          echo "pc_date=$PC_DATE" >> "$GITHUB_OUTPUT"
+          if [ "$PC_DATE" = "$TODAY" ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            {
+              echo "## 모두품 공고 링크 검증 — PC 완료로 클라우드 생략"
+              echo "- 오늘($TODAY) PC가 한국 IP로 이미 검증을 마쳐 GitHub Actions 대체 검증을 건너뜁니다."
+              echo "- PC 기록: $PC_SUMMARY"
+            } | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "PC 실행 기록 없음(오늘=$TODAY, 최근 PC=$PC_DATE) → 클라우드 대체 검증 실행"
+          fi
       - name: Run link unit tests
+        if: github.event_name == 'push' || steps.pc.outputs.skip != 'true'
         run: node --test scripts/job-link.test.mjs scripts/check-job-links-lib.test.mjs
-      - name: Check live job links (PC + iPhone UA)
+      - name: Check live job links (PC + iPhone UA, cloud fallback)
+        if: steps.pc.outputs.skip != 'true'
         id: check
         continue-on-error: true
-        env:
-          MODUPUM_NTFY_TOPIC: ${{ secrets.MODUPUM_NTFY_TOPIC }}
         run: |
           set +e
-          node scripts/check-job-links.mjs --ntfy --out "$RUNNER_TEMP/link-check.json" > "$RUNNER_TEMP/link-check.txt" 2>&1
+          node scripts/check-job-links.mjs --cloud --out "$RUNNER_TEMP/link-check.json" > "$RUNNER_TEMP/link-check.txt" 2>&1
           RC=$?
           cat "$RUNNER_TEMP/link-check.txt"
           {
-            echo "## 모두품 공고 링크 PC·모바일 클라우드 검증"
+            echo "## 모두품 공고 링크 PC·모바일 클라우드 대체 검증 (PC 미실행)"
             echo '```text'
             cat "$RUNNER_TEMP/link-check.txt"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           exit $RC
       - name: Upload link check report
-        if: always()
+        if: always() && steps.pc.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: link-check-report
@@ -57,7 +81,7 @@ jobs:
             ${{ runner.temp }}/link-check.txt
           retention-days: 14
       - name: Open issue on failure
-        if: steps.check.outcome == 'failure'
+        if: steps.pc.outputs.skip != 'true' && steps.check.outcome == 'failure'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -69,7 +93,7 @@ jobs:
             echo "오늘 링크 오류 이슈가 이미 있음, 생성 생략"
           else
             {
-              echo "GitHub Actions 클라우드(해외 IP)에서 모두품 접수 중 공고 원문 링크 PC·모바일 검증 중 오류가 감지되었습니다."
+              echo "PC 미실행 상태에서 GitHub Actions 클라우드 대체 검증 중 공고 링크 오류가 감지되었습니다."
               echo
               echo '```text'
               cat "$RUNNER_TEMP/link-check.txt"
@@ -80,5 +104,5 @@ jobs:
             gh issue create --title "$TITLE" --label link-check --body-file "$RUNNER_TEMP/body.md"
           fi
       - name: Fail job if link check failed
-        if: steps.check.outcome == 'failure'
+        if: steps.pc.outputs.skip != 'true' && steps.check.outcome == 'failure'
         run: exit 1

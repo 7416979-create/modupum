@@ -1,7 +1,8 @@
 // 모두품 접수 중 공고 원문 링크 PC + 모바일(iPhone) 자동 검증 (토큰 0원).
-// 사용: node scripts/check-job-links.mjs [--local] [--json] [--out <경로>] [--ntfy]
+// 사용: node scripts/check-job-links.mjs [--local] [--cloud] [--push-heartbeat] [--json] [--out <경로>]
 // 기본은 라이브 https://modupum.kr/data/jobs.json 을 읽어 검사하고, 실패가 1건 이상이면 종료 코드 1.
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
+import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
@@ -16,8 +17,9 @@ import {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
 const useLocal = args.includes('--local')
+const cloudMode = args.includes('--cloud')
+const pushHeartbeat = args.includes('--push-heartbeat')
 const asJson = args.includes('--json')
-const sendNtfy = args.includes('--ntfy')
 const outIdx = args.indexOf('--out')
 const outPath = outIdx >= 0 ? args[outIdx + 1] : ''
 const SITE = (process.env.DAILY_CHECK_SITE || 'https://modupum.kr').replace(/\/$/, '')
@@ -50,11 +52,11 @@ async function checkJob(job) {
   const t = targetUrlsForJob(job)
   const source = sourceOfJob(job)
   const pcRaw = await fetchOne(t.pc, PC_UA)
-  const pc = evaluateResponse({ mode: 'pc', requestedUrl: t.pc, ...pcRaw, job })
+  const pc = evaluateResponse({ mode: 'pc', requestedUrl: t.pc, ...pcRaw, job, cloudMode })
 
   // 모바일 URL 이 PC 와 같더라도 모바일 UA 에서의 튕김(mobileCheck 등)을 반드시 따로 검사한다.
   const mobRaw = await fetchOne(t.mobile, MOBILE_UA)
-  const mobile = evaluateResponse({ mode: 'mobile', requestedUrl: t.mobile, ...mobRaw, job })
+  const mobile = evaluateResponse({ mode: 'mobile', requestedUrl: t.mobile, ...mobRaw, job, cloudMode })
 
   return {
     id: job.id,
@@ -94,23 +96,39 @@ async function loadJobs() {
   return data.items || []
 }
 
-async function notifyFail(summary) {
-  const topic = process.env.MODUPUM_NTFY_TOPIC || process.env.NTFY_TOPIC || ''
-  if (!topic) return
-  const lines = summary.fails.slice(0, 6).map((f) => {
-    const why = [
-      f.pc.level === 'fail' ? `PC:${f.pc.code}` : '',
-      f.mobile.level === 'fail' ? `모바일:${f.mobile.code}` : '',
-    ]
-      .filter(Boolean)
-      .join('/')
-    return `- [${f.source}] ${f.org} (${f.id}): ${why}`
-  })
-  await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
-    method: 'POST',
-    headers: { Title: `[모두품] 공고 링크 오류 ${summary.fail}건`, Priority: 'high' },
-    body: lines.join('\n'),
-  }).catch(() => {})
+// PC 실행 기록을 전용 경량 브랜치(link-check-state)에 원자적 푸시한다.
+// main 브랜치·워킹트리·Pages 배포를 건드리지 않아 로컬 작업본과 충돌하지 않는다.
+function sendPcHeartbeat(report) {
+  try {
+    const payload =
+      JSON.stringify(
+        {
+          date: today,
+          checkedAt: report.checkedAt,
+          sourceMode: report.sourceMode,
+          total: report.total,
+          ok: report.ok,
+          warn: report.warn,
+          fail: report.fail,
+        },
+        null,
+        2
+      ) + '\n'
+    const git = (gitArgs, input) =>
+      execFileSync('git', gitArgs, {
+        cwd: root,
+        input,
+        encoding: 'utf8',
+        stdio: ['pipe', 'pipe', 'pipe'],
+      }).trim()
+    const blob = git(['hash-object', '-w', '--stdin'], payload)
+    const tree = git(['mktree'], `100644 blob ${blob}\tpc-heartbeat.json\n`)
+    const commit = git(['commit-tree', tree, '-m', `chore: pc link-check heartbeat ${today}`])
+    git(['push', '--force', 'origin', `${commit}:refs/heads/link-check-state`])
+    return { ok: true, sha: commit.slice(0, 7) }
+  } catch (e) {
+    return { ok: false, error: (e?.stderr || e?.message || String(e)).trim().slice(0, 200) }
+  }
 }
 
 const all = await loadJobs()
@@ -155,8 +173,15 @@ if (asJson) {
   }
 }
 
-if (sendNtfy && summary.fail > 0) {
-  await notifyFail(summary)
+if (pushHeartbeat) {
+  const hb = sendPcHeartbeat(report)
+  if (!asJson) {
+    console.log(
+      hb.ok
+        ? `[PC 하트비트] link-check-state 브랜치 갱신 완료 (${today}, ${hb.sha})`
+        : `[PC 하트비트] 갱신 실패 (검증 결과는 유지): ${hb.error}`
+    )
+  }
 }
 
 if (summary.fail > 0) process.exit(1)

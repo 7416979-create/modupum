@@ -95,3 +95,44 @@ test('출처 분류와 요약 집계가 정상 동작한다', () => {
   assert.equal(sum.ok, 1)
   assert.equal(sum.fail, 1)
 })
+
+test('클라우드 모드에서는 기관직접 해외 IP 타임아웃만 경고(warn)로 분리하고 한국 PC·실제 오류는 실패 유지한다', () => {
+  const directJob = { org: '대한무역투자진흥공사', title: '채용공고', url: 'https://kotra.applyin.co.kr/jobs/22547' }
+  const cloudTimeout = evaluateResponse({
+    mode: 'pc',
+    requestedUrl: directJob.url,
+    finalUrl: directJob.url,
+    status: 0,
+    html: '',
+    error: 'UND_ERR_CONNECT_TIMEOUT',
+    job: directJob,
+    cloudMode: true,
+  })
+  assert.equal(cloudTimeout.level, 'warn')
+  assert.equal(cloudTimeout.code, 'CLOUD_GEO_TIMEOUT')
+
+  const pcTimeout = evaluateResponse({
+    mode: 'pc',
+    requestedUrl: directJob.url,
+    finalUrl: directJob.url,
+    status: 0,
+    html: '',
+    error: 'UND_ERR_CONNECT_TIMEOUT',
+    job: directJob,
+    cloudMode: false,
+  })
+  assert.equal(pcTimeout.level, 'fail')
+  assert.equal(pcTimeout.code, 'NETWORK_ERROR')
+
+  const cloud404 = evaluateResponse({
+    mode: 'mobile',
+    requestedUrl: directJob.url,
+    finalUrl: directJob.url,
+    status: 404,
+    html: '',
+    job: directJob,
+    cloudMode: true,
+  })
+  assert.equal(cloud404.level, 'fail')
+  assert.equal(cloud404.code, 'HTTP_404')
+})
