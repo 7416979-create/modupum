@@ -20,7 +20,12 @@
       "summary": "「발달장애인 권리보장 및 지원에 관한 법률 시행규칙 」 일부개정령 안 입법예고",
       "source": "보건복지부 공고",
       "date": "2026-12-08",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492833"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492833",
+      "license": "KOGL_UNVERIFIED_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-585167",
@@ -28,7 +33,12 @@
       "summary": "(추천명단)(#서초구)'서초 롯데캐슬 아트팰리스' 서울시 장애인 특별공급 기관추천 명단",
       "source": "서울시 복지 소식",
       "date": "2026-12-08",
-      "url": "https://news.seoul.go.kr/welfare/archives/585167"
+      "url": "https://news.seoul.go.kr/welfare/archives/585167",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "mohw-1492794",
@@ -1129,8 +1139,16 @@
       "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72016",
       "license": "KOGL_1_VERIFIED",
       "category": "주거·청약",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "relevance": "핵심생활",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08",
+      "brief": {
+        "easyTitle": "경기도, 노후 임대아파트 전기·소방 점검과 시설 개선 지원",
+        "who": "노인·장애인 등 안전취약계층이 다수 거주하는 지정 노후 임대아파트의 입주민 중 점검 동의를 받은 세대가 대상이에요.",
+        "what": "세대 내 전기·소방시설 위험요인을 점검하고, 누전차단기·스위치 교체 등 시설 개선과 화재예방·전기안전교육을 지원해요.",
+        "when": "11월 18일(수원 매탄6단지), 11월 23일(오산 운암6단지), 11월 25일(수원 백설마을) 오전 10시부터 오후 2시까지 진행해요."
+      },
+      "briefVerified": true
     },
     {
       "id": "seoul-welfare-584715",
@@ -1596,8 +1614,17 @@
       "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492473",
       "license": "KOGL_1_VERIFIED",
       "category": "의료·재활",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "relevance": "정책동향",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08",
+      "excludeReason": "국립재활원의 국제 인증 획득 및 의료기기 업체 지원에 관한 기관 성과 발표로, 개인이 직접 신청하는 서비스는 아니에요.",
+      "brief": {
+        "easyTitle": "국립재활원 센터, 의료기기 국제 품질 인증 획득했어요",
+        "who": "원문에 별도 이용 대상이 안 나와 있어요.",
+        "what": "국립재활원 사용적합성평가지원센터가 의료기기 품질경영시스템 국제표준(ISO 13485) 인증을 획득하여 재활의료기기 업체의 사용적합성평가 수행과 제품 품질 개선을 지원해요.",
+        "when": "인증 기간은 2026년 10월 20일부터 2029년 10월 19일까지예요."
+      },
+      "briefVerified": true
     },
     {
       "id": "seoul-welfare-584505",
@@ -1646,9 +1673,11 @@
       "date": "2026-11-07",
       "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492471",
       "license": "KOGL_1_VERIFIED",
-      "category": "돌봄·활동지원",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "category": "정책·권익",
+      "relevance": "제외",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08",
+      "excludeReason": "단순 행사 및 홍보부스 운영 안내로 실생활 직접 지원 제도가 아니에요."
     },
     {
       "id": "mohw-1492464",
@@ -1799,8 +1828,16 @@
       "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492422",
       "license": "KOGL_1_VERIFIED",
       "category": "의료·재활",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "relevance": "핵심생활",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08",
+      "brief": {
+        "easyTitle": "의료집중형 장애인거주시설 대전 '로뎀'이 전국 최초로 문을 열었어요",
+        "who": "24시간 의료서비스 집중지원이 필요한 중증장애인이 대상이에요.",
+        "what": "거주시설에 간호인력과 생활지원 인력을 늘리고 시설·장비를 확충해 전문적인 간호와 돌봄 서비스를 제공해요.",
+        "when": "2026년 11월 3일에 대전 대덕구에 위치한 '로뎀'이 개소했어요. 자세한 이용·신청 방법은 원문에 나와 있지 않아요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-1492420",
@@ -1987,8 +2024,10 @@
       "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492298",
       "license": "KOGL_1_VERIFIED",
       "category": "의료·재활",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "relevance": "제외",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08",
+      "excludeReason": "통합돌봄과 재활 전략을 논의하는 포럼 개최 소식으로 국내 장애인·가족이 직접 신청하거나 혜택을 받는 내용이 아닙니다."
     },
     {
       "id": "mohw-1492299",
@@ -2212,5 +2251,6 @@
       "subTag": "기관소식",
       "briefCheckedAt": "2026-12-08"
     }
-  ]
+  ],
+  "briefUpdatedAt": "2026-12-08"
 }

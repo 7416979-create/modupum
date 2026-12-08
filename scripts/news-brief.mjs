@@ -51,7 +51,7 @@ const readEnvOrUserEnv = (name) => {
   return readWindowsUserEnv(name)
 }
 
-// 모두품 전용 키를 1순위로 쓰고, 429 할당량 초과 시 개인·예비 키로 자동 교대(중복값 제거)
+// 모두품 -> 개인 -> 뼝이(마지막) 순으로 429 할당량 초과 시 자동 교대(중복값 제거)
 const resolveGeminiKeys = () => {
   const order = [
     ['MODUPUM', 'GEMINI_API_KEY_MODUPUM'],
@@ -59,6 +59,7 @@ const resolveGeminiKeys = () => {
     ['PERSONAL', 'GEMINI_API_KEY_PERSONAL'],
     ['KEY_2', 'GEMINI_API_KEY_2'],
     ['GOOGLE', 'GOOGLE_API_KEY'],
+    ['PPYEONG', 'GEMINI_API_KEY_PPYEONG'],
   ]
   const out = []
   const seen = new Set()

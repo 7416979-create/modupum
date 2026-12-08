@@ -282,21 +282,22 @@ test('Gemini API 호출은 헤더로만 키를 전달하고 JSON 응답과 인�
   assert.ok(parseModelJson('```json\n{"a":1}\n```').json.a === 1)
 })
 
-test('Gemini API 2키 분리 인식(중복 제거) 및 429 할당량 초과 시 다음 키 자동 교대', async () => {
+test('Gemini API 3키 분리 인식(중복 제거·뼝이 마지막) 및 429 할당량 초과 시 순차 자동 교대', async () => {
   const keys = resolveGeminiKeys({
     AUTOSUM_SKIP_REG_ENV: '1',
     GEMINI_API_KEY_MODUPUM: 'KEY_A',
     GEMINI_API_KEY: 'KEY_A',
     GEMINI_API_KEY_PERSONAL: 'KEY_B',
+    GEMINI_API_KEY_PPYEONG: 'KEY_C',
   })
-  assert.deepEqual(keys.map((k) => k.label), ['MODUPUM', 'PERSONAL'])
+  assert.deepEqual(keys.map((k) => k.label), ['MODUPUM', 'PERSONAL', 'PPYEONG'])
   assert.ok(isQuotaError('Gemini API HTTP 429: RESOURCE_EXHAUSTED'))
 
   const triedKeys = []
   const failoverFetch = async (_url, opts) => {
     const k = opts.headers['x-goog-api-key']
     triedKeys.push(k)
-    if (k === 'KEY_A') {
+    if (k === 'KEY_A' || k === 'KEY_B') {
       return { ok: false, status: 429, text: async () => 'RESOURCE_EXHAUSTED quota exceeded' }
     }
     return {
@@ -309,6 +310,6 @@ test('Gemini API 2키 분리 인식(중복 제거) 및 429 할당량 초과 시 
   }
   const r = await askGeminiWithFailover('테스트', keys, failoverFetch, 'gemini-3.5-flash')
   assert.equal(r.error, undefined)
-  assert.equal(r.keyLabel, 'PERSONAL')
-  assert.deepEqual(triedKeys, ['KEY_A', 'KEY_B'])
+  assert.equal(r.keyLabel, 'PPYEONG')
+  assert.deepEqual(triedKeys, ['KEY_A', 'KEY_B', 'KEY_C'])
 })
