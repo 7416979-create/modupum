@@ -79,3 +79,4 @@
 2026-12-07 18:40 | 대상 1 | 통과 1 | 확인 필요 0
 2026-12-08 14:40 | 대상 4 | 통과 0 | 확인 필요 4 (307913: 요약 생성 실패: Gemini API HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current ; gojobs-401506: 요약 생성 실패: Gemi)
 2026-12-08 18:40 | 대상 6 | 통과 4 | 확인 필요 2 (307910: 근거가 원문에 없음: 누가 "- 「장애인고용촉진 및 직업재활법」 상 장애인 기준에 "; 307904: 근거가 원문에 없음: 무슨일 "지사 건물 및 시설물의 내·외부 청소, 쓰레기 수거·처")
+2026-12-08 23:17 | 대상 2 | 통과 0 | 확인 필요 2 (307910: 근거가 너무 짧음: 몇명; 307904: 근거가 원문에 없음: 무슨일 "지사 건물 및 시설물의 내·외부 청소, 쓰레기 수거·처")
