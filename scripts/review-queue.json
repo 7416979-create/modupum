@@ -327,6 +327,26 @@
       "source": "KEAD",
       "status": "pending",
       "addedAt": "2026-12-08T08:31:58.598Z"
+    },
+    {
+      "id": "kead-218133",
+      "title": "[경기북부지사] 2027년 경기도 직접 장애인일자리사업」 참여자 모집 공고",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218133&menuId=MENU2201",
+      "end": "2026-12-09",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-08T09:52:12.696Z"
+    },
+    {
+      "id": "kead-218130",
+      "title": "[광주지역본부]광주정보문화산업진흥원 기간제(1일3시간) 장애인 채용공고",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218130&menuId=MENU2201",
+      "end": "2026-12-11",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-08T09:52:12.696Z"
     }
   ]
 }
