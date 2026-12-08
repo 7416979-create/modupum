@@ -1153,9 +1153,14 @@ export default function App() {
       </main>
       <SurveyPopup url={site?.feedbackUrl} />
       <footer>
-        <p>공공데이터를 바탕으로 안내합니다. 정확한 내용은 반드시 원문에서 확인하세요.</p>
+        <p>공공데이터를 바탕으로 안내합니다. 개인 상황은 주민센터·공단에 확인하세요.</p>
         <p className="foot-row">
           <button className="foot-link" onClick={() => setTab('about')}>이용 안내</button>
+          <a className="foot-link" href="/about/">저자 소개</a>
+          <a className="foot-link" href="/policy/">운영 원칙</a>
+          <a className="foot-link" href="/disclaimer/">면책 고지</a>
+          <a className="foot-link" href="/chaeyong/weekly/">주간 채용 정리</a>
+          <a className="foot-link" href="/career/">취업 실무</a>
           {site?.feedbackUrl && <ExternalLink className="foot-link" href={site.feedbackUrl}>의견 보내기</ExternalLink>}
         </p>
         {counting && <p>방문 수만 익명으로 집계합니다(쿠키·개인정보 수집 없음).</p>}
