@@ -8,7 +8,11 @@
       "summary": "2027년 제47회 장애인의 날 숨은 유공자 공개추천 공고",
       "source": "보건복지부 공고",
       "date": "2026-12-08",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492821"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492821",
+      "category": "정책·권익",
+      "relevance": "참고소식",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "mohw-1492794",
@@ -16,7 +20,12 @@
       "summary": "캄보디아 재활의료서비스 기반 강화 위한 국내 역량 전수, 작업·언어재활까지 영역 넓혔다",
       "source": "보건복지부 보도자료",
       "date": "2026-12-04",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492794"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492794",
+      "license": "KOGL_1_VERIFIED",
+      "category": "의료·재활",
+      "relevance": "제외",
+      "briefCheckedAt": "2026-12-08",
+      "excludeReason": "캄보디아 재활의료인력 대상 초청연수 및 해외 지원(ODA)에 관한 내용으로 국내 장애인·가족의 실생활 지원과 직접 관련이 없습니다."
     },
     {
       "id": "seoul-welfare-585159",
@@ -24,7 +33,12 @@
       "summary": "(추천명단)(#의정부)'의정부법조타운 S3블록' 서울시 장애인 특별공급 기관추천 명단",
       "source": "서울시 복지 소식",
       "date": "2026-12-04",
-      "url": "https://news.seoul.go.kr/welfare/archives/585159"
+      "url": "https://news.seoul.go.kr/welfare/archives/585159",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-585154",
@@ -32,7 +46,12 @@
       "summary": "(추천명단)(#의정부)'의정부법조타운 S1블록' 서울시 장애인 특별공급 기관추천 명단",
       "source": "서울시 복지 소식",
       "date": "2026-12-04",
-      "url": "https://news.seoul.go.kr/welfare/archives/585154"
+      "url": "https://news.seoul.go.kr/welfare/archives/585154",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "mohw-1492779",
@@ -40,7 +59,19 @@
       "summary": "보건복지부(장관 정은경)는 2025년 사회적 장애인식개선교육 실적점검 결과, 전체 의무대상기관의 이행률이 92.5%로 2년 연속 90% 이상을 유지했다고 밝혔다.",
       "source": "보건복지부 보도자료",
       "date": "2026-12-03",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492779"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492779",
+      "license": "KOGL_1_VERIFIED",
+      "category": "정책·권익",
+      "relevance": "정책동향",
+      "briefCheckedAt": "2026-12-08",
+      "excludeReason": "장애인식개선교육 이행률 실적 점검 결과 및 부진 기관 명단 공표에 관한 통계·정책 동향 자료예요.",
+      "brief": {
+        "easyTitle": "2025년 장애인식개선교육 이행률 92.5% 달성",
+        "who": "원문에 별도 이용 대상이 안 나와 있어요.",
+        "what": "2025년 사회적 장애인식개선교육 이행률이 92.5%를 기록했으며, 교육 부진 기관 2,207개소의 명단이 공표돼요.",
+        "when": "원문에 별도 신청·시행 일정이 안 나와 있어요."
+      },
+      "briefVerified": true
     },
     {
       "id": "seoul-welfare-585148",
@@ -48,7 +79,12 @@
       "summary": "(추천명단)(#화성)'병점복합 주복1블록' 서울시 장애인 특별공급 기관추천 명단",
       "source": "서울시 복지 소식",
       "date": "2026-12-03",
-      "url": "https://news.seoul.go.kr/welfare/archives/585148"
+      "url": "https://news.seoul.go.kr/welfare/archives/585148",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-585142",
@@ -56,7 +92,12 @@
       "summary": "(새소식2026-134)(#서대문구)'서대문 포레스트 힐 중앙하이츠' 서울시 장애인 특별공급 기관추천 안내",
       "source": "서울시 복지 소식",
       "date": "2026-12-03",
-      "url": "https://news.seoul.go.kr/welfare/archives/585142"
+      "url": "https://news.seoul.go.kr/welfare/archives/585142",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 신청안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7431107",
@@ -64,7 +105,12 @@
       "summary": "개발원 세종센터, 경제적 어려움 겪는 발달장애인 법률지원 협력 강화",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-12-03",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431107&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431107&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7431105",
@@ -72,7 +118,12 @@
       "summary": "개발원 대구센터, 발달장애인 의료·복지서비스 연계 강화",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-12-03",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431105&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431105&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "의료·재활",
+      "relevance": "핵심생활",
+      "subTag": "개발원 안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7431101",
@@ -80,7 +131,12 @@
       "summary": "개발원 서울센터, 서울 서부권 6개 기관과 발달지연 영유아 지원 연계 모색",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-12-03",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431101&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431101&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7431099",
@@ -88,7 +144,12 @@
       "summary": "개발원 대전센터, 발달장애인 지원사례집 ‘돌봄의 기술(기본편)’ 발간",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-12-03",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431099&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431099&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7431097",
@@ -96,7 +157,13 @@
       "summary": "전남광주통합특별시 발달장애인지원 서비스 성과 공유회… 주간활동·통합돌봄 사례 발표",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-12-03",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431097&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431097&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "제외",
+      "subTag": "행사·협약",
+      "excludeReason": "기관 행사·성과공유·업무협약 보도자료(실생활 직접 신청·변경 사항 없음)",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "mohw-1492758",
@@ -104,7 +171,12 @@
       "summary": "보건복지부(장관 정은경)는 12월 2일(수) 오전 11시 서울 LW 컨벤션센터에서 「장애인 의료·요양 통합지원」 성과공유대회를 개최해 장애인 통합돌봄 전국 시행 이후 지방정부의 다양한 사례를 공유하고 기초 지방정부 및 서비스 제공기관 관계자들의 노력…",
       "source": "보건복지부 보도자료",
       "date": "2026-12-02",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492758"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492758",
+      "license": "KOGL_1_VERIFIED",
+      "category": "정책·권익",
+      "relevance": "제외",
+      "briefCheckedAt": "2026-12-08",
+      "excludeReason": "장애인 통합돌봄 성과공유대회 개최 및 우수사례 시상식에 관한 내용으로, 당장 장애인·가족이 직접 신청하거나 혜택을 받는 실생활 정책 정보가 아닙니다."
     },
     {
       "id": "mohw-notice-1492765",
@@ -112,7 +184,13 @@
       "summary": "보건복지부 장애인자립기반과 파견근무자 모집 공고",
       "source": "보건복지부 공고",
       "date": "2026-12-02",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492765"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492765",
+      "license": "KOGL_UNVERIFIED_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "제외",
+      "subTag": "행정·내부공고",
+      "excludeReason": "부처 내부 파견·행정 지정·기관 입찰/수탁 공고(일반 장애인 실생활 무관)",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-585103",
@@ -120,7 +198,12 @@
       "summary": "(추천명단)(#인천)'송도 대광로제비앙 모아엘가' 서울시 장애인 특별공급 기관추천 명단",
       "source": "서울시 복지 소식",
       "date": "2026-12-02",
-      "url": "https://news.seoul.go.kr/welfare/archives/585103"
+      "url": "https://news.seoul.go.kr/welfare/archives/585103",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "mohw-1492740",
@@ -128,7 +211,12 @@
       "summary": "보건복지부(장관 정은경)는 한국장애인개발원(원장 김정열)과 12월 1일(화) 오전 10시 30분 서울 글래드 여의도에서 ‘2026년 장애인식개선사업 성과공유회’를 개최해 한 해 동안 이루어진 장애인식개선 주요 사업의 성과와 현장 우수사례를 공유하고,…",
       "source": "보건복지부 보도자료",
       "date": "2026-12-01",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492740"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492740",
+      "license": "KOGL_1_VERIFIED",
+      "category": "정책·권익",
+      "relevance": "제외",
+      "briefCheckedAt": "2026-12-08",
+      "excludeReason": "장애인식개선사업 성과공유회 개최 및 유공자 시상에 관한 내용으로 장애인과 가족이 직접 신청하거나 이용할 수 있는 혜택이 없습니다."
     },
     {
       "id": "mohw-1492739",
@@ -136,7 +224,18 @@
       "summary": "보건복지부(장관 정은경)는 12월 1일(화)부터 장애인건강주치의 시범사업에 ‘방문재활 서비스’를 신규 도입한다고 밝혔다.",
       "source": "보건복지부 보도자료",
       "date": "2026-12-01",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492739"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492739",
+      "license": "KOGL_1_VERIFIED",
+      "category": "의료·재활",
+      "relevance": "핵심생활",
+      "briefCheckedAt": "2026-12-08",
+      "brief": {
+        "easyTitle": "중증장애인을 위한 방문재활 서비스가 새로 도입돼요",
+        "who": "장애인건강주치의 사업의 '주장애·통합관리'에 참여하는 지체·뇌병변 중증장애인 중 주치의가 방문재활이 필요하다고 판단한 사람이 대상이에요.",
+        "what": "치료사가 가정을 방문해 이동·보행, 근력강화, 일상생활동작 훈련 등을 제공해요. 회당 60분 이상(주 2회 이내), 연간 24회까지 이용 가능하며 본인부담률은 10%예요(차상위 계층 및 의료급여 수급권자는 면제).",
+        "when": "2026년 12월 1일부터 시행돼요. 주치의 평가를 거쳐 구체적인 치료계획을 수립한 후 이용할 수 있어요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-notice-1492753",
@@ -144,7 +243,13 @@
       "summary": "장애물 없는 생활환경(BF) 인증기관 지정 공고",
       "source": "보건복지부 공고",
       "date": "2026-12-01",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492753"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492753",
+      "license": "KOGL_UNVERIFIED_LINK_ONLY",
+      "category": "정책·권익",
+      "relevance": "제외",
+      "subTag": "행정·내부공고",
+      "excludeReason": "부처 내부 파견·행정 지정·기관 입찰/수탁 공고(일반 장애인 실생활 무관)",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-585096",
@@ -152,7 +257,12 @@
       "summary": "(일정변경)(#서초구)'서초 롯데캐슬 아트팰리스' 서울시 장애인 특별공급 기관추천 일정 2차 변경 안내",
       "source": "서울시 복지 소식",
       "date": "2026-12-01",
-      "url": "https://news.seoul.go.kr/welfare/archives/585096"
+      "url": "https://news.seoul.go.kr/welfare/archives/585096",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 일정변경",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-585089",
@@ -160,7 +270,12 @@
       "summary": "(추천명단)(#용인)'용인 반도체클러스터 동일하이빌 파크밸리 2단지' 서울시 장애인 특별공급 기관추천 명단",
       "source": "서울시 복지 소식",
       "date": "2026-12-01",
-      "url": "https://news.seoul.go.kr/welfare/archives/585089"
+      "url": "https://news.seoul.go.kr/welfare/archives/585089",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7431081",
@@ -168,7 +283,14 @@
       "summary": "장애에 대한 이해와 존중, 일상 속 변화로 이끈다",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-12-01",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431081&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431081&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "정책·권익",
+      "relevance": "제외",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08",
+      "duplicateOf": "mohw-1492740",
+      "excludeReason": "동일 보도자료 중복(원글 제외 처리됨)"
     },
     {
       "id": "koddi-press-7431079",
@@ -176,7 +298,12 @@
       "summary": "‘1,500원 아이스크림 사건’이 던진 질문…한국장애인개발원, 장애인 사법접근권 교육 영상 공개",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-12-01",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431079&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431079&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "정책·권익",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7431077",
@@ -184,7 +311,12 @@
       "summary": "개발원 충북센터, 최중증 발달장애인 돌봄 인력 확보·이용기간 연장 현장 의견 청취",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-12-01",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431077&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431077&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7431075",
@@ -192,7 +324,12 @@
       "summary": "개발원 세종센터, 발달장애인 돌봄 확대·생활권별 격차 해소 방안 논의",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-12-01",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431075&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431075&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7431073",
@@ -200,7 +337,12 @@
       "summary": "한국장애인개발원-한국내부통제학회, 위험 예방·관리 위한 내부통제 협력 강화",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-12-01",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431073&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431073&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "정책·권익",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7431071",
@@ -208,7 +350,12 @@
       "summary": "개발원 전북센터, 발달장애인 가족휴식지원 성과 공유…올해 837명 이용",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-12-01",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431071&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431071&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7431069",
@@ -216,7 +363,12 @@
       "summary": "한국장애인개발원, 직원 주도 갈등예방 활동으로 조직혁신대상 ‘장려상’ 수상",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-12-01",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431069&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431069&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "정책·권익",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7431067",
@@ -224,7 +376,12 @@
       "summary": "개발원 충남센터, 최중증 발달장애인 돌봄 현장 경험·운영 과제 공유",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-12-01",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431067&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431067&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7431065",
@@ -232,7 +389,12 @@
       "summary": "영유아 발달정보부터 장애아동 지원서비스까지 한곳에…장애아동지원센터 누리집 개통",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-12-01",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431065&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431065&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "핵심생활",
+      "subTag": "개발원 안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7431063",
@@ -240,7 +402,12 @@
       "summary": "공공기관 감사에 인공지능 활용 방안 모색…한국장애인개발원 등 5개 기관 협력",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-12-01",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431063&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431063&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "정책·권익",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7431061",
@@ -248,7 +415,12 @@
       "summary": "개발원 강원센터, 장애아통합어린이집과 영유아 조기개입 연계 강화",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-12-01",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431061&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431061&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7431057",
@@ -256,7 +428,12 @@
       "summary": "개발원 충북센터, 정신건강·행동지원 교육으로 최중증 발달장애인 돌봄 전문성 높인다",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-12-01",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431057&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431057&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "의료·재활",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7431055",
@@ -264,7 +441,12 @@
       "summary": "개발원 광주센터, 장애인 개인별지원계획에 평생과정설계 반영",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-12-01",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431055&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431055&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "정책·권익",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7431053",
@@ -272,7 +454,12 @@
       "summary": "개발원 경북센터, 발달장애인 긴급돌봄 종사자 소통·협력 지원",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-12-01",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431053&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431053&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "moel-notice-20261100999",
@@ -280,7 +467,13 @@
       "summary": "장애인고용촉진및직업재활기금 집합투자기구평가회사 선정 공고",
       "source": "고용노동부 공지",
       "date": "2026-11-30",
-      "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261100999"
+      "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261100999",
+      "license": "KOGL_UNVERIFIED_LINK_ONLY",
+      "category": "의료·재활",
+      "relevance": "제외",
+      "subTag": "행정·내부공고",
+      "excludeReason": "부처 내부 파견·행정 지정·기관 입찰/수탁 공고(일반 장애인 실생활 무관)",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "mohw-1492719",
@@ -288,7 +481,19 @@
       "summary": "보건복지부(장관 정은경)와 한국장애인개발원(원장 김정열)은 11월 30일(월) 서울시 마포구 소재 청년문화공간 JU에서 제3차 청년 장애인정책 포럼*을 개최해 청년 장애인의 자립과 정보 접근성 강화를 주제로 하여 주요 현안과 정책 개선 과제를 집중적…",
       "source": "보건복지부 보도자료",
       "date": "2026-11-30",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492719"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492719",
+      "license": "KOGL_1_VERIFIED",
+      "category": "정책·권익",
+      "relevance": "정책동향",
+      "briefCheckedAt": "2026-12-08",
+      "excludeReason": "당장 개인이 신청하는 혜택이 아닌 포럼 개최 및 향후 정책 종합계획 반영 등 제도 추진 방향에 관한 내용입니다.",
+      "brief": {
+        "easyTitle": "청년 장애인의 자립과 정보 접근성을 논의하는 포럼이 열렸어요",
+        "who": "원문에 별도 이용 대상이 안 나와 있어요.",
+        "what": "청년 장애인의 자립 지원과 인공지능(AI) 활용 등 정보 접근성을 높이기 위해 제3차 청년 장애인정책 포럼을 개최하고 주요 정책 과제를 논의했어요.",
+        "when": "11월 30일에 포럼이 개최되었으며, 제안사항 및 논의 결과는 향후 제7차 장애인정책 종합계획 수립과정에 반영될 예정이에요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-1492711",
@@ -296,7 +501,18 @@
       "summary": "보건복지부(장관 정은경)는 이러한 내용을 담은 국민건강보험법 시행령과 관련 고시*를 개정하고 12월 1일부터 시행한다고 밝혔다.",
       "source": "보건복지부 보도자료",
       "date": "2026-11-30",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492711"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492711",
+      "license": "KOGL_1_VERIFIED",
+      "category": "의료·재활",
+      "relevance": "핵심생활",
+      "briefCheckedAt": "2026-12-08",
+      "brief": {
+        "easyTitle": "희귀·중증난치질환자와 중증당뇨병 환자 의료비 부담이 줄어요",
+        "who": "136만 명의 희귀·중증난치질환자와 췌장장애 등 중증당뇨병 환자, 자가 배뇨가 불가능한 신경인성 방광 환자가 지원 대상이에요.",
+        "what": "희귀·중증난치질환자의 건강보험 본인부담률이 10%에서 7%로 낮아지고, 당뇨관리기기 및 신경인성 방광 환자의 자가도뇨카테터 건강보험 지원이 대폭 확대돼요.",
+        "when": "12월 1일부터 시행돼요. 의료기관에서 환자등록신청서를 발급받아 공단에 등록한 뒤 요양비를 청구할 수 있으며, 자세한 사항은 국민건강보험공단(1577-1000)으로 문의할 수 있어요."
+      },
+      "briefVerified": true
     },
     {
       "id": "seoul-welfare-585053",
@@ -304,7 +520,12 @@
       "summary": "(새소식2026-133)(#양주)'지웰 엘리움 양주 덕계역' 서울시 장애인 특별공급 기관추천 안내",
       "source": "서울시 복지 소식",
       "date": "2026-11-30",
-      "url": "https://news.seoul.go.kr/welfare/archives/585053"
+      "url": "https://news.seoul.go.kr/welfare/archives/585053",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 신청안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-585047",
@@ -312,7 +533,12 @@
       "summary": "(새소식2026-132)(#수원)'수원당수 B-3블록' 서울시 장애인 특별공급 기관추천 안내",
       "source": "서울시 복지 소식",
       "date": "2026-11-30",
-      "url": "https://news.seoul.go.kr/welfare/archives/585047"
+      "url": "https://news.seoul.go.kr/welfare/archives/585047",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 신청안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "mohw-notice-1492726",
@@ -320,7 +546,12 @@
       "summary": "「중증근육성희귀질환 전문요양병원 건강보험 시범사업」 참여기관 선정 결과 및 지침",
       "source": "보건복지부 공고",
       "date": "2026-11-30",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492726"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492726",
+      "license": "KOGL_UNVERIFIED_LINK_ONLY",
+      "category": "의료·재활",
+      "relevance": "참고소식",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "mohw-1492694",
@@ -328,7 +559,12 @@
       "summary": "퇴원환자 77.2% 재활 위해 지역사회 연계, 국립재활원, 사후관리 지원사업 결과 공유",
       "source": "보건복지부 보도자료",
       "date": "2026-11-27",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492694"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492694",
+      "license": "KOGL_1_VERIFIED",
+      "category": "의료·재활",
+      "relevance": "제외",
+      "briefCheckedAt": "2026-12-08",
+      "excludeReason": "사후관리 지원사업과 시범사업 성과를 공유하는 세미나 개최 소식을 다룬 보도자료예요."
     },
     {
       "id": "koddi-press-7431027",
@@ -336,7 +572,12 @@
       "summary": "개발원 전북센터, 전주지방공소청 등 4개 기관과 발달장애인 맞춤형 교육·취업지원 협력",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-27",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431027&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431027&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7431025",
@@ -344,7 +585,12 @@
       "summary": "한국장애인개발원, 12. 11.까지 ‘마음을 잇는 수어댄스 챌린지’ 진행",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-27",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431025&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431025&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "정책·권익",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7431023",
@@ -352,7 +598,12 @@
       "summary": "한국장애인개발원, 돌봄기관 4곳·장애아동·발달장애인 55가구에 겨울 이불 전달",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-27",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431023&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431023&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7431021",
@@ -360,7 +611,12 @@
       "summary": "개발원 세종센터, 전문지원단 자문으로 최중증 발달장애인 맞춤형 돌봄 해법 모색",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-27",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431021&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431021&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7431019",
@@ -368,7 +624,12 @@
       "summary": "개발원 경북센터, 발달장애인 활동서비스 이용자 맞춤 지원 방법 공유",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-27",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431019&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431019&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "핵심생활",
+      "subTag": "개발원 안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7431017",
@@ -376,7 +637,12 @@
       "summary": "개발원 부산센터, 사립특수학교 3곳과 장애아동 교육·복지서비스 연계",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-27",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431017&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431017&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "정책·권익",
+      "relevance": "핵심생활",
+      "subTag": "개발원 안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7431015",
@@ -384,7 +650,12 @@
       "summary": "“청렴을 일상으로, 투명함을 세상으로”…한국장애인개발원 등 6개 기관, 공동 실천 다짐",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-27",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431015&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431015&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "정책·권익",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "gg-bodo-72099",
@@ -392,7 +663,12 @@
       "summary": "경기도, 공익활동지원센터 운영 수탁기관 12월 7일까지 모집",
       "source": "경기도 보도자료",
       "date": "2026-11-27",
-      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72099"
+      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72099",
+      "license": "KOGL_1_VERIFIED",
+      "category": "정책·권익",
+      "relevance": "제외",
+      "briefCheckedAt": "2026-12-08",
+      "excludeReason": "공익활동지원센터 운영 수탁기관 모집에 관한 행정 입찰 공고로 장애인 일상과 직접 관련이 없습니다."
     },
     {
       "id": "seoul-welfare-584953",
@@ -400,7 +676,12 @@
       "summary": "(새소식2026-128)(#인천)'영종에테르자이르네' 서울시 장애인 특별공급 기관추천 안내",
       "source": "서울시 복지 소식",
       "date": "2026-11-26",
-      "url": "https://news.seoul.go.kr/welfare/archives/584953"
+      "url": "https://news.seoul.go.kr/welfare/archives/584953",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 신청안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584948",
@@ -408,7 +689,12 @@
       "summary": "(새소식2026-127)(#성남)'두산위브 더포레 성남' 서울시 장애인 특별공급 기관추천 안내",
       "source": "서울시 복지 소식",
       "date": "2026-11-26",
-      "url": "https://news.seoul.go.kr/welfare/archives/584948"
+      "url": "https://news.seoul.go.kr/welfare/archives/584948",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 신청안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584968",
@@ -416,7 +702,12 @@
       "summary": "(새소식2026-131)(#평택)'힐스테이트 고덕엘리스트 A35BL' 서울시 장애인 특별공급 기관추천 재안내",
       "source": "서울시 복지 소식",
       "date": "2026-11-26",
-      "url": "https://news.seoul.go.kr/welfare/archives/584968"
+      "url": "https://news.seoul.go.kr/welfare/archives/584968",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 신청안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584962",
@@ -424,7 +715,12 @@
       "summary": "(새소식2026-130)(#평택)'힐스테이트 고덕엘리스트 A34BL' 서울시 장애인 특별공급 기관추천 재안내",
       "source": "서울시 복지 소식",
       "date": "2026-11-26",
-      "url": "https://news.seoul.go.kr/welfare/archives/584962"
+      "url": "https://news.seoul.go.kr/welfare/archives/584962",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 신청안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584959",
@@ -432,7 +728,12 @@
       "summary": "(새소식2026-129)(#평택)'힐스테이트 고덕엘리스트 A31BL' 서울시 장애인 특별공급 기관추천 재안내",
       "source": "서울시 복지 소식",
       "date": "2026-11-26",
-      "url": "https://news.seoul.go.kr/welfare/archives/584959"
+      "url": "https://news.seoul.go.kr/welfare/archives/584959",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 신청안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584983",
@@ -440,7 +741,12 @@
       "summary": "(공지)(#추천명단)장애인 특별공급 기관추천 선정자 공고 명단 일부 변경 공지",
       "source": "서울시 복지 소식",
       "date": "2026-11-26",
-      "url": "https://news.seoul.go.kr/welfare/archives/584983"
+      "url": "https://news.seoul.go.kr/welfare/archives/584983",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584943",
@@ -448,7 +754,12 @@
       "summary": "(일정변경)(#수원)'서수원 제일풍경채 C-4BL' 서울시 장애인 특별공급 기관추천 일정 1차 변경 안내",
       "source": "서울시 복지 소식",
       "date": "2026-11-25",
-      "url": "https://news.seoul.go.kr/welfare/archives/584943"
+      "url": "https://news.seoul.go.kr/welfare/archives/584943",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 일정변경",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584918",
@@ -456,7 +767,12 @@
       "summary": "(추천명단)(#남양주)'왕숙 한신더휴 센텀' 서울시 장애인 특별공급 기관추천 명단",
       "source": "서울시 복지 소식",
       "date": "2026-11-24",
-      "url": "https://news.seoul.go.kr/welfare/archives/584918"
+      "url": "https://news.seoul.go.kr/welfare/archives/584918",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "mohw-1492628",
@@ -464,7 +780,11 @@
       "summary": "보건복지부(장관 정은경)는 11월 23일(월) 제81차 중앙생활보장위원회(위원장: 보건복지부 장관)의 심의·의결을 거쳐, 향후 3년간의 기초생활보장제도 정책방향과 개선 과제를 담은 「제4차 기초생활보장 종합계획(2027~2029)」을 발표하였다.",
       "source": "보건복지부 보도자료",
       "date": "2026-11-23",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492628"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492628",
+      "license": "KOGL_1_VERIFIED",
+      "category": "수당·생활지원",
+      "relevance": "참고소식",
+      "subTag": "기관소식"
     },
     {
       "id": "seoul-welfare-584846",
@@ -472,7 +792,12 @@
       "summary": "(일정변경)(#서초구)'디에이치 반포124' 서울시 장애인 특별공급 기관추천 일정 1차 변경 안내",
       "source": "서울시 복지 소식",
       "date": "2026-11-23",
-      "url": "https://news.seoul.go.kr/welfare/archives/584846"
+      "url": "https://news.seoul.go.kr/welfare/archives/584846",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 일정변경",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "mohw-1492633",
@@ -480,7 +805,11 @@
       "summary": "보건복지부(장관 정은경)는 11월 23일(월) 경찰청(치안총감 김종철), 한국장애인개발원(원장 김정열)과 함께 발달장애인의 형사·사법절차상 권리 보장을 위한 기관 간 협력 성과를 공유하고 널리 알리기 위해「발달장애인법 시행 11주년 기념 합동 인권 …",
       "source": "보건복지부 보도자료",
       "date": "2026-11-23",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492633"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492633",
+      "license": "KOGL_1_VERIFIED",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "기관소식"
     },
     {
       "id": "koddi-press-7430967",
@@ -488,7 +817,12 @@
       "summary": "한국장애인개발원·한국기자협회, 제1회 장애인권 우수보도 기자상 수상작 3편 선정",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-23",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430967&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430967&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "정책·권익",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430965",
@@ -496,7 +830,12 @@
       "summary": "복지부-개발원-경찰청, 발달장애인 조사부터 일상 회복까지 지원 잇는다",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-23",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430965&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430965&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "mohw-1492621",
@@ -504,7 +843,11 @@
       "summary": "보건복지부(장관 정은경)는 한국사회복지공제회, 한국장애인개발원과 함께 발달장애인 돌봄 종사자를 두텁게 보호하기 위해 ‘발달장애인지원사업 종합공제’(이하 종합공제)를 개선하여 현장의 보장 공백을 해소한다고 밝혔다.",
       "source": "보건복지부 보도자료",
       "date": "2026-11-22",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492621"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492621",
+      "license": "KOGL_1_VERIFIED",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "기관소식"
     },
     {
       "id": "koddi-press-7430949",
@@ -512,7 +855,12 @@
       "summary": "개발원 전북센터, 발달장애인 공공후견 현장 과제 논의",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-20",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430949&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430949&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430947",
@@ -520,7 +868,13 @@
       "summary": "개발원 충남센터-전국장애아동보육제공기관협의회 충남협의회, 발달지연 아동 조기발견·조기개입 맞손",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-20",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430947&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430947&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "제외",
+      "subTag": "행사·협약",
+      "excludeReason": "기관 행사·성과공유·업무협약 보도자료(실생활 직접 신청·변경 사항 없음)",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430945",
@@ -528,7 +882,12 @@
       "summary": "개발원 제주센터-대한물리치료사협회 제주지부, 장애아동 지원을 위한 물리치료 자문체계 구축",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-20",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430945&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430945&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "의료·재활",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430943",
@@ -536,7 +895,12 @@
       "summary": "개발원 광주센터, 장애아동 개인별지원계획·영유아 조기개입서비스 연계",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-20",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430943&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430943&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "핵심생활",
+      "subTag": "개발원 안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430941",
@@ -544,7 +908,12 @@
       "summary": "개발원 경기센터, 어린이집과 장애아동 조기발견·조기개입 서비스 연계 강화",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-20",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430941&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430941&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "정책·권익",
+      "relevance": "핵심생활",
+      "subTag": "개발원 안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430937",
@@ -552,7 +921,12 @@
       "summary": "충북 발달장애인 활동서비스, 현장의 목소리로 더 나은 방향을 찾다",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-20",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430937&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430937&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "핵심생활",
+      "subTag": "개발원 안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430935",
@@ -560,7 +934,12 @@
       "summary": "개발원 제주센터, 자기결정부터 올레길 완주까지… 발달장애인 지원 사례 공유",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-20",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430935&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430935&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430933",
@@ -568,7 +947,12 @@
       "summary": "개발원 전북센터-원광대학교 WON 웰니스센터, 발달장애인 건강·가족 심리 지원 협력",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-20",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430933&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430933&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "의료·재활",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430931",
@@ -576,7 +960,13 @@
       "summary": "개발원 부산센터-부산광역시피해장애아동쉼터, 피해장애아동 회복·권리구제 위해 맞손",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-20",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430931&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430931&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "정책·권익",
+      "relevance": "제외",
+      "subTag": "행사·협약",
+      "excludeReason": "기관 행사·성과공유·업무협약 보도자료(실생활 직접 신청·변경 사항 없음)",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584836",
@@ -584,7 +974,12 @@
       "summary": "서울시립미래형장애인직업재활시설 굿윌스토어 밀알송파점 영업담당(종사자) 채용계획",
       "source": "서울시 복지 소식",
       "date": "2026-11-20",
-      "url": "https://news.seoul.go.kr/welfare/archives/584836"
+      "url": "https://news.seoul.go.kr/welfare/archives/584836",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "의료·재활",
+      "relevance": "참고소식",
+      "subTag": "서울시 복지",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430957",
@@ -592,7 +987,12 @@
       "summary": "개발원 대구센터, 최중증 발달장애인 맞춤형 행동지원 성과 공유",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-20",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430957&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430957&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430955",
@@ -600,7 +1000,12 @@
       "summary": "강원특별자치도장애아동·발달장애인지원센터 19일 문 열어",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-20",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430955&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430955&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430953",
@@ -608,7 +1013,12 @@
       "summary": "개발원 충남센터, 발달장애인 경제적 피해 예방·분쟁 대응 방법 안내",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-20",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430953&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430953&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584800",
@@ -616,7 +1026,12 @@
       "summary": "(일정변경)(#광주)'경기광주역 롯데캐슬 시그니처 2단지' 서울시 장애인 특별공급 기관추천 일정 6차 변경 안내",
       "source": "서울시 복지 소식",
       "date": "2026-11-19",
-      "url": "https://news.seoul.go.kr/welfare/archives/584800"
+      "url": "https://news.seoul.go.kr/welfare/archives/584800",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 일정변경",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584786",
@@ -624,7 +1039,12 @@
       "summary": "(추천명단)(#종로구)'경희궁 에피트' 서울시 장애인 특별공급 기관추천 명단",
       "source": "서울시 복지 소식",
       "date": "2026-11-19",
-      "url": "https://news.seoul.go.kr/welfare/archives/584786"
+      "url": "https://news.seoul.go.kr/welfare/archives/584786",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584774",
@@ -632,7 +1052,12 @@
       "summary": "(추천명단)(#안산)'아르뮤제자이' 서울시 장애인 특별공급 기관추천 명단",
       "source": "서울시 복지 소식",
       "date": "2026-11-18",
-      "url": "https://news.seoul.go.kr/welfare/archives/584774"
+      "url": "https://news.seoul.go.kr/welfare/archives/584774",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "gg-bodo-72007",
@@ -640,7 +1065,13 @@
       "summary": "경기도, 노후 공동주택 전기·소방 합동점검…안전취약계층 화재예방 강화",
       "source": "경기도 보도자료",
       "date": "2026-11-18",
-      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72007"
+      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72007",
+      "license": "KOGL_UNVERIFIED_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08",
+      "duplicateOf": "gg-bodo-72016"
     },
     {
       "id": "seoul-welfare-584778",
@@ -648,7 +1079,12 @@
       "summary": "(추천명단)(#부천)'부천대장 하우스토리 디센트' 서울시 장애인 특별공급 기관추천 명단",
       "source": "서울시 복지 소식",
       "date": "2026-11-18",
-      "url": "https://news.seoul.go.kr/welfare/archives/584778"
+      "url": "https://news.seoul.go.kr/welfare/archives/584778",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "gg-bodo-72016",
@@ -656,7 +1092,11 @@
       "summary": "경기도, 노후 공동주택 전기·소방 합동점검…안전취약계층 화재예방 강화",
       "source": "경기도 보도자료",
       "date": "2026-11-18",
-      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72016"
+      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72016",
+      "license": "KOGL_1_VERIFIED",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "기관소식"
     },
     {
       "id": "seoul-welfare-584715",
@@ -664,7 +1104,12 @@
       "summary": "(일정변경)(#성북구)'해링턴 플레이스 장위포레' 서울시 장애인 특별공급 기관추천 일정 1차 변경 안내",
       "source": "서울시 복지 소식",
       "date": "2026-11-17",
-      "url": "https://news.seoul.go.kr/welfare/archives/584715"
+      "url": "https://news.seoul.go.kr/welfare/archives/584715",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 일정변경",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584760",
@@ -672,7 +1117,12 @@
       "summary": "(추천명단)(#영등포구)'해링턴 플레이스 문래' 서울시 장애인 특별공급 기관추천 명단",
       "source": "서울시 복지 소식",
       "date": "2026-11-17",
-      "url": "https://news.seoul.go.kr/welfare/archives/584760"
+      "url": "https://news.seoul.go.kr/welfare/archives/584760",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "gg-bodo-72000",
@@ -680,7 +1130,11 @@
       "summary": "배움이 일상이 되는 경기도…‘제6회 경기도 평생학습대상’ 우수사례 12건 선정",
       "source": "경기도 보도자료",
       "date": "2026-11-17",
-      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72000"
+      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72000",
+      "license": "KOGL_1_VERIFIED",
+      "category": "정책·권익",
+      "relevance": "참고소식",
+      "subTag": "기관소식"
     },
     {
       "id": "mohw-1492560",
@@ -688,7 +1142,11 @@
       "summary": "보건복지부(장관 정은경)는 정은경 장관이 11월 16일(월) 오후 4시 서울대학교병원 발달장애인 거점병원？행동발달증진센터를 방문하여 발달장애인 의료지원 현황을 살펴보고, 발달장애인의 의료접근성 제고 및 응급의료 체계 연계 방안을 논의하였다고 밝혔다.",
       "source": "보건복지부 보도자료",
       "date": "2026-11-16",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492560"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492560",
+      "license": "KOGL_1_VERIFIED",
+      "category": "의료·재활",
+      "relevance": "참고소식",
+      "subTag": "기관소식"
     },
     {
       "id": "seoul-welfare-584709",
@@ -696,7 +1154,12 @@
       "summary": "(일정변경)(#광주)'경기광주역 롯데캐슬 시그니처 2단지' 서울시 장애인 특별공급 기관추천 일정 5차 변경 안내",
       "source": "서울시 복지 소식",
       "date": "2026-11-16",
-      "url": "https://news.seoul.go.kr/welfare/archives/584709"
+      "url": "https://news.seoul.go.kr/welfare/archives/584709",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 일정변경",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430905",
@@ -704,7 +1167,13 @@
       "summary": "한국장애인개발원·서울관광재단, ‘누구나 누리는 관광’으로 한국 장애정책 알리기 위해 맞손",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-16",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430905&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430905&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "정책·권익",
+      "relevance": "제외",
+      "subTag": "행사·협약",
+      "excludeReason": "기관 행사·성과공유·업무협약 보도자료(실생활 직접 신청·변경 사항 없음)",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430903",
@@ -712,7 +1181,13 @@
       "summary": "한국장애인개발원, 전 직원 워크숍서 인권·윤리경영·상호존중 실천 다짐",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-16",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430903&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430903&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "정책·권익",
+      "relevance": "제외",
+      "subTag": "행사·협약",
+      "excludeReason": "기관 행사·성과공유·업무협약 보도자료(실생활 직접 신청·변경 사항 없음)",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430899",
@@ -720,7 +1195,12 @@
       "summary": "개발원 서울센터, 서울시 공무원 발달장애인 공공후견 실무역량 강화",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-16",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430899&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430899&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430897",
@@ -728,7 +1208,12 @@
       "summary": "개발원 전북센터, 장애영유아의 선택과 표현 존중하는 ‘오감 톡톡, 맛있는 동행’ 개최",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-16",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430897&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430897&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430895",
@@ -736,7 +1221,12 @@
       "summary": "한국장애인개발원, 2026년 국가통계 통합DB 자료관리 최우수기관’ 선정",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-16",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430895&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430895&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "정책·권익",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430893",
@@ -744,7 +1234,12 @@
       "summary": "개발원 전남센터, 전남광주통합특별시 공무원 대상 발달장애인 지원사업 실무교육 실시",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-16",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430893&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430893&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "핵심생활",
+      "subTag": "개발원 안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584691",
@@ -752,7 +1247,12 @@
       "summary": "(추천명단)(#중랑구)'중화역 라온프라이빗 센트로' 서울시 장애인 특별공급 기관추천 명단(재정정)",
       "source": "서울시 복지 소식",
       "date": "2026-11-13",
-      "url": "https://news.seoul.go.kr/welfare/archives/584691"
+      "url": "https://news.seoul.go.kr/welfare/archives/584691",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584685",
@@ -760,7 +1260,12 @@
       "summary": "(추천명단)(#중랑구)'중화역 라온프라이빗 센트로' 서울시 장애인 특별공급 기관추천 명단(정정)",
       "source": "서울시 복지 소식",
       "date": "2026-11-12",
-      "url": "https://news.seoul.go.kr/welfare/archives/584685"
+      "url": "https://news.seoul.go.kr/welfare/archives/584685",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "gg-bodo-71976",
@@ -768,7 +1273,11 @@
       "summary": "경기도공익활동지원센터, 5개 시군서 시민사회 활성화 공론장 개최",
       "source": "경기도 보도자료",
       "date": "2026-11-12",
-      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=71976"
+      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=71976",
+      "license": "KOGL_1_VERIFIED",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "기관소식"
     },
     {
       "id": "seoul-welfare-584616",
@@ -776,7 +1285,12 @@
       "summary": "(추천명단)(#중랑구)'중화역 라온프라이빗 센트로' 서울시 장애인 특별공급 기관추천 명단",
       "source": "서울시 복지 소식",
       "date": "2026-11-11",
-      "url": "https://news.seoul.go.kr/welfare/archives/584616"
+      "url": "https://news.seoul.go.kr/welfare/archives/584616",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584608",
@@ -784,7 +1298,12 @@
       "summary": "(추천명단)(#광주)'제일풍경채 광주 포에듀' 서울시 장애인 특별공급 기관추천 명단",
       "source": "서울시 복지 소식",
       "date": "2026-11-11",
-      "url": "https://news.seoul.go.kr/welfare/archives/584608"
+      "url": "https://news.seoul.go.kr/welfare/archives/584608",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584565",
@@ -792,7 +1311,12 @@
       "summary": "(추천명단)(#의정부)'의정부역 펠리스타워 양우내안愛' 서울시 장애인 특별공급 기관추천 명단",
       "source": "서울시 복지 소식",
       "date": "2026-11-10",
-      "url": "https://news.seoul.go.kr/welfare/archives/584565"
+      "url": "https://news.seoul.go.kr/welfare/archives/584565",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584559",
@@ -800,7 +1324,12 @@
       "summary": "(새소식2026-126)(#의정부)'의정부법조타운 S3블록' 서울시 장애인 특별공급 기관추천 안내",
       "source": "서울시 복지 소식",
       "date": "2026-11-10",
-      "url": "https://news.seoul.go.kr/welfare/archives/584559"
+      "url": "https://news.seoul.go.kr/welfare/archives/584559",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 신청안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584554",
@@ -808,7 +1337,12 @@
       "summary": "(새소식2026-125)(#의정부)'의정부법조타운 S1블록' 서울시 장애인 특별공급 기관추천 안내",
       "source": "서울시 복지 소식",
       "date": "2026-11-10",
-      "url": "https://news.seoul.go.kr/welfare/archives/584554"
+      "url": "https://news.seoul.go.kr/welfare/archives/584554",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 신청안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584549",
@@ -816,7 +1350,12 @@
       "summary": "(새소식2026-124)(#화성)'병점복합 주복1블록' 서울시 장애인 특별공급 기관추천 안내",
       "source": "서울시 복지 소식",
       "date": "2026-11-10",
-      "url": "https://news.seoul.go.kr/welfare/archives/584549"
+      "url": "https://news.seoul.go.kr/welfare/archives/584549",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 신청안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584544",
@@ -824,7 +1363,12 @@
       "summary": "(새소식2026-123)(#수원)'서수원 제일풍경채 C-4BL' 서울시 장애인 특별공급 기관추천 안내",
       "source": "서울시 복지 소식",
       "date": "2026-11-10",
-      "url": "https://news.seoul.go.kr/welfare/archives/584544"
+      "url": "https://news.seoul.go.kr/welfare/archives/584544",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 신청안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "gg-bodo-71957",
@@ -832,7 +1376,11 @@
       "summary": "경기도공익활동지원센터, 기업·공익단체 협력사례 공유 행사 17일 개최",
       "source": "경기도 보도자료",
       "date": "2026-11-10",
-      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=71957"
+      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=71957",
+      "license": "KOGL_1_VERIFIED",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "기관소식"
     },
     {
       "id": "koddi-press-7430845",
@@ -840,7 +1388,12 @@
       "summary": "개발원 전북센터, 최중증 발달장애인 개별 욕구에 맞는 돌봄 방안 모색",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-10",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430845&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430845&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430843",
@@ -848,7 +1401,12 @@
       "summary": "개발원 충남센터-금산군장애인복지관, 장애아동·발달장애인 복지서비스 연계 협력",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-10",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430843&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430843&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "핵심생활",
+      "subTag": "개발원 안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430839",
@@ -856,7 +1414,12 @@
       "summary": "개발원 서울센터, 관악구발달장애인평생교육센터와 발달장애인·가족 복지서비스 연계 협력",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-10",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430839&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430839&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "핵심생활",
+      "subTag": "개발원 안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430837",
@@ -864,7 +1427,12 @@
       "summary": "개발원 대구센터, 영유아 발달지연 조기발견 위한 실무자 교육 실시",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-10",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430837&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430837&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430835",
@@ -872,7 +1440,12 @@
       "summary": "개발원 부산센터, ‘하나되는 학마을잔치’서 퀴즈로 발달장애 이해 도와",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-10",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430835&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430835&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430833",
@@ -880,7 +1453,12 @@
       "summary": "발달장애인 행동통제보다 이해와 예방을",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-10",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430833&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430833&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430831",
@@ -888,7 +1466,12 @@
       "summary": "개발원 충북센터, 발달장애인 공공후견인 후보자 확보 방안 논의",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-10",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430831&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430831&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430829",
@@ -896,7 +1479,12 @@
       "summary": "개발원 제주센터-제주영유아발달지원센터, 발달지연 영유아·장애아동 맞춤형 지원 협력",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-10",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430829&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430829&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430827",
@@ -904,7 +1492,12 @@
       "summary": "개발원 전북센터, 발달장애인 의사·선택 존중하는 활동서비스 지원 사례 공유",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-10",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430827&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430827&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "핵심생활",
+      "subTag": "개발원 안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430825",
@@ -912,7 +1505,12 @@
       "summary": "개발원 부산센터-메드윌병원, 장애위험 영유아·장애아동 맞춤형 지원 협력",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-10",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430825&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430825&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "의료·재활",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430823",
@@ -920,7 +1518,12 @@
       "summary": "개발원 대전센터, 개소 10주년 맞아 발달장애인 지원 성과와 발전 방향 나눈다",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-10",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430823&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430823&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "핵심생활",
+      "subTag": "개발원 안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "koddi-press-7430821",
@@ -928,7 +1531,12 @@
       "summary": "개발원 경북센터, ‘2026 배리어프리 樂(낙) 페스타’서 장애아동·발달장애인 복지서비스 안내",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-10",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430821&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430821&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "돌봄·활동지원",
+      "relevance": "핵심생활",
+      "subTag": "개발원 안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "mohw-1492473",
@@ -936,7 +1544,11 @@
       "summary": "국립재활원 사용적합성평가지원센터 ISO 13485 국제 인증 획득",
       "source": "보건복지부 보도자료",
       "date": "2026-11-09",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492473"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492473",
+      "license": "KOGL_1_VERIFIED",
+      "category": "의료·재활",
+      "relevance": "참고소식",
+      "subTag": "기관소식"
     },
     {
       "id": "seoul-welfare-584505",
@@ -944,7 +1556,12 @@
       "summary": "(일정변경)(#광주)'경기광주역 롯데캐슬 시그니처 2단지' 서울시 장애인 특별공급 기관추천 일정 4차 변경 안내",
       "source": "서울시 복지 소식",
       "date": "2026-11-09",
-      "url": "https://news.seoul.go.kr/welfare/archives/584505"
+      "url": "https://news.seoul.go.kr/welfare/archives/584505",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 일정변경",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584515",
@@ -952,7 +1569,12 @@
       "summary": "(추천명단)(#종로구)'종로써밋39아레나' 서울시 장애인 특별공급 기관추천 명단",
       "source": "서울시 복지 소식",
       "date": "2026-11-09",
-      "url": "https://news.seoul.go.kr/welfare/archives/584515"
+      "url": "https://news.seoul.go.kr/welfare/archives/584515",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584519",
@@ -960,7 +1582,12 @@
       "summary": "(일정변경)(#종로구)'경희궁 에피트' 서울시 장애인 특별공급 기관추천 일정 2차 변경 안내",
       "source": "서울시 복지 소식",
       "date": "2026-11-09",
-      "url": "https://news.seoul.go.kr/welfare/archives/584519"
+      "url": "https://news.seoul.go.kr/welfare/archives/584519",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 일정변경",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "mohw-1492471",
@@ -968,7 +1595,11 @@
       "summary": "보건복지부(장관 정은경)는 중앙장애인권익옹호기관(기관장 박정식)과 11월 7일(토) 오후 1시부터 5시까지 2026 발달장애인 가족치유워크숍(국립도서관·‘소소한 소통’ 공동 주최)에 참석하여, ‘나를 지키는 안전한 일상’을 주제로 홍보부스를 운영한다…",
       "source": "보건복지부 보도자료",
       "date": "2026-11-07",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492471"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492471",
+      "license": "KOGL_1_VERIFIED",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "기관소식"
     },
     {
       "id": "mohw-1492464",
@@ -976,7 +1607,11 @@
       "summary": "보건복지부(장관 정은경)는 희귀질환치료제 신속등재 시범사업 공모 및 평가 결과, 대상 약제를 선정했다고 밝혔다.",
       "source": "보건복지부 보도자료",
       "date": "2026-11-06",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492464"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492464",
+      "license": "KOGL_1_VERIFIED",
+      "category": "의료·재활",
+      "relevance": "참고소식",
+      "subTag": "기관소식"
     },
     {
       "id": "mohw-1492463",
@@ -984,7 +1619,11 @@
       "summary": "연구실 기술이 실제 현장의 제품과 서비스로 국립재활원, 자체개발 재활기술 5건 민간 이전",
       "source": "보건복지부 보도자료",
       "date": "2026-11-06",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492463"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492463",
+      "license": "KOGL_1_VERIFIED",
+      "category": "의료·재활",
+      "relevance": "참고소식",
+      "subTag": "기관소식"
     },
     {
       "id": "mohw-1492456",
@@ -992,7 +1631,11 @@
       "summary": "보건복지부(장관 정은경)는 KBS(사장 박장범), 사회복지공동모금회(회장 윤여준)와 공동으로 11월 5일(목) 오후 3시 KBS 신관 공개홀에서 「2026년 제15회 대한민국 나눔국민대상」 시상식을 개최해 자원봉사와 기부 등 다양한 분야에서 헌신한 …",
       "source": "보건복지부 보도자료",
       "date": "2026-11-05",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492456"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492456",
+      "license": "KOGL_1_VERIFIED",
+      "category": "정책·권익",
+      "relevance": "참고소식",
+      "subTag": "기관소식"
     },
     {
       "id": "seoul-welfare-584476",
@@ -1000,7 +1643,12 @@
       "summary": "(새소식2026-122)(#성북구)'해링턴 플레이스 장위포레' 서울시 장애인 특별공급 기관추천 안내",
       "source": "서울시 복지 소식",
       "date": "2026-11-05",
-      "url": "https://news.seoul.go.kr/welfare/archives/584476"
+      "url": "https://news.seoul.go.kr/welfare/archives/584476",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 신청안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584471",
@@ -1008,7 +1656,12 @@
       "summary": "(새소식2026-121)(#용인)'용인 반도체클러스터 라온프라이빗 파크원' 서울시 장애인 특별공급 기관추천 안내",
       "source": "서울시 복지 소식",
       "date": "2026-11-05",
-      "url": "https://news.seoul.go.kr/welfare/archives/584471"
+      "url": "https://news.seoul.go.kr/welfare/archives/584471",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 신청안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584466",
@@ -1016,7 +1669,12 @@
       "summary": "(새소식2026-120)(#동대문구)'장안 솔렌시아 아파트' 서울시 장애인 특별공급 기관추천 안내",
       "source": "서울시 복지 소식",
       "date": "2026-11-05",
-      "url": "https://news.seoul.go.kr/welfare/archives/584466"
+      "url": "https://news.seoul.go.kr/welfare/archives/584466",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 신청안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584460",
@@ -1024,7 +1682,12 @@
       "summary": "(새소식2026-119)(#용인)'용인 반도체클러스터 동일하이빌 파크밸리 2단지' 서울시 장애인 특별공급 기관추천 안내",
       "source": "서울시 복지 소식",
       "date": "2026-11-05",
-      "url": "https://news.seoul.go.kr/welfare/archives/584460"
+      "url": "https://news.seoul.go.kr/welfare/archives/584460",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 신청안내",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584455",
@@ -1032,7 +1695,12 @@
       "summary": "(일정변경)(#중랑구)'중화역 라온프라이빗 센트로' 서울시 장애인 특별공급 기관추천 일정 3차 변경 안내",
       "source": "서울시 복지 소식",
       "date": "2026-11-05",
-      "url": "https://news.seoul.go.kr/welfare/archives/584455"
+      "url": "https://news.seoul.go.kr/welfare/archives/584455",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 일정변경",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "moel-notice-20261100120",
@@ -1040,7 +1708,12 @@
       "summary": "2027년 장애인고용촉진 유공 정부포상 공고",
       "source": "고용노동부 공지",
       "date": "2026-11-04",
-      "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261100120"
+      "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261100120",
+      "license": "KOGL_UNVERIFIED_LINK_ONLY",
+      "category": "일자리·고용",
+      "relevance": "참고소식",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584381",
@@ -1048,7 +1721,12 @@
       "summary": "(추천명단)(#수원)'광교 자연앤 센트레빌' 서울시 장애인 특별공급 기관추천 명단",
       "source": "서울시 복지 소식",
       "date": "2026-11-04",
-      "url": "https://news.seoul.go.kr/welfare/archives/584381"
+      "url": "https://news.seoul.go.kr/welfare/archives/584381",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "seoul-welfare-584390",
@@ -1056,7 +1734,12 @@
       "summary": "(추천명단)(#구리)'구리갈매역세권 B-1블록 신안인스빌 디센트' 서울시 장애인 특별공급 기관추천 명단",
       "source": "서울시 복지 소식",
       "date": "2026-11-04",
-      "url": "https://news.seoul.go.kr/welfare/archives/584390"
+      "url": "https://news.seoul.go.kr/welfare/archives/584390",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "mohw-1492422",
@@ -1064,7 +1747,11 @@
       "summary": "보건복지부(장관 정은경)는 24시간 의료서비스 집중지원이 필요한 중증장애인에게 전문적인 간호 및 돌봄 서비스를 제공하는 의료집중형 장애인 거주시설인 ‘로뎀’(대전 대덕구 소재)을 11월 3일(화)에 전국 최초로 개소했다고 밝혔다.",
       "source": "보건복지부 보도자료",
       "date": "2026-11-03",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492422"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492422",
+      "license": "KOGL_1_VERIFIED",
+      "category": "의료·재활",
+      "relevance": "참고소식",
+      "subTag": "기관소식"
     },
     {
       "id": "mohw-1492420",
@@ -1072,7 +1759,11 @@
       "summary": "보건복지부(장관 정은경)는 보행상 어려움을 겪는 장애아동과 어르신들의 이동 편의를 높이고, 현장의 불필요한 규제를 개선하기 위해 「장애인·노인·임산부 등의 편의증진 보장에 관한 법률 시행령」 개정안을 마련하였으며, 11월 3일(화) 국무회의에서 의결…",
       "source": "보건복지부 보도자료",
       "date": "2026-11-03",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492420"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492420",
+      "license": "KOGL_1_VERIFIED",
+      "category": "정책·권익",
+      "relevance": "참고소식",
+      "subTag": "기관소식"
     },
     {
       "id": "mohw-notice-1492401",
@@ -1080,7 +1771,12 @@
       "summary": "2027년도 장애인 재활훈련지원사업 수행기관 공모",
       "source": "보건복지부 공고",
       "date": "2026-11-02",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492401"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492401",
+      "license": "KOGL_UNVERIFIED_LINK_ONLY",
+      "category": "의료·재활",
+      "relevance": "참고소식",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "mohw-1492369",
@@ -1088,7 +1784,19 @@
       "summary": "보건복지부(장관 정은경)와 중앙장애인권익옹호기관은 10월 30일(금), 장애인학대 신고사례를 종합 분석한 ‘2025 장애인학대 현황보고서’를 발간하였다.",
       "source": "보건복지부 보도자료",
       "date": "2026-10-30",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492369"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492369",
+      "license": "KOGL_1_VERIFIED",
+      "category": "정책·권익",
+      "relevance": "정책동향",
+      "briefCheckedAt": "2026-12-08",
+      "excludeReason": "2025 장애인학대 현황보고서 발간에 따른 신고 접수 및 학대 사례 통계 발표 내용이에요.",
+      "brief": {
+        "easyTitle": "2025년 장애인학대 현황보고서 발표",
+        "who": "원문에 별도 이용 대상이 안 나와 있어요.",
+        "what": "보건복지부가 2025년 장애인학대 현황보고서를 발간하였으며, 전체 신고건수는 6,608건으로 전년 대비 9.6% 증가했어요.",
+        "when": "원문에 별도 신청·시행 일정이 안 나와 있어요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-1492362",
@@ -1096,7 +1804,18 @@
       "summary": "보건복지부(장관 정은경)는 10월 29일(목) 우정사업본부와 「집배원이 전달하는 그냥드림」 시범사업 추진을 위한 업무협약을 체결한다고 밝혔다.",
       "source": "보건복지부 보도자료",
       "date": "2026-10-29",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492362"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492362",
+      "license": "KOGL_1_VERIFIED",
+      "category": "수당·생활지원",
+      "relevance": "핵심생활",
+      "briefCheckedAt": "2026-12-08",
+      "brief": {
+        "easyTitle": "집배원이 집으로 찾아와 먹거리를 전하고 안부를 살펴요",
+        "who": "거동이 불편한 장애인이나 어르신, 섬·벽지 주민 등 그냥드림 코너를 직접 방문하기 어려운 분들이 이용 대상이에요.",
+        "what": "우체국 집배원이 가정으로 먹거리와 생필품 꾸러미를 배달하면서 건강, 주거, 위생 상태 등 안부를 함께 확인해 줘요.",
+        "when": "전국 10개 시군구에서 먼저 시작하며, 거주지 행정복지센터나 복지위기알림앱 등을 통해 신청할 수 있어요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-1492361",
@@ -1104,7 +1823,18 @@
       "summary": "보건복지부(장관 정은경)와 한국장애인개발원(원장 김정열)은 10월 29일(목) 오후 2시 서울 용산구 소재 피스앤파크컨벤션에서 ‘2027년 장애인일자리 사업설명회’를 개최해 차년도 사업 규모 확대 및 신규 직무 도입 등 주요 변경 사항을 사전 안내하…",
       "source": "보건복지부 보도자료",
       "date": "2026-10-29",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492361"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492361",
+      "license": "KOGL_1_VERIFIED",
+      "category": "일자리·고용",
+      "relevance": "핵심생활",
+      "briefCheckedAt": "2026-12-08",
+      "brief": {
+        "easyTitle": "2027년 장애인일자리 2,600명 늘어 3만 8천 명 모집해요",
+        "who": "취업에 어려움을 겪고 있는 18세 이상 미취업 등록장애인이 참여할 수 있어요.",
+        "what": "2027년 장애인일자리 지원규모가 2,600명 늘어난 3만 8,446명으로 확대되고, 장애인 편의시설 모니터링 등 맞춤형 직무도 새로 생겨요.",
+        "when": "참여자 모집은 올해 11월부터 12월까지 지방정부별로 진행돼요. 구체적인 일정과 신청 방법은 거주지 시·군·구청에 문의하면 돼요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-1492358",
@@ -1112,7 +1842,19 @@
       "summary": "장애인 건강 수준과 격차, 건강지표로 본다 「2026년 장애인 건강보건통계 콘퍼런스」 개최",
       "source": "보건복지부 보도자료",
       "date": "2026-10-29",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492358"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492358",
+      "license": "KOGL_1_VERIFIED",
+      "category": "의료·재활",
+      "relevance": "정책동향",
+      "briefCheckedAt": "2026-12-08",
+      "excludeReason": "장애인 건강보건통계 주요 결과를 공유하고 활용 방안을 논의하는 콘퍼런스 개최 소식으로 개인이 당장 신청하는 지원 사업은 아니에요.",
+      "brief": {
+        "easyTitle": "2026년 장애인 건강보건통계 콘퍼런스 개최",
+        "who": "원문에 별도 이용 대상이 안 나와 있어요.",
+        "what": "국립재활원에서 장애인 건강보건통계 주요 결과를 공유하고 건강지표 활용 방안을 논의하는 콘퍼런스를 개최했어요. 상세 통계 자료는 국립재활원 누리집과 국가통계포털에서 누구나 열람할 수 있어요.",
+        "when": "콘퍼런스는 10월 29일 목요일 오후 1시 30분에 국립재활원 나래관 3층 중강당에서 개최되었어요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-1492352",
@@ -1120,7 +1862,18 @@
       "summary": "보건복지부(정은경)는 ‘선제지원 복지’ 체계 구축을 위해 사회보장급여법 등 4개 법률*의 시행령과 시행규칙 개정안을 10월 30일(금)부터 12월 9일(수)까지 입법 예고한다고 밝혔다.",
       "source": "보건복지부 보도자료",
       "date": "2026-10-29",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492352"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492352",
+      "license": "KOGL_1_VERIFIED",
+      "category": "수당·생활지원",
+      "relevance": "핵심생활",
+      "briefCheckedAt": "2026-12-08",
+      "brief": {
+        "easyTitle": "장애인연금과 복지급여, 신청 안 해도 먼저 지원해요",
+        "who": "생계·의료급여 수급자와 장애의 정도가 심한 장애인 등이 해당돼요.",
+        "what": "생계·의료급여 수급자의 장애인연금 신청 간주 제도를 도입해 서류 제출을 간소화하고, 위기 시 공무원이 동의 없이도 복지급여를 직권 신청할 수 있게 지원을 확대해요.",
+        "when": "신청주의 개선 관련 법률은 2027년 1월 21일부터 시행될 예정이며, 하위법령 개정안은 10월 30일부터 12월 9일까지 입법예고돼요."
+      },
+      "briefVerified": true
     },
     {
       "id": "moel-notice-20261000987",
@@ -1128,7 +1881,12 @@
       "summary": "2026년 장애인고용 우수사업주 선정 공고",
       "source": "고용노동부 공지",
       "date": "2026-10-29",
-      "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261000987"
+      "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261000987",
+      "license": "KOGL_UNVERIFIED_LINK_ONLY",
+      "category": "일자리·고용",
+      "relevance": "참고소식",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "mohw-1492312",
@@ -1136,7 +1894,19 @@
       "summary": "보건복지부(장관 정은경)는 10월 23일(금) 주요 장애인 부모단체와 간담회를 개최하여 「발달장애인 돌봄 국가책임제 추진방안」의 이행과 돌봄 사각지대에 놓인 위기가구 지원 등을 위한 협력 방안을 논의하였다고 밝혔다.",
       "source": "보건복지부 보도자료",
       "date": "2026-10-23",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492312"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492312",
+      "license": "KOGL_1_VERIFIED",
+      "category": "정책·권익",
+      "relevance": "정책동향",
+      "briefCheckedAt": "2026-12-08",
+      "excludeReason": "발달장애인 돌봄 국가책임제 추진과 위기가구 지원을 위해 부모단체와 의견을 나눈 간담회 내용으로, 개인이 당장 신청하는 서비스 안내는 아니에요.",
+      "brief": {
+        "easyTitle": "발달장애인 돌봄 국가책임제를 위해 현장과 논의해요",
+        "who": "발달장애인과 그 가족이 대상이에요.",
+        "what": "보건복지부가 주요 장애인 부모단체와 간담회를 열고 발달장애인 돌봄 국가책임제 이행과 위기가구 지원 협력 방안을 논의했어요.",
+        "when": "원문에 별도 신청·시행 일정이 안 나와 있어요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-notice-1492316",
@@ -1144,7 +1914,12 @@
       "summary": "「중증근육성희귀질환 전문요양병원 건강보험 시범사업」참여기관 공모 공고",
       "source": "보건복지부 공고",
       "date": "2026-10-23",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492316"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492316",
+      "license": "KOGL_UNVERIFIED_LINK_ONLY",
+      "category": "의료·재활",
+      "relevance": "참고소식",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "mohw-1492298",
@@ -1152,7 +1927,11 @@
       "summary": "WHO·코크란 등 글로벌 전문기구 모여 통합돌봄에서 재활의 역할과 전략 논의",
       "source": "보건복지부 보도자료",
       "date": "2026-10-22",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492298"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492298",
+      "license": "KOGL_1_VERIFIED",
+      "category": "의료·재활",
+      "relevance": "참고소식",
+      "subTag": "기관소식"
     },
     {
       "id": "mohw-1492299",
@@ -1160,7 +1939,19 @@
       "summary": "보건복지부(장관 정은경)는 10월 22일(목) 오전 10시 서울시 중구 소재 한국프레스센터에서 제6기 사회보장 평가전문위원회(이하 ‘평가전문위’) 2026년도 제5차 회의를 개최해 ▲2025년 사회보장시행계획 추진실적 평가 최종 보고, ▲조건부 협의…",
       "source": "보건복지부 보도자료",
       "date": "2026-10-22",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492299"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492299",
+      "license": "KOGL_1_VERIFIED",
+      "category": "정책·권익",
+      "relevance": "정책동향",
+      "briefCheckedAt": "2026-12-08",
+      "excludeReason": "사회보장시행계획 추진실적 점검과 평가전문위원회 회의 개최 등 정기적인 정책 점검 및 동향에 관한 내용이에요.",
+      "brief": {
+        "easyTitle": "2025년 사회보장시행계획 추진실적 점검·평가 회의 개최",
+        "who": "원문에 별도 이용 대상이 안 나와 있어요.",
+        "what": "보건복지부가 사회보장 평가전문위원회 회의를 열고 2025년 사회보장시행계획 120개 과제 평가와 경기도 장애인 기회소득 등 주요 사업의 성과평가 결과를 검증하고 논의했어요.",
+        "when": "원문에 별도 신청·시행 일정이 안 나와 있어요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-1492289",
@@ -1168,7 +1959,19 @@
       "summary": "좋은 교육이 좋은 재활을 만든다, 서울시 장애인복지관 특수체육교사 실무 역량 강화",
       "source": "보건복지부 보도자료",
       "date": "2026-10-21",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492289"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492289",
+      "license": "KOGL_1_VERIFIED",
+      "category": "의료·재활",
+      "relevance": "정책동향",
+      "briefCheckedAt": "2026-12-08",
+      "excludeReason": "장애인이 직접 신청하는 혜택이 아닌 장애인복지관 특수체육교사 대상 역량강화 교육 소식이에요.",
+      "brief": {
+        "easyTitle": "서울 장애인복지관 특수체육교사 역량강화 교육 개최",
+        "who": "서울시 장애인복지관에 종사하는 특수체육교사가 대상이에요.",
+        "what": "장애인을 위한 건강·영양관리, 장애 유형별 프로그램, 중추신경계 장애인의 보행 향상 실전운동 등 맞춤형 교육을 제공해요.",
+        "when": "10월 21일부터 10월 22일까지 국립재활원 나래관 3층 중강당에서 진행돼요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-1492270",
@@ -1176,7 +1979,11 @@
       "summary": "장애인·노인 일상 바꾸는 기술 국립재활원, 2026년 보조기기 메이커 페어 개최",
       "source": "보건복지부 보도자료",
       "date": "2026-10-20",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492270"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492270",
+      "license": "KOGL_1_VERIFIED",
+      "category": "의료·재활",
+      "relevance": "참고소식",
+      "subTag": "기관소식"
     },
     {
       "id": "mohw-notice-1492271",
@@ -1184,7 +1991,12 @@
       "summary": "장애친화 산부인과 운영지원사업 4차 공모",
       "source": "보건복지부 공고",
       "date": "2026-10-20",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492271"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492271",
+      "license": "KOGL_UNVERIFIED_LINK_ONLY",
+      "category": "정책·권익",
+      "relevance": "참고소식",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "mohw-notice-1492255",
@@ -1192,7 +2004,12 @@
       "summary": "2027년 장애인식개선교육기관 지정계획 공고",
       "source": "보건복지부 공고",
       "date": "2026-10-19",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492255"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492255",
+      "license": "KOGL_UNVERIFIED_LINK_ONLY",
+      "category": "정책·권익",
+      "relevance": "참고소식",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "mohw-1492253",
@@ -1200,7 +2017,11 @@
       "summary": "보건복지부(장관 정은경)는 「금융 위기가구 발굴 및 지원 강화 방안(7.8.)*」의 후속 조치로, 신규 금융 위기정보(3종)** 전체 대상자를 포함한 금융 위기가구를 발굴하여 채무 등으로 고통받는 생계위기 가구를 집중 조사하고, 장애 정도가 심한 장…",
       "source": "보건복지부 보도자료",
       "date": "2026-10-18",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492253"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492253",
+      "license": "KOGL_1_VERIFIED",
+      "category": "정책·권익",
+      "relevance": "참고소식",
+      "subTag": "기관소식"
     },
     {
       "id": "mohw-1492236",
@@ -1208,7 +2029,11 @@
       "summary": "보건복지부가 사회서비스 전자바우처의 부정수급을 막기 위한 강화방안을 발표했습니다. 결제 시 위치정보 검증, 이용자가 승인하는 결제수단과 QR·생체인증 결제 확대, 부정수급 탐지 시스템 고도화, 과징금 상한 강화가 포함됩니다. 적용 시기는 항목마다 달라 원문에서 확인해야 합니다.",
       "source": "보건복지부 보도자료",
       "date": "2026-10-15",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492236&tag=&nPage=1"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492236&tag=&nPage=1",
+      "license": "KOGL_1_VERIFIED",
+      "category": "수당·생활지원",
+      "relevance": "참고소식",
+      "subTag": "기관소식"
     },
     {
       "id": "mohw-1492211",
@@ -1216,7 +2041,11 @@
       "summary": "가족이 활동지원인력으로 서비스를 제공할 수 있는 한시 허용 기간을 2026년 10월 31일에서 2028년 12월 31일로 늘리는 「장애인활동 지원에 관한 법률 시행령」 일부개정령안이 국무회의에서 의결되었습니다.",
       "source": "보건복지부 보도자료",
       "date": "2026-10-13",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492211&tag=&nPage=1"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492211&tag=&nPage=1",
+      "license": "KOGL_1_VERIFIED",
+      "category": "의료·재활",
+      "relevance": "참고소식",
+      "subTag": "기관소식"
     },
     {
       "id": "mohw-1492214",
@@ -1224,7 +2053,11 @@
       "summary": "보건복지부(장관 정은경)는 10월 13일(화) 오후 3시 30분, 현수엽 제1차관이 전남광주통합특별시 나주시 나주종합스포츠타운을 방문하여 ‘장애인 개인예산제’ 참여 아동과 보호자를 만나 소통하였으며, 장애 아동을 위한 축구 게임 및 나눔 활동 시간을…",
       "source": "보건복지부 보도자료",
       "date": "2026-10-13",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492214"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492214",
+      "license": "KOGL_1_VERIFIED",
+      "category": "수당·생활지원",
+      "relevance": "참고소식",
+      "subTag": "기관소식"
     },
     {
       "id": "mohw-1492210",
@@ -1232,7 +2065,11 @@
       "summary": "보건복지부(장관 정은경)는 10월 13일(화) 「지역사회 통합돌봄 실태조사」 결과를 발표하였다.",
       "source": "보건복지부 보도자료",
       "date": "2026-10-13",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492210"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492210",
+      "license": "KOGL_1_VERIFIED",
+      "category": "돌봄·활동지원",
+      "relevance": "참고소식",
+      "subTag": "기관소식"
     },
     {
       "id": "mohw-notice-1492205",
@@ -1240,7 +2077,13 @@
       "summary": "장애물 없는 생활환경(BF) 인증기관 지정신청 공고",
       "source": "보건복지부 공고",
       "date": "2026-10-12",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492205"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492205",
+      "license": "KOGL_UNVERIFIED_LINK_ONLY",
+      "category": "정책·권익",
+      "relevance": "제외",
+      "subTag": "행정·내부공고",
+      "excludeReason": "부처 내부 파견·행정 지정·기관 입찰/수탁 공고(일반 장애인 실생활 무관)",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "mohw-notice-1492141",
@@ -1248,7 +2091,12 @@
       "summary": "중증장애인생산품 생산시설 및 수의계약 대행기관 현황 등 공고",
       "source": "보건복지부 공고",
       "date": "2026-10-02",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492141"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492141",
+      "license": "KOGL_UNVERIFIED_LINK_ONLY",
+      "category": "정책·권익",
+      "relevance": "참고소식",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08"
     },
     {
       "id": "mohw-notice-1492005",
@@ -1256,7 +2104,12 @@
       "summary": "장애인보조견 전문훈련기관 지정 및 지원사업 보조사업자 재공모",
       "source": "보건복지부 공고",
       "date": "2026-09-18",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492005"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492005",
+      "license": "KOGL_UNVERIFIED_LINK_ONLY",
+      "category": "일자리·고용",
+      "relevance": "참고소식",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-08"
     }
   ]
 }

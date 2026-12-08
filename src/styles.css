@@ -284,3 +284,23 @@ footer p { margin: 4px 0; color: var(--muted); font-size: .9rem; }
 .share-msg { flex: 1 1 100%; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
 .share-msg:empty { display: none; }
 .share-gone { margin: 8px 0 14px; padding: 10px 14px; border-left: 4px solid var(--accent); background: var(--tint); border-radius: 8px; color: var(--ink); font-weight: 600; }
+
+/* 소식 탭: 보기 전환·배지·3줄 브리핑 */
+.news-toolbar { display: flex; justify-content: flex-start; margin: 0 0 10px; }
+.news-toolbar .seg { flex-wrap: wrap; }
+.news-toolbar .seg button:not(:first-child):not(:last-child) { border-radius: 0; margin-left: -2px; }
+.news-head { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.news-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.news-badges .st-badge { margin-right: 0; }
+.news-cat { font-size: .82rem; font-weight: 600; color: var(--muted); }
+.news-brief-dl > div { grid-template-columns: 96px 1fr; }
+.news-orig-title, .news-kogl-note { font-size: .9rem; color: var(--muted); margin: 10px 0 6px; }
+.news-excluded-list { list-style: none; padding: 0; margin: 10px 0 0; }
+.news-excluded-list li { padding: 8px 0; border-top: 1px solid var(--line); font-size: .9rem; line-height: 1.5; }
+.news-excluded-list li a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.news-excluded-list li small { color: var(--muted); display: inline; }
+@media (max-width: 560px) {
+  .item details > summary .news-head { grid-column: 1; grid-row: 1; }
+  .news-brief-dl > div { grid-template-columns: 1fr; gap: 2px; }
+  .news-toolbar .seg button { padding: 0 12px; font-size: .88rem; }
+}

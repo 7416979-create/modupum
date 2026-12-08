@@ -521,34 +521,181 @@ function Calendar() {
   )
 }
 
+const NEWS_CATS = ['전체', '의료·재활', '돌봄·활동지원', '주거·청약', '일자리·고용', '수당·생활지원', '정책·권익']
+const NEWS_VIEWS = [
+  { id: '주요', label: '주요 소식' },
+  { id: '핵심', label: '생활 핵심' },
+  { id: '브리핑', label: '쉬운 3줄 브리핑' },
+]
+
 function News() {
   const data = useData('news')
-  const items = data?.items ?? []
-  const pg = usePaged(items)
+  const [view, setView] = useState('주요')
+  const [cat, setCat] = useState('전체')
+  const [q, setQ] = useState('')
+  const rawItems = data?.items ?? []
+
+  // 실생활 무관(제외)·동일 제목 중복은 기본 목록에서 걸러내고, 아래 접이식 영역에서 투명하게 확인할 수 있게 둔다.
+  const { activeItems, excludedItems } = useMemo(() => {
+    const active = []
+    const excluded = []
+    for (const n of rawItems) {
+      if (n.relevance === '제외' || n.duplicateOf) excluded.push(n)
+      else active.push(n)
+    }
+    return { activeItems: active, excludedItems: excluded }
+  }, [rawItems])
+
+  const viewItems = useMemo(() => {
+    if (view === '핵심') return activeItems.filter((n) => n.relevance === '핵심생활')
+    if (view === '브리핑') return activeItems.filter((n) => n.briefVerified === true && n.brief)
+    return activeItems
+  }, [activeItems, view])
+
+  const catCounts = useMemo(() => {
+    const m = { 전체: viewItems.length }
+    for (const n of viewItems) {
+      const c = n.category || '정책·권익'
+      m[c] = (m[c] || 0) + 1
+    }
+    return m
+  }, [viewItems])
+
+  const filtered = useMemo(() => {
+    const kw = q.trim().toLowerCase()
+    return viewItems.filter((n) => {
+      if (cat !== '전체' && (n.category || '정책·권익') !== cat) return false
+      if (!kw) return true
+      const hay = [n.title, n.source, n.category, n.subTag, n.brief?.easyTitle, n.brief?.who, n.brief?.what, n.brief?.when]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase()
+      return hay.includes(kw)
+    })
+  }, [viewItems, cat, q])
+
+  const pg = usePaged(filtered, `${view}|${cat}|${q}`)
+
   return (
     <section>
       <h1 className="page-h">소식</h1>
       <SampleNotice data={data} />
-      <p className="sub">공식 기관이 발표한 소식만 올립니다.</p>
+      <p className="sub">공식 기관 발표 중 장애인·가족 생활에 도움되는 소식을 모읍니다. 공공누리 제1유형 보도자료는 원문 근거를 대조한 쉬운 3줄 브리핑을 함께 보여 드립니다.</p>
+
+      <div className="news-toolbar">
+        <div className="seg" role="group" aria-label="소식 보기 방식">
+          {NEWS_VIEWS.map((v) => (
+            <button
+              key={v.id}
+              type="button"
+              className={view === v.id ? 'on' : ''}
+              aria-pressed={view === v.id}
+              onClick={() => { setView(v.id); setCat('전체') }}
+            >
+              {v.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="kinds kinds-row" role="group" aria-label="분야 선택">
+        {NEWS_CATS.map((c) => {
+          const cnt = catCounts[c] || 0
+          if (c !== '전체' && cnt === 0) return null
+          return (
+            <button
+              key={c}
+              type="button"
+              className={cat === c ? 'on' : ''}
+              aria-pressed={cat === c}
+              onClick={(e) => { setCat(c); chipIntoView(e) }}
+            >
+              {c} ({cnt})
+            </button>
+          )
+        })}
+      </div>
+
+      <label className="sr" htmlFor="news-search">소식 검색</label>
+      <input
+        id="news-search"
+        className="search"
+        type="search"
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+        placeholder="소식 검색 (예: 방문재활, 특별공급, 활동지원, 발달장애)"
+      />
+
       <ul className="list" tabIndex={-1}>
-        {pg.slice.map((n) => (
-          <li key={n.id} className="item">
-            <details>
-              <summary>
-                <h2>{n.title}<NewMark on={isNew(today(), n.date)} /></h2>
-                <span className="sum-tag">{n.date}</span>
-              </summary>
-              <div className="detail">
-                <div className="tags"><span>{n.source}</span><span>{n.date}</span></div>
-                <p>{n.summary}</p>
-                <ExternalLink href={n.url} track={{ tab: 'news', org: n.source }} label={`${n.title} 원문 보기`}>원문 보기</ExternalLink>
-              </div>
-            </details>
-          </li>
-        ))}
-        {data && items.length === 0 && <li className="empty">표시할 소식이 없습니다.</li>}
+        {pg.slice.map((n) => {
+          const hasBrief = n.briefVerified === true && !!n.brief
+          const headline = hasBrief ? n.brief.easyTitle : n.title
+          return (
+            <li key={n.id} className="item">
+              <details>
+                <summary>
+                  <div className="news-head">
+                    <div className="news-badges">
+                      {n.relevance === '핵심생활' && (
+                        <span className="st-badge st-open">{n.subTag || '생활 핵심'}</span>
+                      )}
+                      {n.relevance !== '핵심생활' && n.subTag && (
+                        <span className="st-badge st-unknown">{n.subTag}</span>
+                      )}
+                      {hasBrief && <span className="st-badge st-region">쉬운 3줄 브리핑</span>}
+                      {n.category && <span className="news-cat">{n.category}</span>}
+                    </div>
+                    <h2>{headline}<NewMark on={isNew(today(), n.date)} /></h2>
+                  </div>
+                  <span className="sum-tag">{n.date}</span>
+                </summary>
+                <div className="detail">
+                  <div className="tags">
+                    {n.category && <span>{n.category}</span>}
+                    <span>{n.source}</span>
+                    <span>{n.date}</span>
+                    {hasBrief && <span>공공누리 제1유형 · 원문 대조</span>}
+                  </div>
+                  {hasBrief ? (
+                    <>
+                      <dl className="facts news-brief-dl">
+                        <div><dt>누가</dt><dd>{n.brief.who}</dd></div>
+                        <div><dt>무엇이</dt><dd>{n.brief.what}</dd></div>
+                        <div><dt>언제·어떻게</dt><dd>{n.brief.when}</dd></div>
+                      </dl>
+                      <p className="news-orig-title">원문 제목: {n.title}</p>
+                    </>
+                  ) : n.license === 'KOGL_4_LINK_ONLY' ? (
+                    <p className="news-kogl-note">공공누리 제4유형(변경금지) 자료로 원문 제목과 링크만 안내합니다.</p>
+                  ) : (
+                    n.summary && n.summary !== n.title && <p>{n.summary}</p>
+                  )}
+                  <ExternalLink href={n.url} track={{ tab: 'news', org: n.source }} label={`${n.title} 원문 보기`}>원문 보기</ExternalLink>
+                </div>
+              </details>
+            </li>
+          )
+        })}
+        {data && filtered.length === 0 && <li className="empty">조건에 맞는 소식이 없습니다.</li>}
       </ul>
       <Pager pg={pg} />
+
+      {excludedItems.length > 0 && (
+        <details className="check-guide">
+          <summary>행사·행정 공고 등 숨긴 소식 ({excludedItems.length}건)</summary>
+          <p>해외 사업, 내부 파견·입찰 공고, 단순 행사·성과공유회, 동일 제목 중복 자료는 기본 목록에서 숨겼습니다.</p>
+          <ul className="news-excluded-list">
+            {excludedItems.slice(0, 20).map((n) => (
+              <li key={n.id}>
+                <span>{n.date} · {n.source}</span>{' '}
+                <ExternalLink href={n.url} track={{ tab: 'news-excluded', org: n.source }} label={`${n.title} 원문 보기`}>{n.title}</ExternalLink>
+                {n.excludeReason && <small> — {n.excludeReason}</small>}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+
       <TipBox />
     </section>
   )
