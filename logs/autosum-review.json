@@ -12,39 +12,15 @@
     ]
   },
   {
-    "id": "307913",
-    "title": "[순천병원] 2026년도 하반기 청년(체험형)인턴 장애전형 채용 공고",
-    "org": "근로복지공단",
-    "end": "2026-12-15",
-    "url": "https://job.alio.go.kr/recruitview.do?idx=307913",
-    "attempts": 1,
-    "last": "2026-12-08",
-    "reasons": [
-      "요약 생성 실패: Gemini API HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
-    ]
-  },
-  {
-    "id": "gojobs-401506",
-    "title": "[서울남부출입국·외국인사무소] 2026년 제3회 기간제근로자(사무보조) 채용 공고(장애인 제한경쟁)",
-    "org": "법무부 서울남부출입국.외국인사무소",
-    "end": "2026-12-17",
-    "url": "https://modupum.kr/gojobs/401506/",
-    "attempts": 1,
-    "last": "2026-12-08",
-    "reasons": [
-      "요약 생성 실패: Gemini API HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
-    ]
-  },
-  {
     "id": "307910",
     "title": "2026년 제4차 청년인턴(장애인 제한경쟁) 채용 공고",
     "org": "한국행정연구원",
     "end": "2026-12-22",
     "url": "https://job.alio.go.kr/recruitview.do?idx=307910",
-    "attempts": 1,
+    "attempts": 2,
     "last": "2026-12-08",
     "reasons": [
-      "요약 생성 실패: Gemini API HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
+      "근거가 원문에 없음: 누가 \"- 「장애인고용촉진 및 직업재활법」 상 장애인 기준에 \""
     ]
   },
   {
@@ -53,10 +29,11 @@
     "org": "한국농어촌공사",
     "end": "2026-12-22",
     "url": "https://www.ekr.or.kr/planweb/board/view.krc?dataUid=8a8bb352a1e76c7a01a252fc776a0b35&page=1&boardUid=402880317cc0644a017cc5e8000f06b7&contentUid=8a8bb3529665d7140199501cd3ef6280&searchType=&keyword=&categoryUid1=&categoryUid2=8a8bb3529665d714019951996437",
-    "attempts": 1,
+    "attempts": 2,
     "last": "2026-12-08",
     "reasons": [
-      "요약 생성 실패: Gemini API HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
+      "근거가 원문에 없음: 무슨일 \"지사 건물 및 시설물의 내·외부 청소, 쓰레기 수거·처\"",
+      "근거가 원문에 없음: 급여 \"2,293,000원/월 (세전)\""
     ]
   }
 ]
