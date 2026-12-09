@@ -316,6 +316,26 @@
       "source": "KEAD",
       "status": "pending",
       "addedAt": "2026-12-09T06:54:01.223Z"
+    },
+    {
+      "id": "kead-218163",
+      "title": "[서울남부지사] SK오앤에스 회계·사무보조 채용(2명, ~12.20.)",
+      "org": "SK오앤에스",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218163&menuId=MENU2201",
+      "end": "2026-12-20",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-09T10:31:27.814Z"
+    },
+    {
+      "id": "kead-218131",
+      "title": "[경기북부지사] 2026년 구리시청소년재단 제5회 직원(기간제근로자)채용 공고",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218131&menuId=MENU2201",
+      "end": "2026-12-27",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-09T10:31:27.814Z"
     }
   ]
 }
