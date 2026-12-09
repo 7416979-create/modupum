@@ -2,13 +2,14 @@
 // 1단계: API 행의 글(자격·전형·모집단계 이름)로 판정. 2단계: 첨부(PDF·HWP·HWPX)를 받아 글자를 뽑아 판정.
 // 판정 결과는 scripts/mixed-cache.json 에 저장해 같은 공고를 다시 받지 않고, 실행당 첨부 확인 건수에 상한을 둔다.
 // 실패해도 예외를 던지지 않는다(수집 본체와 기존 jobs.json 을 건드리지 않는다).
+import { existsSync } from 'node:fs'
 import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { convert, kindOf, nameFromHeaders } from './autosum-extract.mjs'
+import { HOME, convert, kindOf, nameFromHeaders } from './autosum-extract.mjs'
 import { judgeRow, judgeAttachText, pickCandidates, needsFetch, pruneCache, toMixedJob, MAX_TRIES } from './mixed-lib.mjs'
 
 const run = promisify(execFile)
@@ -30,12 +31,20 @@ const readCache = async () => {
   }
 }
 
+const findBin = (name) => {
+  if (process.platform === 'win32') {
+    const local = path.join(HOME, 'venv', 'Scripts', `${name}.exe`)
+    if (existsSync(local)) return local
+  }
+  return name
+}
+
 // HWP(5.x): hwp5html(표 포함) → 실패하면 hwp5txt. 리눅스 러너에서는 pip 의 pyhwp 가 있어야 한다.
 const hwpText = async (file, dir) => {
   const opt = { timeout: 100000, maxBuffer: 64 * 1024 * 1024, encoding: 'utf8', windowsHide: true }
   try {
     const out = path.join(dir, 'html')
-    await run('hwp5html', ['--output', out, file], opt)
+    await run(findBin('hwp5html'), ['--output', out, file], opt)
     const x = await readFile(path.join(out, 'index.xhtml'), 'utf8')
     const t = x
       .replace(/<style[\s\S]*?<\/style>/g, '')
@@ -49,15 +58,27 @@ const hwpText = async (file, dir) => {
       .replace(/&amp;/g, '&')
     if (t.trim().length >= 50) return t
   } catch { /* hwp5txt 로 대신한다 */ }
-  return (await run('hwp5txt', [file], opt)).stdout
+  return (await run(findBin('hwp5txt'), [file], opt)).stdout
 }
 
 const hwpxText = async (file) => {
-  const py = process.platform === 'win32' ? 'python' : 'python3'
+  const winPy = path.join(HOME, 'venv', 'Scripts', 'python.exe')
+  const py = process.platform === 'win32' ? (existsSync(winPy) ? winPy : 'python') : 'python3'
   return (await run(py, ['-I', path.join(here, 'autosum-hwpx.py'), file], { timeout: 100000, maxBuffer: 64 * 1024 * 1024, encoding: 'utf8', windowsHide: true, env: { ...process.env, PYTHONUTF8: '1' } })).stdout
 }
 
-// 첨부 한 개의 글자. 지원하지 않는 형식·실패는 { error } 로 돌려준다.
+// 내려받은 첨부 바이트(PDF·HWP·HWPX)에서 텍스트를 뽑는다.
+export const bufferToText = async (buf, name, workDir, n) => {
+  if (!Buffer.isBuffer(buf) || buf.length > MAX_BYTES) return { error: '첨부가 너무 큼' }
+  const kind = kindOf(`${name}`, buf)
+  if (!kind) return { error: `지원 안 하는 형식(${name})` }
+  const f = path.join(workDir, `att${n}.${kind}`)
+  await writeFile(f, buf)
+  const text = kind === 'pdf' ? await convert('pdf', f) : kind === 'hwp' ? await hwpText(f, workDir) : await hwpxText(f)
+  return { text, name }
+}
+
+// 첨부 한 개의 글자(ALIO 전용 다운로드 URL). 지원하지 않는 형식·실패는 { error } 로 돌려준다.
 export const attachText = async (file, workDir, n) => {
   // 응답의 opendata 주소는 /new 로 되돌려 보내므로, 파일 번호가 있으면 항상 www 다운로드 주소로 받는다.
   let url = String(file?.url ?? '')
@@ -68,42 +89,44 @@ export const attachText = async (file, workDir, n) => {
   if (!res.ok) return { error: `HTTP ${res.status}` }
   if (Number(res.headers.get('content-length') || 0) > MAX_BYTES) return { error: '첨부가 너무 큼' }
   const buf = Buffer.from(await res.arrayBuffer())
-  if (buf.length > MAX_BYTES) return { error: '첨부가 너무 큼' }
   const name = file.atchFileNm || nameFromHeaders(res, url)
-  const kind = kindOf(`${name}`, buf)
-  if (!kind) return { error: `지원 안 하는 형식(${name})` }
-  const f = path.join(workDir, `att${n}.${kind}`)
-  await writeFile(f, buf)
-  const text = kind === 'pdf' ? await convert('pdf', f) : kind === 'hwp' ? await hwpText(f, workDir) : await hwpxText(f)
-  return { text, name }
+  return bufferToText(buf, name, workDir, n)
 }
 
-// 첨부들에서 판정. 근거를 찾으면 바로 끝낸다. 반환 { state, evidence?, source?, why? }
-const judgeAttachments = async (it) => {
-  const files = (Array.isArray(it.files) ? it.files : []).slice(0, MAX_FILES)
-  if (files.length === 0) return { state: 'noText', why: '첨부 없음' }
+// 여러 첨부 목록을 순서대로 받아 글자 판정한다. 근거를 찾으면 바로 끝낸다.
+export const judgeAttachFiles = async (files, fetchEntry, { maxFiles = MAX_FILES, sleepMs = 1000 } = {}) => {
+  const list = (Array.isArray(files) ? files : []).slice(0, maxFiles)
+  if (list.length === 0) return { state: 'noText', why: '첨부 없음' }
   const dir = await mkdtemp(path.join(tmpdir(), 'mixed-'))
   let anyText = false
   let why = ''
   try {
-    for (const [i, f] of files.entries()) {
+    for (const [i, f] of list.entries()) {
       try {
-        const r = await attachText(f, dir, i + 1)
-        if (r.error) { why = r.error; continue }
-        const v = judgeAttachText(r.text, `첨부: ${r.name}`)
+        const r = await fetchEntry(f, dir, i + 1)
+        if (r?.halt) return { state: 'halt', why: r.error || 'HTTP 429' }
+        if (r?.error) { why = r.error; continue }
+        const text = r?.buf ? await bufferToText(r.buf, r.name || 'file', dir, i + 1) : r
+        if (text?.error) { why = text.error; continue }
+        const v = judgeAttachText(text.text, `첨부: ${text.name}`)
         if (v.state === 'yes') return v
         if (v.state === 'no') anyText = true
-        else why = `글자를 못 읽음(${r.name})`
+        else why = `글자를 못 읽음(${text.name})`
       } catch (e) {
-        why = `첨부 처리 실패: ${String(e.message).slice(0, 60)}`
+        const msg = String(e?.message ?? e)
+        if (/\b429\b/.test(msg)) return { state: 'halt', why: 'HTTP 429' }
+        why = `첨부 처리 실패: ${msg.slice(0, 60)}`
       }
-      await sleep(1000)
+      if (sleepMs > 0 && i + 1 < list.length) await sleep(sleepMs)
     }
   } finally {
     await rm(dir, { recursive: true, force: true }).catch(() => {})
   }
   return anyText ? { state: 'no' } : { state: 'noText', why: why || '글자 없음' }
 }
+
+// 첨부들에서 판정. 근거를 찾으면 바로 끝낸다. 반환 { state, evidence?, source?, why? }
+const judgeAttachments = (it) => judgeAttachFiles(it.files, attachText)
 
 // rows: 전체 ALIO 행. excludeIds: 이미 제목 규칙으로 올라가는 공고 id. 반환: { jobs, stats }
 // getDetail(sn): 상세 응답의 result(첨부 files·모집단계 steps 포함)를 돌려주는 함수. 목록 응답에는 첨부가 없다.

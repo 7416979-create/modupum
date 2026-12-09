@@ -84,7 +84,7 @@ jobs:
         run: |
           git config user.name "modupum-bot"
           git config user.email "modupum-bot@users.noreply.github.com"
-          for p in public/data public/gojobs public/cleaneye-copy scripts/review-queue.json scripts/pending.json scripts/mixed-cache.json; do
+          for p in public/data public/gojobs public/cleaneye-copy scripts/review-queue.json scripts/pending.json scripts/mixed-cache.json scripts/cleaneye-mixed-cache.json; do
             [ -e "$p" ] && git add -A "$p"
           done
           git diff --cached --quiet || git commit -m "data: auto update"
@@ -92,7 +92,7 @@ jobs:
           git pull --rebase origin main || git rebase --abort
           git push || true
       - name: Run link and guard unit tests (링크 보정·검증 단위테스트 실패 시 배포 중단)
-        run: node --test scripts/job-link.test.mjs scripts/check-job-links-lib.test.mjs
+        run: node --test scripts/job-link.test.mjs scripts/check-job-links-lib.test.mjs scripts/cleaneye-lib.test.mjs
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

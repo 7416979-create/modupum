@@ -10,15 +10,23 @@ import { loadHolidays, jobCollectDecision, isForced } from './workday-lib.mjs'
 import { writeCopy, cleanupCopies, copyUrl, COPY_DIR } from './cleaneye-copy-lib.mjs'
 import { enqueueSave } from './review-lib.mjs'
 import { normOrg, normTitle } from './dedupe-lib.mjs'
+import { findDedicated, needsFetch, pruneCache } from './mixed-lib.mjs'
+import { judgeAttachFiles } from './mixed-run.mjs'
 import {
-  BASE, LIST_PATH, CODE_PATH, CLEANEYE_SOURCE,
-  listForm, codeForm, parseList, codeMapOf, detailOf, codesOf, viewUrl, isCandidateTitle, classifyTitle, buildCleaneyeJob, mergeCleaneye,
+  BASE, LIST_PATH, CODE_PATH, FILE_DOWNLOAD_PATH, CLEANEYE_SOURCE,
+  listForm, codeForm, attachForm, parseList, parseAttachLinks, codeMapOf, detailOf, codesOf, detailTextForJudge,
+  viewUrl, isCandidateTitle, isMixedAttachCandidate, classifyTitle, buildCleaneyeJob, buildCleaneyeMixedJob, mergeCleaneye,
 } from './cleaneye-lib.mjs'
 
 const UA = 'modupum-bot (+https://modupum.kr)'
-const WAIT = 3000
+const WAIT = Number(process.env.CLEANEYE_WAIT_MS ?? 3000)
 const MAX_PAGES = 80
 const MAX_DETAIL = Number(process.env.CLEANEYE_DETAIL_MAX || 40) // 실행당 상세 조회 상한
+const MAX_MIXED_SCAN = Number(process.env.CLEANEYE_MIXED_MAX ?? 12) // 실행당 첨부 판정 상한(클린아이 속도 제한 회피)
+const MIXED_BUDGET_MS = Number(process.env.CLEANEYE_MIXED_BUDGET_MIN ?? 5) * 60 * 1000
+const PRIORITY_IDS = new Set(String(process.env.CLEANEYE_PRIORITY_IDS || '').split(',').map((s) => s.trim()).filter(Boolean))
+const MAX_ATTACH_BYTES = 15 * 1024 * 1024
+const MIXED_CACHE_FILE = process.env.CLEANEYE_MIXED_CACHE_FILE || new URL('./cleaneye-mixed-cache.json', import.meta.url)
 const DRY_OUT = process.env.CLEANEYE_OUT || ''
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
@@ -81,6 +89,49 @@ const fetchNames = async () => {
   return names
 }
 
+// 사본: 상세를 읽은 공고는 사본을 만들고 사본 주소를 url 로 쓴다(원문 주소는 originalUrl). 드라이런·쓰기 실패 시 원문 주소를 그대로 쓴다.
+const attachArchiveCopy = async (row, job, html) => {
+  job.originalUrl = viewUrl(row)
+  if (html && job.disabledOnly && !DRY_OUT) {
+    try {
+      await writeCopy(COPY_ROOT, job, html)
+      job.url = copyUrl(job.id)
+      copied += 1
+    } catch (e) {
+      console.error(`클린아이 ${job.id}: 사본 저장 실패(원문 주소 사용): ${e.message}`)
+    }
+  } else if (html && job.disabledOnly) {
+    copyable += 1
+  }
+}
+
+const readMixedCache = async () => {
+  try {
+    const c = JSON.parse(await readFile(MIXED_CACHE_FILE, 'utf8'))
+    return c && typeof c === 'object' && c.items && typeof c.items === 'object' ? c.items : {}
+  } catch {
+    return {}
+  }
+}
+
+const fetchCleaneyeAttach = async (att) => {
+  try {
+    const res = await fetchRetry(`${BASE}${FILE_DOWNLOAD_PATH}`, {
+      method: 'POST',
+      body: attachForm(att),
+      headers: FORM,
+    })
+    if (Number(res.headers.get('content-length') || 0) > MAX_ATTACH_BYTES) return { error: '첨부가 너무 큼' }
+    const buf = Buffer.from(await res.arrayBuffer())
+    if (buf.length > MAX_ATTACH_BYTES) return { error: '첨부가 너무 큼' }
+    return { buf, name: att.name }
+  } catch (e) {
+    const msg = String(e?.message ?? e)
+    if (/\b429\b/.test(msg)) return { error: msg, halt: true }
+    return { error: msg }
+  }
+}
+
 async function main() {
   const data = JSON.parse(await readFile(jobsUrl, 'utf8'))
   const existing = Array.isArray(data.items) ? data.items : []
@@ -102,7 +153,7 @@ async function main() {
   let names = null
   const mixed = []
   for (const row of candidates) {
-    // 혼합 후보(제목 애매): 상세를 읽지 않고 판정 대기열로 보낸다. 판정 전에는 노출하지 않는다.
+    // 혼합 후보(제목 애매): 우선 목록에 모아 두고, 아래 첨부 규칙 판정에서 먼저 본다.
     if (classifyTitle(row.title, rules) === 'mixed') {
       mixed.push({ id: row.id, title: row.title, org: row.org, url: viewUrl(row), start: row.start, end: row.end, source: CLEANEYE_SOURCE, disabledOnly: false })
       continue
@@ -131,25 +182,120 @@ async function main() {
     await sleep(WAIT)
     if (!names) names = await fetchNames()
     const job = buildCleaneyeJob(row, { detail: d, codes, names: names ?? {} }, rules)
-    // 사본: 상세를 읽은 공고는 사본을 만들고 사본 주소를 url 로 쓴다(원문 주소는 originalUrl). 드라이런·쓰기 실패 시 원문 주소를 그대로 쓴다.
-    job.originalUrl = viewUrl(row)
-    if (html && job.disabledOnly && !DRY_OUT) {
-      try {
-        await writeCopy(COPY_ROOT, job, html)
-        job.url = copyUrl(job.id)
-        copied += 1
-      } catch (e) {
-        console.error(`클린아이 ${row.id}: 사본 저장 실패(원문 주소 사용): ${e.message}`)
-      }
-    } else if (html && job.disabledOnly) {
-      copyable += 1
-    }
+    await attachArchiveCopy(row, job, html)
     built.push(job)
   }
   if (skipped) console.log(`클린아이: 상세 상한(${MAX_DETAIL}건) 때문에 ${skipped}건은 다음 실행에서 읽습니다`)
-  // 혼합 후보 중복: 같은 기관·정규화 제목·마감일이 이미 jobs.json 에 있으면 대기열에 넣지 않는다.
+
+  // 토큰 없는 첨부 판정: 제목에 장애인 전형이 없어도 본문·첨부(PDF·HWP·HWPX)에서 장애인 제한경쟁·전형을 찾는다.
+  const mixedCache = pruneCache(await readMixedCache(), today)
+  const mixedCands = live
+    .filter((r) => isMixedAttachCandidate(r, existing, rules, today))
+    .sort((a, b) => {
+      const pa = PRIORITY_IDS.has(a.id) ? 1 : 0
+      const pb = PRIORITY_IDS.has(b.id) ? 1 : 0
+      if (pa !== pb) return pb - pa
+      const ca = mixedCache[a.id]?.state === 'yes' ? 1 : 0
+      const cb = mixedCache[b.id]?.state === 'yes' ? 1 : 0
+      if (ca !== cb) return cb - ca
+      const ma = classifyTitle(a.title, rules) === 'mixed' ? 1 : 0
+      const mb = classifyTitle(b.title, rules) === 'mixed' ? 1 : 0
+      if (ma !== mb) return mb - ma
+      return (b.start || '').localeCompare(a.start || '') || b.id.localeCompare(a.id)
+    })
+  const mixedStats = { 후보: mixedCands.length, 확정: 0, 첨부확인: 0, 근거없음: 0, 글자없음: 0, 미확인대기: 0 }
+  const mixedStarted = Date.now()
+  let mixedFetched = 0
+  let mixedFails = 0
+  let mixedHalted = false
+  for (const row of mixedCands) {
+    const prev = known.get(row.id)
+    if (prev && prev.end >= today && prev.mixed === true) {
+      built.push(prev)
+      if (!mixedCache[row.id]) {
+        mixedCache[row.id] = { state: 'yes', evidence: prev.mixedEvidence, source: prev.mixedSource || '클린아이 첨부', end: row.end, tries: 0, checkedAt: today }
+      }
+      mixedStats.확정 += 1
+      continue
+    }
+    let ce = mixedCache[row.id]
+    const needConfirm = ce?.state === 'yes' || needsFetch(ce)
+    if (needConfirm) {
+      if (mixedHalted || mixedFetched >= MAX_MIXED_SCAN || Date.now() - mixedStarted > MIXED_BUDGET_MS) {
+        mixedStats.미확인대기 += 1
+        continue
+      }
+      let html = ''
+      let d = {}
+      let codes = {}
+      try {
+        const res = await fetchRetry(viewUrl(row))
+        html = await res.text()
+        d = detailOf(html)
+        codes = codesOf(html)
+      } catch (e) {
+        const msg = String(e?.message ?? e)
+        console.error(`클린아이 첨부 후보 ${row.id}: 상세 읽기 실패(${msg})`)
+        mixedStats.미확인대기 += 1
+        if (/\b429\b/.test(msg)) {
+          mixedHalted = true
+          console.error('클린아이 첨부 확인: 속도 제한(HTTP 429)으로 이번 실행의 새 확인을 멈춥니다')
+          continue
+        }
+        mixedFails += 1
+        if (mixedFails >= 3 && !mixedHalted) {
+          mixedHalted = true
+          console.error('클린아이 첨부 확인: 연속 실패로 이번 실행의 새 확인을 멈춥니다')
+        }
+        continue
+      }
+      mixedFails = 0
+      mixedFetched += 1
+      await sleep(WAIT)
+      let verdict
+      if (ce?.state === 'yes') {
+        verdict = { state: 'yes', evidence: ce.evidence, source: ce.source || '클린아이 첨부' }
+      } else {
+        const hit = findDedicated(detailTextForJudge(d))
+        verdict = hit
+          ? { state: 'yes', evidence: hit.evidence, source: '클린아이 공고 정보' }
+          : await judgeAttachFiles(parseAttachLinks(html), fetchCleaneyeAttach, { sleepMs: WAIT })
+        if (verdict.state === 'halt') {
+          mixedHalted = true
+          mixedStats.미확인대기 += 1
+          console.error(`클린아이 첨부 확인: 속도 제한(${verdict.why})으로 이번 실행의 새 확인을 멈춥니다`)
+          continue
+        }
+        mixedStats.첨부확인 += 1
+      }
+      ce = { ...verdict, end: row.end, tries: verdict.state === 'noText' ? (ce?.tries ?? 0) + 1 : 0, checkedAt: today }
+      mixedCache[row.id] = ce
+      if (ce.state === 'yes') {
+        if (!names) names = await fetchNames()
+        const job = buildCleaneyeMixedJob(row, { detail: d, codes, names: names ?? {} }, ce, rules)
+        await attachArchiveCopy(row, job, html)
+        built.push(job)
+        mixedStats.확정 += 1
+      } else if (ce.state === 'no') {
+        mixedStats.근거없음 += 1
+      } else {
+        mixedStats.글자없음 += 1
+      }
+    } else if (ce?.state === 'no') {
+      mixedStats.근거없음 += 1
+    } else {
+      mixedStats.글자없음 += 1
+    }
+  }
+  console.log(`클린아이 첨부 판정(토큰 없음): ${JSON.stringify(mixedStats)}`)
+  if (!DRY_OUT || process.env.CLEANEYE_MIXED_CACHE_FILE) {
+    await writeFile(MIXED_CACHE_FILE, `${JSON.stringify({ updatedAt: today, items: mixedCache }, null, 1)}\n`)
+  }
+
+  // 혼합 후보 중복: 같은 기관·정규화 제목·마감일이 이미 jobs.json 에 있거나 첨부 규칙에서 확정/제외 판정이 끝난 공고는 대기열에 넣지 않는다.
   const mixedDup = mixed.filter((m) => existing.some((e) => e?.source !== CLEANEYE_SOURCE && normOrg(e.org) === normOrg(m.org) && normTitle(e.title) === normTitle(m.title) && e.end === m.end))
-  const mixedNew = mixed.filter((m) => !mixedDup.includes(m))
+  const mixedResolved = mixed.filter((m) => ['yes', 'no'].includes(mixedCache[m.id]?.state))
+  const mixedNew = mixed.filter((m) => !mixedDup.includes(m) && !mixedResolved.includes(m))
   if (!DRY_OUT && mixedNew.length) {
     try {
       const queued = await enqueueSave(mixedNew, today, rules)
@@ -158,7 +304,7 @@ async function main() {
       console.error(`클린아이 대기열 기록 실패(무시하고 계속): ${e.message}`)
     }
   }
-  console.log(`클린아이 혼합 후보: ${mixed.length}건(기존과 중복 ${mixedDup.length}건 제외, 대기열 대상 ${mixedNew.length}건)`)
+  console.log(`클린아이 혼합 후보: ${mixed.length}건(중복 ${mixedDup.length}건·첨부판정 완료 ${mixedResolved.length}건 제외, 대기열 대상 ${mixedNew.length}건)`)
 
   const shown = built.filter((j) => j.disabledOnly === true && j.end >= today)
   const r = mergeCleaneye(existing, built, today)

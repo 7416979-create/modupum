@@ -6,7 +6,7 @@ import path from 'node:path'
 
 const dir = mkdtempSync(path.join(tmpdir(), 'mixed-test-'))
 process.env.MIXED_CACHE_FILE = path.join(dir, 'cache.json')
-const { collectMixed } = await import('./mixed-run.mjs')
+const { collectMixed, judgeAttachFiles } = await import('./mixed-run.mjs')
 
 const row = (sn, o = {}) => ({ recrutPblntSn: sn, instNm: '기관', recrutPbancTtl: `2026년 ${sn} 계약직 채용 공고`, pbancBgngYmd: '20261104', pbancEndYmd: '20261119', srcUrl: 'https://example.org/x', ...o })
 
@@ -51,4 +51,14 @@ test('마감 지난 공고와 우대 제목은 후보에서 빠져 상세를 부
   const getDetail = async () => { calls += 1; return { steps: [], files: [] } }
   await collectMixed([row(20, { pbancEndYmd: '20260101' }), row(21, { recrutPbancTtl: '채용 장애인 우대' })], { today: '2026-11-05', getDetail, log: () => {} })
   assert.equal(calls, 0)
+})
+
+test('judgeAttachFiles: HTTP 429(halt) 시 다음 첨부를 부르지 않고 halt 를 돌려준다', async () => {
+  let calls = 0
+  const v = await judgeAttachFiles([{ id: 1 }, { id: 2 }], async () => {
+    calls += 1
+    return { error: 'HTTP 429', halt: true }
+  }, { sleepMs: 0 })
+  assert.equal(v.state, 'halt')
+  assert.equal(calls, 1)
 })

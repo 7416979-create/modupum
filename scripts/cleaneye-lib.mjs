@@ -15,6 +15,7 @@ export const OPEN_STATUS = '709001' // 목록 검색의 '모집 중' 값(2026-12
 export const LIST_PATH = '/user/selectYpRecruitment.do'
 export const VIEW_PATH = '/user/ypCareersData.do'
 export const CODE_PATH = '/common/selectAdminCode.do'
+export const FILE_DOWNLOAD_PATH = '/file/FileDownload.do'
 
 // 목록 한 쪽은 10건. 화면과 같은 조건 값을 모두 보낸다(빈 값).
 export const listForm = (pageIndex) =>
@@ -159,11 +160,77 @@ export const buildCleaneyeJob = (row, { detail = {}, codes = {}, names = {} } = 
   }
 }
 
+const keyOf = (j) => `${normOrg(j.org)}|${normTitle(j.title)}|${j.end ?? ''}`
+
+const unescJs = (s) => String(s ?? '').replace(/\\(['"\\])/g, '$1')
+const SKIP_EXT = /\.(jpe?g|png|gif|bmp|svg|webp)$/i
+const fileRank = (name) => {
+  const n = String(name ?? '').toLowerCase()
+  const extScore = n.endsWith('.pdf') ? 0 : n.endsWith('.hwpx') ? 10 : n.endsWith('.hwp') ? 20 : 30
+  const roleScore = /공고|요강|안내/.test(n) ? 0 : /(붙임|양식|서식|신청|직무설명)/.test(n) ? 2 : 1
+  return extScore + roleScore
+}
+
+// 상세 HTML 의 fn_FileDown(...) 호출에서 첨부 목록을 뽑는다(파일명 괄호·쉼표 포함 안전 처리). 공고문 PDF/HWPX/HWP 우선 정렬.
+export const parseAttachLinks = (html) => {
+  const seen = new Set()
+  const out = []
+  const re = /fn_FileDown\(\s*'((?:[^'\\]|\\.)*)'\s*,\s*'((?:[^'\\]|\\.)*)'\s*,\s*'((?:[^'\\]|\\.)*)'/g
+  for (const m of String(html ?? '').matchAll(re)) {
+    const uploadFilename = unescJs(m[1]).trim()
+    const originalFilename = unescJs(m[2]).trim()
+    const filePath = unescJs(m[3]).trim()
+    const name = originalFilename || uploadFilename
+    if (!uploadFilename || !filePath || SKIP_EXT.test(name)) continue
+    const key = `${uploadFilename}|${filePath}`
+    if (seen.has(key)) continue
+    seen.add(key)
+    out.push({ uploadFilename, originalFilename: name, filePath, name })
+  }
+  return out.sort((a, b) => fileRank(a.name) - fileRank(b.name))
+}
+
+export const attachForm = (att) =>
+  new URLSearchParams({
+    UPLOAD_FILENAME: String(att?.uploadFilename ?? ''),
+    ORIGINAL_FILENAME: String(att?.originalFilename ?? ''),
+    FILE_PATH: String(att?.filePath ?? ''),
+  })
+
+// 상세 표(dt/dd) 글자에서 우대·결격을 뺀 판정용 본문.
+export const detailTextForJudge = (detail) =>
+  Object.entries(detail ?? {})
+    .filter(([k, v]) => v && !/(우대|가산|가점|결격)/.test(k))
+    .map(([k, v]) => `${k}: ${v}`)
+    .join('\n')
+
+// 첨부 판정 대상(제목에 전용 표기가 없고 제외 제목도 아니며, 타 출처에 아직 없는 진행 중 공고).
+export const isMixedAttachCandidate = (row, existing, rules, today) => {
+  if (!row?.id || !row.title || !row.end || row.end < today || !titleOk(row.title)) return false
+  const cls = classifyTitle(row.title, rules)
+  if (cls === 'disabled' || cls === 'skip') return false
+  const nonCleaneye = (Array.isArray(existing) ? existing : []).filter((e) => e?.source !== CLEANEYE_SOURCE)
+  const k = keyOf(row)
+  const u = viewUrl(row)
+  return !nonCleaneye.some((e) => keyOf(e) === k || String(e?.url ?? '').trim() === u)
+}
+
+export const buildCleaneyeMixedJob = (row, info, verdict, rules) => {
+  const base = buildCleaneyeJob(row, info, rules)
+  return {
+    ...base,
+    disabledOnly: true,
+    mixed: true,
+    mixedEvidence: verdict.evidence,
+    mixedSource: verdict.source || '클린아이 첨부',
+    disabledEvidence: verdict.evidence,
+  }
+}
+
 // 클린아이 목록을 jobs.json 에 합친다. 나라일터·공공데이터(잡알리오) 공고와 같은 공고(기관+정규화 제목+마감일, 같은 원문 주소)는 이미 있는 쪽을 남긴다.
 export const mergeCleaneye = (existing, cleaneyeJobs, today) => {
   const base = existing.filter((j) => j?.source !== CLEANEYE_SOURCE)
   const shown = cleaneyeJobs.filter((j) => j.end && j.end >= today && j.disabledOnly === true)
-  const keyOf = (j) => `${normOrg(j.org)}|${normTitle(j.title)}|${j.end ?? ''}`
   const baseKeys = new Set(base.map(keyOf))
   const baseUrls = new Set(base.filter((j) => j.url).map((j) => String(j.url).trim()))
   const notDup = shown.filter((j) => !baseKeys.has(keyOf(j)) && !baseUrls.has(String(j.url).trim()))

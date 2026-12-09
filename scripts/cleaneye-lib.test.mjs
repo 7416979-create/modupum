@@ -125,7 +125,15 @@ test('dedupeJobs 는 같은 공고가 나라일터와 클린아이에 있으면 
   assert.equal(r.items[0].id, 'a')
 })
 
-import { classifyTitle } from './cleaneye-lib.mjs'
+import {
+  classifyTitle,
+  parseAttachLinks,
+  attachForm,
+  detailTextForJudge,
+  isMixedAttachCandidate,
+  buildCleaneyeMixedJob,
+} from './cleaneye-lib.mjs'
+import { validateJobs } from './validate-lib.mjs'
 
 test('제목 분류: 장애인 전용 표현·일자리 계약 유형은 전용, 슬래시·괄호 표기는 혼합 후보, 장애인 시설 직무는 제외', () => {
   const c = (t) => classifyTitle(t, rules)
@@ -148,4 +156,44 @@ test('제목 분류: 장애인 전용 표현·일자리 계약 유형은 전용,
   // 우대·장애 표기 없음
   assert.equal(c('2026년 장애인 우대 채용 공고'), 'skip')
   assert.equal(c('2026년 제3차 직원 공개채용 공고'), 'none')
+})
+
+test('첨부 파싱: 파일명에 괄호·쉼표가 있어도 깨지지 않고, 공고문 PDF 를 우선 정렬하며 이미지는 뺀다', () => {
+  const html = `
+    <a href="javascript:fn_FileDown('a.png','포스터.png','ypMng|jobplus|2026|','채용정보');">이미지</a>
+    <a href="javascript:fn_FileDown('b.hwp','직무설명자료.hwp','ypMng|jobplus|2026|','채용정보');">직무</a>
+    <a href="javascript:fn_FileDown('c.pdf','(공고, 제1호) 시행계획.pdf','ypMng|jobplus|2026|','채용정보');">공고</a>
+  `
+  const atts = parseAttachLinks(html)
+  assert.deepEqual(atts.map((a) => a.uploadFilename), ['c.pdf', 'b.hwp'])
+  assert.equal(atts[0].originalFilename, '(공고, 제1호) 시행계획.pdf')
+  const f = attachForm(atts[0])
+  assert.equal(f.get('UPLOAD_FILENAME'), 'c.pdf')
+  assert.equal(f.get('ORIGINAL_FILENAME'), '(공고, 제1호) 시행계획.pdf')
+  assert.equal(f.get('FILE_PATH'), 'ypMng|jobplus|2026|')
+})
+
+test('상세 본문 판정용 글은 우대·결격을 빼고 남기며, 혼합 첨부 후보 선별은 중복·전용·제외 제목을 거른다', () => {
+  const txt = detailTextForJudge({ 모집분야: '사무보조(장애인 제한경쟁)', 우대사항: '장애인 우대', 결격사유: '장애 결격' })
+  assert.match(txt, /모집분야/)
+  assert.equal(/우대|결격/.test(txt), false)
+
+  const today = '2026-12-09'
+  const existing = [{ id: 'alio-1', org: '기관A', title: '2026년 일반직 채용 공고', end: '2026-12-15', source: '공공데이터' }]
+  const dup = { id: 'cleaneye-1', empyear: '2026', ypEntId: 'X', entSeq: '1', org: '기관A', title: '2026년 일반직 채용 공고', end: '2026-12-15' }
+  const hw = { id: 'cleaneye-2', empyear: '2026', ypEntId: '2008000009', entSeq: '000073', org: '화성도시공사', title: '2026년도 제3회 업무직 직원 공개채용 시행계획 공고', end: '2026-12-14' }
+  const notice = { id: 'cleaneye-3', empyear: '2026', ypEntId: 'X', entSeq: '3', org: '기관B', title: '최종합격자 발표', end: '2026-12-14' }
+  assert.equal(isMixedAttachCandidate(dup, existing, rules, today), false)
+  assert.equal(isMixedAttachCandidate(notice, existing, rules, today), false)
+  assert.equal(isMixedAttachCandidate(hw, existing, rules, today), true)
+})
+
+test('첨부로 확정된 클린아이 mixed 공고는 validateJobs 검수를 통과한다', () => {
+  const row = { id: 'cleaneye-2026-2008000009-000073', empyear: '2026', ypEntId: '2008000009', entSeq: '000073', org: '화성도시공사', title: '2026년도 제3회 업무직 직원 공개채용 시행계획 공고', start: '2026-12-04', end: '2026-12-14' }
+  const job = buildCleaneyeMixedJob(row, {}, { state: 'yes', evidence: '- 장애인에 한하여 응시 가능하며, 장애인증명서를 반드시 제출하여야 함', source: '첨부: 공고.pdf' }, rules)
+  assert.equal(job.disabledOnly, true)
+  assert.equal(job.mixed, true)
+  const v = validateJobs([job], { today: '2026-12-09', rules })
+  assert.deepEqual(v.errors, [])
+  assert.equal(v.items.length, 1)
 })
