@@ -279,3 +279,17 @@ export const markDuplicates = (items) => {
     return copy
   })
 }
+
+// 최신 origin/main 목록에 이번 실행에서 새로 처리된 항목만 안전하게 병합한다(원격 신규 수집분 유실·기존 처리분 덮어쓰기 방지).
+export const mergeEnrichedNews = (latestItems, enrichedItems) => {
+  const enrichedById = new Map()
+  for (const it of enrichedItems || []) {
+    if (it && it.id && it.briefCheckedAt) enrichedById.set(it.id, it)
+  }
+  const merged = (latestItems || []).map((it) => {
+    if (it.briefCheckedAt) return it
+    const hit = enrichedById.get(it.id)
+    return hit ? { ...it, ...hit } : it
+  })
+  return markDuplicates(merged)
+}

@@ -10,6 +10,7 @@ import {
   classifyRuleOnly,
   verifyBrief,
   markDuplicates,
+  mergeEnrichedNews,
 } from './news-brief-lib.mjs'
 
 test('저작권 안전선: 공공누리 4유형 출처는 AI 후보에서 원천 배제', () => {
@@ -141,4 +142,46 @@ test('429 일일 쿼터 초과 오류 판정: 할당량 429만 조기 중단 대
   assert.equal(isQuotaExceededError('HTTP 503: Service Unavailable'), false)
   assert.equal(isQuotaExceededError('HTTP 400: invalid argument'), false)
   assert.equal(isQuotaExceededError(''), false)
+})
+
+test('mergeEnrichedNews: 원격 신규 수집분을 보존하고 새 AI 보강 결과만 안전하게 병합', () => {
+  const latest = [
+    { id: 'mohw-new', title: '신규 복지 소식', date: '2026-12-09', url: 'https://www.mohw.go.kr/1' },
+    { id: 'mohw-1', title: '기존 미처리 소식', date: '2026-12-08', url: 'https://www.mohw.go.kr/2' },
+    {
+      id: 'mohw-done',
+      title: '이미 완료된 소식',
+      date: '2026-12-07',
+      url: 'https://www.mohw.go.kr/3',
+      briefCheckedAt: '2026-12-07T10:00:00Z',
+      relevance: '핵심생활',
+    },
+  ]
+  const enriched = [
+    {
+      id: 'mohw-1',
+      title: '기존 미처리 소식',
+      date: '2026-12-08',
+      url: 'https://www.mohw.go.kr/2',
+      briefCheckedAt: '2026-12-09T10:00:00Z',
+      license: 'KOGL_1_VERIFIED',
+      briefVerified: true,
+      relevance: '핵심생활',
+    },
+    {
+      id: 'mohw-done',
+      title: '이미 완료된 소식',
+      date: '2026-12-07',
+      url: 'https://www.mohw.go.kr/3',
+      briefCheckedAt: '2026-12-09T10:00:00Z',
+      relevance: '제외',
+    },
+  ]
+  const out = mergeEnrichedNews(latest, enriched)
+  assert.equal(out.length, 3)
+  assert.equal(out[0].id, 'mohw-new')
+  assert.equal(out[0].briefCheckedAt, undefined)
+  assert.equal(out[1].briefVerified, true)
+  assert.equal(out[1].briefCheckedAt, '2026-12-09T10:00:00Z')
+  assert.equal(out[2].relevance, '핵심생활')
 })
