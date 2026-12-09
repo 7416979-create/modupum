@@ -306,6 +306,16 @@
       "source": "KEAD",
       "status": "pending",
       "addedAt": "2026-12-08T09:52:12.696Z"
+    },
+    {
+      "id": "kead-218140",
+      "title": "[서울지역본부] 서울대학교치과병원 단시간근무자 채용공고(~12.15.)",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218140&menuId=MENU2201",
+      "end": "2026-12-15",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-09T06:54:01.223Z"
     }
   ]
 }
