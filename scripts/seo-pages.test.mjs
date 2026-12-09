@@ -34,7 +34,7 @@ test('기존 지역 분류와 날짜 포맷 호환성을 유지한다', () => {
   assert.equal(md('2026-12-08'), '12/8(화)')
 })
 
-test('robots.txt 와 llms.txt 가 주요 AI 검색 크롤러와 4대 허브를 포함한다', async () => {
+test('robots.txt 와 llms.txt 가 주요 AI 검색 크롤러와 4대 안내 경로를 포함하고 내부 용어가 없다', async () => {
   const robots = await readFile(new URL('../public/robots.txt', import.meta.url), 'utf8')
   for (const bot of ['OAI-SearchBot', 'GPTBot', 'ClaudeBot', 'PerplexityBot', 'Googlebot', 'Bingbot', 'Yeti']) {
     assert.match(robots, new RegExp(`User-agent:\\s*${bot}`))
@@ -44,5 +44,11 @@ test('robots.txt 와 llms.txt 가 주요 AI 검색 크롤러와 4대 허브를 �
   const llms = await readFile(new URL('../public/llms.txt', import.meta.url), 'utf8')
   for (const path of ['/chaeyong/', '/chaeyong/weekly/', '/bokji/', '/guide/', '/career/', '/about/', '/policy/', '/disclaimer/']) {
     assert.ok(llms.includes(path), `llms.txt missing ${path}`)
+  }
+  const indexHtml = await readFile(new URL('../index.html', import.meta.url), 'utf8')
+  const seoSrc = await readFile(new URL('./seo-pages.mjs', import.meta.url), 'utf8')
+  const seoNoComments = seoSrc.split(/\r?\n/).filter((ln) => !ln.trim().startsWith('//')).join('\n')
+  for (const [name, txt] of [['llms.txt', llms], ['index.html', indexHtml], ['seo-pages.mjs', seoNoComments]]) {
+    assert.equal(/(?:본진|허브|아카이브)/.test(txt), false, `${name}에 내부 용어가 남아 있음`)
   }
 })

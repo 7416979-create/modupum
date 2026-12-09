@@ -274,12 +274,12 @@ ${renderChangelog(changelog)}
 <strong>개인 상황은 주민센터·공단에 확인하세요.</strong> 본 페이지는 공공기관 원문 자료를 바탕으로 정리한 참고 정보입니다. 지원 자격·금액·접수 기간·의료 및 법률 판단은 연도·지자체·기관에 따라 달라질 수 있으므로 반드시 관할 주민센터, 국민건강보험공단·국민연금공단·한국장애인고용공단 또는 원문 공고에서 최종 확인하세요. (<a href="/disclaimer/">면책 고지 전문 보기</a>)
 </aside>
 </article>
-<nav class="hub-links" aria-label="모두품 전체 허브">
-  <a href="/chaeyong/">일자리·채용 허브</a>
+<nav class="hub-links" aria-label="모두품 주요 메뉴">
+  <a href="/chaeyong/">일자리·채용 모음</a>
   <a href="/chaeyong/weekly/">장애인 채용공고 주간 정리</a>
-  <a href="/bokji/">복지제도 허브</a>
-  <a href="/guide/">보조기기·생활 허브</a>
-  <a href="/career/">취업 실무(자소서·면접) 허브</a>
+  <a href="/bokji/">복지제도 모음</a>
+  <a href="/guide/">보조기기·생활 안내</a>
+  <a href="/career/">취업 준비(자소서·면접) 안내</a>
   <a href="/rare/">희귀질환 안내</a>
   <a href="/about/">저자 소개</a>
   <a href="/policy/">운영 원칙</a>
@@ -385,7 +385,7 @@ ${regionNav(counts)}
 ${jobs.length ? renderTable(['마감일', '기관명', '공고명', '지역', '인원', '구분'], jobs.map(jobRow)) : '<p>현재 접수 중인 공고가 없습니다.</p>'}
 <div>
   <a class="go" href="/chaeyong/weekly/">장애인 채용공고 주간 정리 보기</a>
-  <a class="go sec" href="/career/">자소서·면접 취업 실무 허브</a>
+  <a class="go sec" href="/career/">자소서·면접 취업 준비 안내</a>
   <a class="go sec" href="/#/jobs">모두품 앱에서 검색·필터</a>
 </div>`,
       faqs: [
@@ -695,7 +695,7 @@ ${linkHtml}
         '소득인정액·장애정도·지자체별 세부 기준과 연도별 지원 금액은 해마다 달라지므로 신청 전 복지로 원문과 주소지 주민센터에 확인하세요.',
       ],
       bodyHtml: `<h1>장애인 복지제도 어떤 것을 신청할 수 있을까? (${welfareMapped.length}건)</h1>
-<p class="sub">보건복지부 복지로 원문 데이터를 기준으로 장애인과 가족이 신청할 수 있는 공공 복지제도를 정리했습니다. 보조기기·바우처 신청 방법은 <a href="/guide/">보조기기·생활 허브</a>에서 따로 확인할 수 있습니다.</p>
+<p class="sub">보건복지부 복지로 원문 데이터를 기준으로 장애인과 가족이 신청할 수 있는 공공 복지제도를 정리했습니다. 보조기기·바우처 신청 방법은 <a href="/guide/">보조기기·생활 안내</a>에서 따로 확인할 수 있습니다.</p>
 <h2>1. 자주 찾는 핵심 장애인 복지제도 비교</h2>
 ${renderTable(['제도명', '주관 기관', '대상 구분', '지급·신청 시기', '핵심 내용'], coreWelfareRows)}
 <h2>2. 전체 복지제도 목록 (${welfareMapped.length}건)</h2>
@@ -708,7 +708,7 @@ ${renderTable(['제도명', '주관 기관', '대상 구분', '지급·신청 �
 <div>
   <a class="go" href="/#/welfare">모두품 앱에서 조건 검색</a>
   <a class="go sec" href="/guide/">보조기기·생활 바우처 안내</a>
-  <a class="go sec" href="/chaeyong/">장애인 채용공고 허브</a>
+  <a class="go sec" href="/chaeyong/">장애인 채용공고 모음</a>
 </div>`,
       faqs: [
         {
@@ -725,7 +725,7 @@ ${renderTable(['제도명', '주관 기관', '대상 구분', '지급·신청 �
         },
         {
           q: '보조기기 지원이나 바우처 신청 방법은 어디서 보나요?',
-          a: '장애인보조기기 교부·건강보험 급여·정보통신보조기기·보조공학기기 및 스포츠·에너지·평생교육 바우처는 모두품 보조기기·생활 허브(/guide/)에 별도로 묶어 정리했습니다.',
+          a: '장애인보조기기 교부·건강보험 급여·정보통신보조기기·보조공학기기 및 스포츠·에너지·평생교육 바우처는 모두품 보조기기·생활 안내(/guide/)에 별도로 묶어 정리했습니다.',
         },
       ],
       sources: [
@@ -785,7 +785,7 @@ ${renderTable(['구분', '내용'], wRows)}
 <div>
   ${w.url ? `<a class="go" href="${esc(w.url)}" rel="noopener noreferrer">복지로 공식 원문 안내 보기</a>` : ''}
   <a class="go sec" href="/bokji/">전체 복지제도 ${welfareMapped.length}건 보기</a>
-  <a class="go sec" href="/guide/">보조기기·생활 허브</a>
+  <a class="go sec" href="/guide/">보조기기·생활 안내</a>
 </div>`,
         faqs: [
           {
@@ -805,7 +805,7 @@ ${renderTable(['구분', '내용'], wRows)}
         ],
         sources: [
           ...(w.url ? [{ label: `${w.title} 복지로 공식 원문`, url: w.url }] : []),
-          { label: '모두품 장애인 복지제도 허브', url: `${SITE}/bokji/` },
+          { label: '모두품 장애인 복지제도 모음', url: `${SITE}/bokji/` },
         ],
         extraJsonLd: [govLd],
       })
@@ -904,7 +904,7 @@ ${renderTable(['제도·일정', '시기', '대상', '근거 원문'], calRows)}
         },
         {
           q: '장애인 전기요금 할인 등 생활요금 감면은 어디서 확인하나요?',
-          a: '모두품 복지제도 허브(/bokji/)에서 전기요금 복지할인 등 감면 제도와 복지로 원문 링크를 확인할 수 있으며, 주민센터에서 요금 감면 일괄 신청 가능 여부도 안내받을 수 있습니다.',
+          a: '모두품 복지제도 모음(/bokji/)에서 전기요금 복지할인 등 감면 제도와 복지로 원문 링크를 확인할 수 있으며, 주민센터에서 요금 감면 일괄 신청 가능 여부도 안내받을 수 있습니다.',
         },
       ],
       sources: [
@@ -951,7 +951,7 @@ ${g.aka ? `<p class="sub">${esc(g.aka)}</p>` : ''}
 ${renderTable(['항목', '확인 내용'], factRows)}
 <div>
   ${links.map((l) => `<a class="go" href="${esc(l.url)}" rel="noopener noreferrer">${esc(l.label)}</a>`).join('')}
-  <a class="go sec" href="/guide/">보조기기·생활 허브로 돌아가기</a>
+  <a class="go sec" href="/guide/">보조기기·생활 안내로 돌아가기</a>
 </div>`,
         faqs: [
           {
@@ -972,7 +972,7 @@ ${renderTable(['항목', '확인 내용'], factRows)}
             a: '네. 바우처·이용권 사업은 연도별 예산과 광역·기초자치단체 공고에 따라 모집 시기와 기준이 달라질 수 있으므로 거주지 공고를 최종 확인해야 합니다.',
           },
         ],
-        sources: [...links, { label: '모두품 보조기기·생활 허브', url: `${SITE}/guide/` }],
+        sources: [...links, { label: '모두품 보조기기·생활 안내', url: `${SITE}/guide/` }],
       })
     )
   }
@@ -1051,7 +1051,7 @@ ${renderTable(['제도명', '주관 기관', '대상 구분', '지원 요약'], 
 <div>
   <a class="go" href="/chaeyong/">지금 접수 중인 장애인 채용공고 (${jobs.length}건)</a>
   <a class="go sec" href="/chaeyong/weekly/">장애인 채용공고 주간 정리</a>
-  <a class="go sec" href="/guide/">보조기기·생활 허브</a>
+  <a class="go sec" href="/guide/">보조기기·생활 안내</a>
 </div>`,
       faqs: [
         {
@@ -1068,7 +1068,7 @@ ${renderTable(['제도명', '주관 기관', '대상 구분', '지원 요약'], 
         },
         {
           q: '공공기관 채용공고는 어디서 가장 빠르게 찾을 수 있나요?',
-          a: '잡알리오(공공기관), 나라일터(국가·지자체), 클린아이(지방공기업), 한국장애인고용공단(워크투게더)이 대표 1차 출처이며, 모두품 채용 허브(/chaeyong/)에서 하루 3회 통합 정리해 제공합니다.',
+          a: '잡알리오(공공기관), 나라일터(국가·지자체), 클린아이(지방공기업), 한국장애인고용공단(워크투게더)이 대표 1차 출처이며, 모두품 채용공고 모음(/chaeyong/)에서 하루 3회 통합 정리해 제공합니다.',
         },
         {
           q: '경력이 없어도 지원할 수 있는 공공기관 장애인 전형이 있나요?',
@@ -1081,7 +1081,7 @@ ${renderTable(['제도명', '주관 기관', '대상 구분', '지원 요약'], 
       ],
       changelog: [
         { date: welfareDate, note: `고용노동부·복지로 취업지원 제도 ${careerSupportRows.length}종 연동 및 현재 채용 ${jobs.length}건 연결` },
-        { date: BASE_PUBLISHED, note: '취업 실무(자소서·면접) 허브 신규 개설' },
+        { date: BASE_PUBLISHED, note: '취업 준비(자소서·면접) 안내 신규 개설' },
       ],
     })
   )
@@ -1137,7 +1137,7 @@ ${rareSectionsHtml}
 ${renderTable(['기관·서비스', '운영', '내용'], rareInstRows)}
 <div>
   <a class="go" href="/#/rare">모두품 앱 희귀질환 화면 열기</a>
-  <a class="go sec" href="/bokji/">전체 복지제도 허브</a>
+  <a class="go sec" href="/bokji/">전체 복지제도 모음</a>
 </div>`,
       faqs: [
         {
@@ -1190,16 +1190,16 @@ ${renderTable(
     ['사이트명', '모두품 (https://modupum.kr)'],
     ['운영 정체성', '장애 당사자 경험 + 사회복지사 2급 자격 + 공공정보 쉬운 정리·실무 팁'],
     ['다루는 4대 분야', '① 공공기관 장애인 채용공고 ② 장애인 복지제도 ③ 보조기기·생활 바우처 ④ 취업 실무(자소서·면접)'],
-    ['연계 채널', htmlCell('공식 본진 <a href="https://modupum.kr/">modupum.kr</a> · 보조 채널 <a href="https://blog.naver.com/chairman-" rel="noopener noreferrer">네이버 블로그</a>')],
+    ['연계 채널', htmlCell('공식 누리집 <a href="https://modupum.kr/">modupum.kr</a> · 공식 블로그 <a href="https://blog.naver.com/chairman-" rel="noopener noreferrer">네이버 블로그</a>')],
     ['운영 방식', '가입·로그인·광고 없음, 채용 알선·지원서 대리 접수 미수행'],
   ]
 )}
-<h2>2. 모두품의 4대 핵심 허브</h2>
+<h2>2. 모두품 주요 안내</h2>
 <ul class="list">
-  <li><a href="/chaeyong/"><strong>일자리·채용공고 허브</strong></a> — 지금 접수 중인 공공기관 장애인 제한경쟁·구분모집 공고와 <a href="/chaeyong/weekly/">주간 정리</a></li>
-  <li><a href="/bokji/"><strong>복지제도 허브</strong></a> — 복지로 공식 원문 기반 장애인 복지제도 ${welfareMapped.length}건</li>
-  <li><a href="/guide/"><strong>보조기기·생활 허브</strong></a> — 보조기기 5대 공공 지원, 생활 바우처 신청 방법, 지급 달력</li>
-  <li><a href="/career/"><strong>취업 실무(자소서·면접) 허브</strong></a> — 공고 점검표, 블라인드·증빙 체크, 고용지원 제도</li>
+  <li><a href="/chaeyong/"><strong>일자리·채용공고 모음</strong></a> — 지금 접수 중인 공공기관 장애인 제한경쟁·구분모집 공고와 <a href="/chaeyong/weekly/">주간 정리</a></li>
+  <li><a href="/bokji/"><strong>복지제도 모음</strong></a> — 복지로 공식 원문 기반 장애인 복지제도 ${welfareMapped.length}건</li>
+  <li><a href="/guide/"><strong>보조기기·생활 안내</strong></a> — 보조기기 5대 공공 지원, 생활 바우처 신청 방법, 지급 달력</li>
+  <li><a href="/career/"><strong>취업 준비(자소서·면접) 안내</strong></a> — 공고 점검표, 블라인드·증빙 체크, 고용지원 제도</li>
 </ul>
 ${siteDoc.feedbackUrl ? `<p><a class="go" href="${esc(siteDoc.feedbackUrl)}" rel="noopener noreferrer">오류 제보·의견 보내기</a> <a class="go sec" href="/policy/">운영·편집 원칙 보기</a></p>` : '<p><a class="go sec" href="/policy/">운영·편집 원칙 보기</a></p>'}`,
       faqs: [
