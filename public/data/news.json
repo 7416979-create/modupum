@@ -66,7 +66,12 @@
       "summary": "장애인 개인예산제 시범사업(4차년도) 지역 선정 공모 안내",
       "source": "보건복지부 공고",
       "date": "2026-12-09",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492855"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492855",
+      "license": "KOGL_UNVERIFIED_LINK_ONLY",
+      "category": "수당·생활지원",
+      "relevance": "참고소식",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-09"
     },
     {
       "id": "seoul-welfare-585191",
@@ -74,7 +79,12 @@
       "summary": "(일정변경)(#광주)'경기광주역 롯데캐슬 시그니처 2단지' 서울시 장애인 특별공급 기관추천 일정 7차 변경 안내",
       "source": "서울시 복지 소식",
       "date": "2026-12-09",
-      "url": "https://news.seoul.go.kr/welfare/archives/585191"
+      "url": "https://news.seoul.go.kr/welfare/archives/585191",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 일정변경",
+      "briefCheckedAt": "2026-12-09"
     },
     {
       "id": "mohw-notice-1492821",
@@ -936,9 +946,11 @@
       "date": "2026-11-23",
       "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492633",
       "license": "KOGL_1_VERIFIED",
-      "category": "돌봄·활동지원",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "category": "정책·권익",
+      "relevance": "제외",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-09",
+      "excludeReason": "발달장애인법 시행 11주년 기념 워크숍 및 성과 공유 행사에 관한 보도자료로, 당장 개인이 이용·신청할 수 있는 혜택이나 제도가 없습니다."
     },
     {
       "id": "koddi-press-7430967",
@@ -1803,8 +1815,17 @@
       "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492463",
       "license": "KOGL_1_VERIFIED",
       "category": "의료·재활",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "relevance": "정책동향",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-09",
+      "excludeReason": "국립재활원이 개발한 재활기술 5건을 민간 기업에 이전하여 상용화를 추진한다는 연구·정책 성과 내용이에요.",
+      "brief": {
+        "easyTitle": "국립재활원, 자체 개발한 재활기술 5건 민간 이전",
+        "who": "원문에 별도 이용 대상이 안 나와 있어요.",
+        "what": "발목 재활 운동 모듈, 욕창 예방 다기능 침대 등 국립재활원이 자체 개발한 재활기술 5건을 국내 민간 기업에 이전해 상용화를 추진해요.",
+        "when": "원문에 별도 신청·시행 일정이 안 나와 있어요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-1492456",
@@ -2365,5 +2386,6 @@
       "subTag": "기관소식",
       "briefCheckedAt": "2026-12-08"
     }
-  ]
+  ],
+  "briefUpdatedAt": "2026-12-09"
 }
