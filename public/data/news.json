@@ -8,7 +8,18 @@
       "summary": "보건복지부(장관 정은경)는 제3기(2027년 1월~2029년 12월) 어린이 재활의료기관 시범사업 기관을 54개소 지정했다고 밝혔다.",
       "source": "보건복지부 보도자료",
       "date": "2026-12-09",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492844"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492844",
+      "license": "KOGL_1_VERIFIED",
+      "category": "의료·재활",
+      "relevance": "핵심생활",
+      "briefCheckedAt": "2026-12-09",
+      "brief": {
+        "easyTitle": "어린이 재활의료기관이 66개소로 확대돼요",
+        "who": "장애아동 등 전문 재활치료가 필요한 18세 이하 환자가 이용 대상이에요.",
+        "what": "어린이 재활의료기관이 총 66개소로 늘어나며, 기간 제한 없이 집중 재활치료를 받을 수 있는 연령도 6세 미만에서 9세 미만으로 확대돼요.",
+        "when": "개선된 건강보험 수가는 2027년 1월 1일부터 제3기 시범사업 지정기관과 공공어린이재활병원·센터에 적용돼요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-notice-1492841",
@@ -16,7 +27,12 @@
       "summary": "제3기 어린이 재활의료기관 지정·운영 시범사업 참여기관 지정 공고",
       "source": "보건복지부 공고",
       "date": "2026-12-09",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492841"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492841",
+      "license": "KOGL_UNVERIFIED_LINK_ONLY",
+      "category": "의료·재활",
+      "relevance": "참고소식",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-09"
     },
     {
       "id": "seoul-welfare-585175",
@@ -24,7 +40,12 @@
       "summary": "(일정변경)(#동대문구)'장안 솔렌시아 아파트' 서울시 장애인 특별공급 기관추천 일정 1차 변경 안내",
       "source": "서울시 복지 소식",
       "date": "2026-12-09",
-      "url": "https://news.seoul.go.kr/welfare/archives/585175"
+      "url": "https://news.seoul.go.kr/welfare/archives/585175",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 일정변경",
+      "briefCheckedAt": "2026-12-09"
     },
     {
       "id": "seoul-welfare-585181",
@@ -32,7 +53,12 @@
       "summary": "(추천명단)(#용인)'용인 반도체클러스터 라온프라이빗 파크원' 서울시 장애인 특별공급 기관추천 명단",
       "source": "서울시 복지 소식",
       "date": "2026-12-09",
-      "url": "https://news.seoul.go.kr/welfare/archives/585181"
+      "url": "https://news.seoul.go.kr/welfare/archives/585181",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-09"
     },
     {
       "id": "mohw-notice-1492821",
@@ -78,7 +104,19 @@
       "summary": "경기도, ‘공공디자인 나눔 사업’으로 영세기업 지원·공공의료기관 환경개선",
       "source": "경기도 보도자료",
       "date": "2026-12-08",
-      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72191"
+      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72191",
+      "license": "KOGL_1_VERIFIED",
+      "category": "정책·권익",
+      "relevance": "정책동향",
+      "briefCheckedAt": "2026-12-09",
+      "excludeReason": "공공디자인 나눔 사업 성과 발표 및 실적 보고로, 당장 개인이 직접 신청하는 서비스나 수당 안내는 아니에요.",
+      "brief": {
+        "easyTitle": "경기도, 공공디자인 나눔 사업으로 영세기업 및 의료원 환경 개선",
+        "who": "도내 비영리 영세기업(장애인·노인·자활기업 등)과 공공의료기관 이용객이 대상이에요.",
+        "what": "영세기업 생산품의 포장·패키지·로고 디자인 15건을 지원하고, 경기도의료원 의정부병원의 안내사인 환경을 개선했어요.",
+        "when": "원문에 별도 신청·시행 일정이 안 나와 있어요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-1492794",
@@ -1728,8 +1766,17 @@
       "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492464",
       "license": "KOGL_1_VERIFIED",
       "category": "의료·재활",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "relevance": "정책동향",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-09",
+      "excludeReason": "희귀질환 치료제 신속 등재 시범사업의 대상 약제 선정 결과에 대한 내용으로, 당장 개인이 직접 신청하는 혜택은 아니에요.",
+      "brief": {
+        "easyTitle": "희귀질환 치료제 5종, 신속 등재 대상 선정",
+        "who": "전신 농포성 건선, 뒤쉔 근디스트로피, 활성화된 PI3K 델타증후군, 근위축성 측삭경화증, 원발성 담즙성 담관염 등 중증 희귀질환 환자가 해당돼요.",
+        "what": "사전 비용 효과성 평가 대신 사후평가 체계로 바꿔 환자들이 필요한 희귀질환 치료제 5종을 더 빠르게 공급받을 수 있도록 신속 등재 대상으로 선정했어요.",
+        "when": "이번에 선정된 약제는 사후평가계획서 보완 등을 거쳐 늦어도 2027년 1월까지 약제 등재 신청을 완료할 예정이에요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-1492463",
@@ -1752,8 +1799,10 @@
       "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492456",
       "license": "KOGL_1_VERIFIED",
       "category": "정책·권익",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "relevance": "제외",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-09",
+      "excludeReason": "대한민국 나눔국민대상 시상식 개최 및 수상자 공적을 알리는 보도자료로, 장애인·가족이 직접 이용하거나 신청할 수 있는 혜택 정보가 없습니다."
     },
     {
       "id": "seoul-welfare-584476",
@@ -2165,8 +2214,17 @@
       "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492253",
       "license": "KOGL_1_VERIFIED",
       "category": "정책·권익",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "relevance": "정책동향",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-09",
+      "excludeReason": "정부가 위기 장애인 가구를 직접 발굴하고 조사하는 정책 추진 소식이에요.",
+      "brief": {
+        "easyTitle": "위기 장애인 가구 1만 3천 명을 집중 발굴·조사해요",
+        "who": "세대 안에 장애 정도가 심한 장애인을 포함해 복수의 장애인이 있는 가구가 대상이에요.",
+        "what": "정부가 복지위기 가구를 선별하고 기초자치단체(읍면동) 현장 방문 등을 거쳐 필요한 서비스를 지원해요.",
+        "when": "이번 5차 발굴은 10월 19일부터 12월 11일까지 8주간 진행돼요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-1492236",
@@ -2291,5 +2349,6 @@
       "subTag": "기관소식",
       "briefCheckedAt": "2026-12-08"
     }
-  ]
+  ],
+  "briefUpdatedAt": "2026-12-09"
 }
