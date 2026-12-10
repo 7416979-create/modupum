@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-10 14:45",
+  "updatedAt": "2026-12-10 18:45",
   "items": [
     {
       "id": "307234",
@@ -45,7 +45,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-10 14:45",
+      "copiedAt": "2026-12-10 18:44",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 10일(목)까지 (접수 시간은 평일 09:00~18:00)",
@@ -226,7 +226,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-10 14:45",
+      "copiedAt": "2026-12-10 18:44",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 11일(금) 18:00까지",
@@ -414,7 +414,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-10 14:45",
+      "copiedAt": "2026-12-10 18:44",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 14일(월) 18:00까지",
@@ -455,7 +455,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-10 14:45",
+      "copiedAt": "2026-12-10 18:44",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 14일까지예요. 접수는 2026년 11월 30일부터 받아요.",
@@ -843,7 +843,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-10 14:45",
+      "copiedAt": "2026-12-10 18:44",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 16일(수) 18:00까지",
@@ -879,7 +879,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-10 14:45",
+      "copiedAt": "2026-12-10 18:44",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 16일(수) 17:00까지",
@@ -1013,7 +1013,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-10 14:45",
+      "copiedAt": "2026-12-10 18:44",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 17일(목) 18:00까지",
@@ -1053,7 +1053,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-10 14:45",
+      "copiedAt": "2026-12-10 18:44",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 17일(목) 18:00까지 접수해요.",
@@ -1163,7 +1163,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-10 14:45",
+      "copiedAt": "2026-12-10 18:44",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 18일(금) 18:00까지 서류가 접수처에 도착해야 해요.",
@@ -1200,7 +1200,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-10 14:45",
+      "copiedAt": "2026-12-10 18:44",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 21일(월) 18:00까지",
@@ -1379,6 +1379,20 @@
       }
     },
     {
+      "id": "308007",
+      "title": "우체국금융개발원 2027년 1차 공개채용 공고",
+      "org": "(재)우체국금융개발원",
+      "region": "서울,부산,대구,전남광주",
+      "hires": 17,
+      "start": "2026-12-10",
+      "end": "2026-12-24",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=308007",
+      "disabledOnly": true,
+      "mixed": true,
+      "mixedEvidence": "□청년인턴(장애인제한경쟁 전형-체험형) 응시자격",
+      "mixedSource": "공고 정보"
+    },
+    {
       "id": "308000",
       "title": "[에너지경제연구원] 공공기관 청년인턴(장애인제한경쟁) 채용 공고(운영지원팀)",
       "org": "에너지경제연구원",
@@ -1442,5 +1456,5 @@
       }
     }
   ],
-  "keadCheckedAt": "2026-12-10 14:45"
+  "keadCheckedAt": "2026-12-10 18:45"
 }
