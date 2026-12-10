@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-10 10:45",
+  "updatedAt": "2026-12-10 14:45",
   "items": [
     {
       "id": "307234",
@@ -45,7 +45,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-10 10:44",
+      "copiedAt": "2026-12-10 14:45",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 10일(목)까지 (접수 시간은 평일 09:00~18:00)",
@@ -226,7 +226,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-10 10:44",
+      "copiedAt": "2026-12-10 14:45",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 11일(금) 18:00까지",
@@ -414,7 +414,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-10 10:44",
+      "copiedAt": "2026-12-10 14:45",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 14일(월) 18:00까지",
@@ -455,7 +455,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-10 10:44",
+      "copiedAt": "2026-12-10 14:45",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 14일까지예요. 접수는 2026년 11월 30일부터 받아요.",
@@ -843,7 +843,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-10 10:44",
+      "copiedAt": "2026-12-10 14:45",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 16일(수) 18:00까지",
@@ -879,7 +879,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-10 10:44",
+      "copiedAt": "2026-12-10 14:45",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 16일(수) 17:00까지",
@@ -1002,6 +1002,20 @@
       }
     },
     {
+      "id": "gojobs-401751",
+      "title": "[장애인 제한경쟁] 국립중앙도서관 지식정보서비스과 기간제 근로자 채용 재공고",
+      "org": "문화체육관광부 국립중앙도서관",
+      "region": "",
+      "hires": null,
+      "start": "2026-12-10",
+      "end": "2026-12-17",
+      "url": "https://modupum.kr/gojobs/401751/",
+      "disabledOnly": true,
+      "orgType": "국가기관",
+      "source": "나라일터",
+      "copiedAt": "2026-12-10 14:45"
+    },
+    {
       "id": "gojobs-401506",
       "title": "[서울남부출입국·외국인사무소] 2026년 제3회 기간제근로자(사무보조) 채용 공고(장애인 제한경쟁)",
       "org": "법무부 서울남부출입국.외국인사무소",
@@ -1013,7 +1027,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-10 10:44",
+      "copiedAt": "2026-12-10 14:45",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 17일(목) 18:00까지 접수해요.",
@@ -1123,7 +1137,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-10 10:44",
+      "copiedAt": "2026-12-10 14:45",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 18일(금) 18:00까지 서류가 접수처에 도착해야 해요.",
@@ -1160,7 +1174,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-10 10:44",
+      "copiedAt": "2026-12-10 14:45",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 21일(월) 18:00까지",
@@ -1339,6 +1353,17 @@
       }
     },
     {
+      "id": "308000",
+      "title": "[에너지경제연구원] 공공기관 청년인턴(장애인제한경쟁) 채용 공고(운영지원팀)",
+      "org": "에너지경제연구원",
+      "region": "울산",
+      "hires": 1,
+      "start": "2026-12-10",
+      "end": "2026-12-28",
+      "url": "https://recruit.keei.re.kr:10443/ext/rec/rec_1010.jsp?ANNC_NO=26121001",
+      "disabledOnly": true
+    },
+    {
       "id": "302097",
       "title": "2026년 하반기 체험형 청년인턴(장애인 전형) 모집",
       "org": "대한무역투자진흥공사",
@@ -1368,5 +1393,5 @@
       }
     }
   ],
-  "keadCheckedAt": "2026-12-10 10:45"
+  "keadCheckedAt": "2026-12-10 14:45"
 }
