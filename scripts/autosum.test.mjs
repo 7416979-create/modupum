@@ -313,3 +313,14 @@ test('Gemini API 3키 분리 인식(중복 제거·뼝이 마지막) 및 429 할
   assert.equal(r.keyLabel, 'PPYEONG')
   assert.deepEqual(triedKeys, ['KEY_A', 'KEY_B', 'KEY_C'])
 })
+
+test('PDF 표 레이아웃에서 단독 콜론(:)이 줄 사이에 떨어지거나 라벨 콜론 차이가 있어도 통과하고, 시각 콜론 차이는 숫자로 잡는다', () => {
+  const srcColon = `${src}\n□ 고용형태 계약에 의한 인턴(기간제 근로자)\n□ 방법 입사지원서 및 증빙서류(필수) 작성·스캔하여 한국장애인고용공단\n :\n 담당자 이메일로 제출`
+  const evColon = {
+    ...ev,
+    무슨일고용: ['□ 고용형태 : 계약에 의한 인턴(기간제 근로자)'],
+    접수: ['□ 방법 : 입사지원서 및 증빙서류(필수) 작성·스캔하여 한국장애인고용공단 담당자 이메일로 제출'],
+  }
+  assert.ok(verifyEasy(easy, evColon, srcColon).ok)
+  assert.ok(!verifyEasy({ ...easy, 언제까지: '2026년 11월 19일 17:00까지' }, evColon, srcColon).ok)
+})

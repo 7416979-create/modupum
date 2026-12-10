@@ -54,12 +54,13 @@ export const carryVerified = (fresh, prev) => {
   }
 }
 
-// 대조용 정규화: 전각·호환 문자(NFKC)를 맞추고, 물결·대시·가운뎃점·글머리 기호 표기 차이는 같은 글자로 본다. 공백과 | 는 지운다.
+// 대조용 정규화: 전각·호환 문자(NFKC)를 맞추고, 물결·대시·가운뎃점·글머리 기호·시각(숫자:숫자) 밖의 구분 콜론(:) 표기 차이는 같은 글자로 본다. 공백과 | 는 지운다.
 const sq = (s) => String(s ?? '')
   .normalize('NFKC')
   .replace(/[~∼〜～]/g, '~')
   .replace(/[‐‑‒–—―−－ー]/g, '-')
   .replace(/[·・ㆍ•●○◦▪■□◆◇▶▷※*]/g, '')
+  .replace(/(?<!\d):|:(?!\d)/g, '')
   .replace(/[\s|]+/g, '')
 export const squash = sq
 
