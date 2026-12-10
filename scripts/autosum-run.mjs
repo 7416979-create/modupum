@@ -83,7 +83,8 @@ try {
           let v = verifyEasy(ai.json.easy, ai.json.evidence, ex.text, job)
           if (!v.ok) {
             // 검사에서 걸린 이유를 알려 주고 한 번만 고쳐 쓰게 한다(통과 기준은 그대로).
-            const ai2 = await askHaiku(job, ex.text, path.join(wd, 'ai'), v.reasons.slice(0, 8).join(String.fromCharCode(10)))
+            const ai2 = await askHaiku(job, ex.text, path.join(wd, 'ai'), v.reasons.slice(0, 8).join(String.fromCharCode(10)), ai.json)
+            if (ai2.error) console.log(`[${job.id}] 재시도 호출 실패: ${ai2.error}`)
             if (!ai2.error) {
               const v2 = verifyEasy(ai2.json.easy, ai2.json.evidence, ex.text, job)
               await writeFile(path.join(wd, 'ai2.json'), JSON.stringify(ai2.json, null, 2))
