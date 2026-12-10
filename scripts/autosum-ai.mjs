@@ -113,37 +113,43 @@ export const parseModelJson = (raw) => {
 
 export async function askGemini(userPrompt, apiKey, fetchImpl = fetch, model = GEMINI_MODEL) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`
-  try {
-    const res = await fetchImpl(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': apiKey,
-      },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM }] },
-        contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-        generationConfig: {
-          temperature: 0.1,
-          responseMimeType: 'application/json',
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetchImpl(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey,
         },
-      }),
-      signal: AbortSignal.timeout(180000),
-    })
-    if (!res.ok) {
-      const errBody = (await res.text().catch(() => '')).slice(0, 240).replace(/(?:AIza[0-9A-Za-z_-]{20,}|AQ\.[0-9A-Za-z._-]{15,})/g, '[REDACTED]')
-      if (res.status === 401 || res.status === 403 || /API_KEY_INVALID|API key not valid/i.test(errBody)) {
-        return { error: `Gemini API 인증 오류(GEMINI_API_KEY 확인 필요): HTTP ${res.status}` }
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SYSTEM }] },
+          contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+          generationConfig: {
+            temperature: 0.1,
+            responseMimeType: 'application/json',
+          },
+        }),
+        signal: AbortSignal.timeout(180000),
+      })
+      if (!res.ok) {
+        const errBody = (await res.text().catch(() => '')).slice(0, 240).replace(/(?:AIza[0-9A-Za-z_-]{20,}|AQ\.[0-9A-Za-z._-]{15,})/g, '[REDACTED]')
+        if (res.status === 401 || res.status === 403 || /API_KEY_INVALID|API key not valid/i.test(errBody)) {
+          return { error: `Gemini API 인증 오류(GEMINI_API_KEY 확인 필요): HTTP ${res.status}` }
+        }
+        if ((res.status === 502 || res.status === 503 || res.status === 504) && attempt < 2) {
+          await new Promise((r) => setTimeout(r, (attempt + 1) * 3000))
+          continue
+        }
+        return { error: `Gemini API HTTP ${res.status}: ${errBody.replace(/\s+/g, ' ')}` }
       }
-      return { error: `Gemini API HTTP ${res.status}: ${errBody.replace(/\s+/g, ' ')}` }
+      const data = await res.json()
+      const out = (data?.candidates?.[0]?.content?.parts || []).map((p) => p?.text || '').join('')
+      const parsed = parseModelJson(out)
+      return parsed.error ? parsed : { json: parsed.json, model }
+    } catch (e) {
+      const msg = String(e?.message || e).replace(/(?:AIza[0-9A-Za-z_-]{20,}|AQ\.[0-9A-Za-z._-]{15,})/g, '[REDACTED]')
+      return { error: `Gemini API 호출 실패: ${msg.slice(0, 180)}` }
     }
-    const data = await res.json()
-    const out = (data?.candidates?.[0]?.content?.parts || []).map((p) => p?.text || '').join('')
-    const parsed = parseModelJson(out)
-    return parsed.error ? parsed : { json: parsed.json, model }
-  } catch (e) {
-    const msg = String(e?.message || e).replace(/(?:AIza[0-9A-Za-z_-]{20,}|AQ\.[0-9A-Za-z._-]{15,})/g, '[REDACTED]')
-    return { error: `Gemini API 호출 실패: ${msg.slice(0, 180)}` }
   }
 }
 
