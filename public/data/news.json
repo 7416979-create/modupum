@@ -1,7 +1,15 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-12",
   "items": [
+    {
+      "id": "gg-bodo-72259",
+      "title": "16년 만의 경기 전국체전…추미애 지사, 시민과 성공 개최 다짐 “31개 시군이 균형발전할 수 있는 축제의 장. 성공적 전국체전 만들어 내자”",
+      "summary": "16년 만의 경기 전국체전…추미애 지사, 시민과 성공 개최 다짐 “31개 시군이 균형발전할 수 있는 축제의 장. 성공적 전국체전 만들어 내자”",
+      "source": "경기도 보도자료",
+      "date": "2026-12-11",
+      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72259"
+    },
     {
       "id": "koddi-press-7431159",
       "title": "개발원 경남센터, 발달장애인 농장 활동에 사회적농장 11곳·기관 34곳 연계",
@@ -2556,6 +2564,5 @@
       "subTag": "기관소식",
       "briefCheckedAt": "2026-12-08"
     }
-  ],
-  "briefUpdatedAt": "2026-12-10"
+  ]
 }
