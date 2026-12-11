@@ -1424,7 +1424,7 @@
       "hires": 1,
       "start": "2026-12-10",
       "end": "2026-12-28",
-      "url": "https://recruit.keei.re.kr:10443/ext/rec/rec_1010.jsp?ANNC_NO=26121001",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=308000",
       "disabledOnly": true,
       "verified": true,
       "easy": {
@@ -1448,7 +1448,8 @@
         "at": "2026-12-10",
         "model": "gemini-3.5-flash",
         "trialUntil": "2026-11-12"
-      }
+      },
+      "urlFixed": true
     },
     {
       "id": "302097",
