@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-11 10:43",
+  "updatedAt": "2026-12-11 11:03",
   "items": [
     {
       "id": "307631",
@@ -157,7 +157,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-11 10:42",
+      "copiedAt": "2026-12-11 11:02",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 11일(금) 18:00까지",
@@ -345,7 +345,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-11 10:42",
+      "copiedAt": "2026-12-11 11:02",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 14일(월) 18:00까지",
@@ -386,7 +386,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-11 10:42",
+      "copiedAt": "2026-12-11 11:02",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 14일까지예요. 접수는 2026년 11월 30일부터 받아요.",
@@ -774,7 +774,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-11 10:42",
+      "copiedAt": "2026-12-11 11:02",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 16일(수) 18:00까지",
@@ -810,7 +810,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-11 10:42",
+      "copiedAt": "2026-12-11 11:02",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 16일(수) 17:00까지",
@@ -944,7 +944,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-11 10:42"
+      "copiedAt": "2026-12-11 11:02"
     },
     {
       "id": "gojobs-401751",
@@ -958,7 +958,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-11 10:42",
+      "copiedAt": "2026-12-11 11:02",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 17일(목) 18:00까지",
@@ -998,7 +998,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-11 10:42",
+      "copiedAt": "2026-12-11 11:02",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 17일(목) 18:00까지 접수해요.",
@@ -1108,7 +1108,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-11 10:42",
+      "copiedAt": "2026-12-11 11:02",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 18일(금) 18:00까지 서류가 접수처에 도착해야 해요.",
@@ -1145,7 +1145,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-11 10:42",
+      "copiedAt": "2026-12-11 11:02",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 21일(월) 18:00까지",
@@ -1452,5 +1452,5 @@
       }
     }
   ],
-  "keadCheckedAt": "2026-12-11 10:43"
+  "keadCheckedAt": "2026-12-11 11:03"
 }
