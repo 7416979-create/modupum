@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-13",
   "items": [
     {
       "id": "gg-bodo-72259",
@@ -9,6 +9,14 @@
       "source": "경기도 보도자료",
       "date": "2026-12-11",
       "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72259"
+    },
+    {
+      "id": "gg-bodo-72255",
+      "title": "경기도, 민통선에서 구조한 독수리 두 마리 1년 만에 자연의 품으로",
+      "summary": "경기도, 민통선에서 구조한 독수리 두 마리 1년 만에 자연의 품으로",
+      "source": "경기도 보도자료",
+      "date": "2026-12-11",
+      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72255"
     },
     {
       "id": "koddi-press-7431159",
