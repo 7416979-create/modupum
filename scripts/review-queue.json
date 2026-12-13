@@ -22,16 +22,6 @@
       "addedAt": "2026-10-29T23:53:59.017Z"
     },
     {
-      "id": "kead-217856",
-      "title": "[경기지역본부] 대한적십자사 경기도지사 장애인 채용(~12.11.(금)까지 도착분에 한함)",
-      "org": "한국장애인고용공단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=217856&menuId=MENU2201",
-      "end": "2026-12-11",
-      "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-11-25T09:02:31.221Z"
-    },
-    {
       "id": "kead-217845",
       "title": "[경기동부지사] 한국전자기술연구원 사무행정 2명 채용(채용시 마감)",
       "org": "한국전자기술연구원",
@@ -40,28 +30,6 @@
       "source": "KEAD",
       "status": "pending",
       "addedAt": "2026-11-25T09:02:31.221Z"
-    },
-    {
-      "id": "307452",
-      "title": "[대한적십자사 경기도지사] 한시적근로자(장애인) 채용공고",
-      "org": "대한적십자사",
-      "url": "https://job.alio.go.kr/recruitview.do?idx=307452",
-      "end": "2026-12-11",
-      "source": "",
-      "status": "ai-ambiguous",
-      "reason": "애매는 대기열",
-      "addedAt": "2026-11-26T00:04:23.014Z"
-    },
-    {
-      "id": "307325",
-      "title": "제30기 KOICA 청년인턴(홍보분야) 모집 공고",
-      "org": "한국국제협력단",
-      "url": "https://koica.recruiter.co.kr/career/jobs/135113",
-      "end": "2026-12-11",
-      "source": "",
-      "status": "ai-ambiguous",
-      "reason": "애매는 대기열",
-      "addedAt": "2026-11-27T05:31:29.339Z"
     },
     {
       "id": "307608",
@@ -86,26 +54,6 @@
       "addedAt": "2026-12-02T05:32:09.616Z"
     },
     {
-      "id": "kead-218031",
-      "title": "[t서울북부지사] 서울의료원 기간제근로자 3명 모집(~12.11 16시).",
-      "org": "한국장애인고용공단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218031&menuId=MENU2201",
-      "end": "2026-12-11",
-      "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-12-03T02:30:22.278Z"
-    },
-    {
-      "id": "kead-218027",
-      "title": "[서울북부지사] 서울특별시북부병원 의무보조원(B) 계약직 1명 모집(~12.13. 14시)",
-      "org": "한국장애인고용공단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218027&menuId=MENU2201",
-      "end": "2026-12-13",
-      "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-12-03T02:30:22.278Z"
-    },
-    {
       "id": "kead-218020",
       "title": "[경기동부지사] 88관광개발 골프장 내 세탁업무 1명 모집(~12.15)",
       "org": "한국장애인고용공단",
@@ -116,16 +64,6 @@
       "addedAt": "2026-12-03T02:30:22.278Z"
     },
     {
-      "id": "kead-218040",
-      "title": "[서울지역본부] 중구시설관리공단 미화원 채용(~12.13. )",
-      "org": "한국장애인고용공단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218040&menuId=MENU2201",
-      "end": "2026-12-13",
-      "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-12-03T10:51:18.030Z"
-    },
-    {
       "id": "kead-218057",
       "title": "[인천지사] 인천소방고등학교 청소원 채용",
       "org": "한국장애인고용공단",
@@ -134,26 +72,6 @@
       "source": "KEAD",
       "status": "pending",
       "addedAt": "2026-12-04T01:36:39.617Z"
-    },
-    {
-      "id": "kead-218048",
-      "title": "[경기지역본부] 2026년 제1차 경기신용보증재단 청년인턴 채용 공고(재택근무 ~12.13.마감)",
-      "org": "경기신용보증재단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218048&menuId=MENU2201",
-      "end": "2026-12-13",
-      "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-12-04T01:36:39.617Z"
-    },
-    {
-      "id": "kead-218070",
-      "title": "[경기북부지사] 2026년 구리도시공사 기간제 계약직원 채용 공고",
-      "org": "한국장애인고용공단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218070&menuId=MENU2201",
-      "end": "2026-12-11",
-      "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-12-04T03:01:51.678Z"
     },
     {
       "id": "kead-218106",
@@ -216,26 +134,6 @@
       "addedAt": "2026-12-08T08:31:58.598Z"
     },
     {
-      "id": "kead-218091",
-      "title": "구리시청소년재단 기간제 근로자 (수영강사) 공개채용 공고",
-      "org": "한국장애인고용공단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218091&menuId=MENU2201",
-      "end": "2026-12-13",
-      "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-12-08T08:31:58.598Z"
-    },
-    {
-      "id": "kead-218130",
-      "title": "[광주지역본부]광주정보문화산업진흥원 기간제(1일3시간) 장애인 채용공고",
-      "org": "한국장애인고용공단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218130&menuId=MENU2201",
-      "end": "2026-12-11",
-      "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-12-08T09:52:12.696Z"
-    },
-    {
       "id": "kead-218140",
       "title": "[서울지역본부] 서울대학교치과병원 단시간근무자 채용공고(~12.15.)",
       "org": "한국장애인고용공단",
@@ -264,6 +162,26 @@
       "source": "KEAD",
       "status": "pending",
       "addedAt": "2026-12-09T10:31:27.814Z"
+    },
+    {
+      "id": "kead-218217",
+      "title": "[서울지역본부] 선일여자고등학교 미화직 4시간 급구(~12.18.)",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218217&menuId=MENU2201",
+      "end": "2026-12-18",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-13T19:35:02.441Z"
+    },
+    {
+      "id": "kead-218208",
+      "title": "[경기지역본부] 삼일고등학교 당직전담(경비)원 채용 공고(채용 시 마감)",
+      "org": "삼일고등학교",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218208&menuId=MENU2201",
+      "end": "2026-12-31",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-13T19:35:02.441Z"
     }
   ]
 }
