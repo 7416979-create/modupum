@@ -212,6 +212,26 @@
       "source": "KEAD",
       "status": "pending",
       "addedAt": "2026-12-14T05:46:19.068Z"
+    },
+    {
+      "id": "kead-218258",
+      "title": "[서울동부지사] 한국형사법무정책연구원 체험형 장애인 청년인턴 채용 (~12.28)",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218258&menuId=MENU2201",
+      "end": "2026-12-28",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-14T10:32:14.083Z"
+    },
+    {
+      "id": "kead-218255",
+      "title": "[서울남부지사]27년 서울대학교 장애인 근로자 채용 공고(~12.27)",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218255&menuId=MENU2201",
+      "end": "2026-12-27",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-14T10:32:14.083Z"
     }
   ]
 }
