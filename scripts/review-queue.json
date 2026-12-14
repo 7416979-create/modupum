@@ -32,17 +32,6 @@
       "addedAt": "2026-11-25T09:02:31.221Z"
     },
     {
-      "id": "307608",
-      "title": "[대전] 2026년 11월 충남대학교병원 계약직(장애인) 수납안내, 외곽청소, 주차통제 채용공고",
-      "org": "충남대학교병원",
-      "url": "https://job.alio.go.kr/recruitview.do?idx=307608",
-      "end": "2026-12-14",
-      "source": "",
-      "status": "ai-ambiguous",
-      "reason": "애매는 대기열",
-      "addedAt": "2026-12-01T05:32:28.360Z"
-    },
-    {
       "id": "307678",
       "title": "한국한의약진흥원 2026년도 제4차 채용(육아휴직대체 계약직 및 사회형평적(장애인)청년인턴)",
       "org": "한국한의약진흥원",
@@ -74,16 +63,6 @@
       "addedAt": "2026-12-04T01:36:39.617Z"
     },
     {
-      "id": "kead-218106",
-      "title": "[경기지역본부] 경기문화재단 제11차 기간제 근로자 채용 공고(~12.14. 15:00 마감)",
-      "org": "경기문화재단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218106&menuId=MENU2201",
-      "end": "2026-12-14",
-      "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-12-07T09:07:39.191Z"
-    },
-    {
       "id": "kead-218113",
       "title": "[서울남부지사] 공간정보품질관리원 장애인 사무행정 직원 채용(3명)",
       "org": "한국장애인고용공단",
@@ -112,16 +91,6 @@
       "source": "KEAD",
       "status": "pending",
       "addedAt": "2026-12-08T04:22:23.031Z"
-    },
-    {
-      "id": "kead-218127",
-      "title": "[서울지역본부] 국립한글박물관_연구교육과 교육원 1명 채용 (장애인만 채용)",
-      "org": "국립한글박물관",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218127&menuId=MENU2201",
-      "end": "2026-12-14",
-      "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-12-08T08:31:58.598Z"
     },
     {
       "id": "kead-218123",
@@ -189,16 +158,6 @@
       "org": "한국장애인고용공단",
       "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218232&menuId=MENU2201",
       "end": "2026-12-28",
-      "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-12-14T01:45:04.379Z"
-    },
-    {
-      "id": "kead-218197",
-      "title": "[경북지사] 소백산생태탐방원 공원지킴이 채용 공고(정부 재정일자리)",
-      "org": "한국장애인고용공단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218197&menuId=MENU2201",
-      "end": "2026-12-14",
       "source": "KEAD",
       "status": "pending",
       "addedAt": "2026-12-14T01:45:04.379Z"
