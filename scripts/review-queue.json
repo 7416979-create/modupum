@@ -182,6 +182,26 @@
       "source": "KEAD",
       "status": "pending",
       "addedAt": "2026-12-13T19:35:02.441Z"
+    },
+    {
+      "id": "kead-218232",
+      "title": "[서울지역본부] 한국장기조직기증원 계약직(행정) 1명 모집(~12/28, 18시)",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218232&menuId=MENU2201",
+      "end": "2026-12-28",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-14T01:45:04.379Z"
+    },
+    {
+      "id": "kead-218197",
+      "title": "[경북지사] 소백산생태탐방원 공원지킴이 채용 공고(정부 재정일자리)",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218197&menuId=MENU2201",
+      "end": "2026-12-14",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-14T01:45:04.379Z"
     }
   ]
 }
