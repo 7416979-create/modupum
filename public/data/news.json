@@ -8,7 +8,12 @@
       "summary": "병원 넘어 가정과 지역사회로, 국립재활원, 「2026 재활로봇 심포지엄」 개최",
       "source": "보건복지부 보도자료",
       "date": "2026-12-14",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492898"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492898",
+      "license": "KOGL_1_VERIFIED",
+      "category": "의료·재활",
+      "relevance": "제외",
+      "briefCheckedAt": "2026-12-14",
+      "excludeReason": "재활로봇 연구 성과 공유 및 학술 교류를 위한 심포지엄 개최 소식으로 장애인이 직접 신청하거나 이용하는 실생활 서비스 안내가 아닙니다."
     },
     {
       "id": "gg-bodo-72259",
@@ -19,8 +24,10 @@
       "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72259",
       "license": "KOGL_1_VERIFIED",
       "category": "정책·권익",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "relevance": "제외",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-14",
+      "excludeReason": "체육대회 개최를 앞두고 실시한 도지사의 현장 점검 및 행사 준비 관련 소식으로 장애인 실생활과 직접 관련된 혜택이나 제도 안내가 없습니다."
     },
     {
       "id": "gg-bodo-72255",
@@ -2589,5 +2596,6 @@
       "subTag": "기관소식",
       "briefCheckedAt": "2026-12-08"
     }
-  ]
+  ],
+  "briefUpdatedAt": "2026-12-14"
 }
