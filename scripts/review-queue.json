@@ -202,6 +202,16 @@
       "source": "KEAD",
       "status": "pending",
       "addedAt": "2026-12-14T01:45:04.379Z"
+    },
+    {
+      "id": "kead-218234",
+      "title": "[서울지역본부] 서울신용보증재단 기간제근로자 채용(~12.24. 11시)",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218234&menuId=MENU2201",
+      "end": "2026-12-24",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-14T05:46:19.068Z"
     }
   ]
 }
