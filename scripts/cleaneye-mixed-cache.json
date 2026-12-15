@@ -1,39 +1,13 @@
 {
- "updatedAt": "2026-12-09",
+ "updatedAt": "2026-12-15",
  "items": {
-  "cleaneye-2026-2008000009-000073": {
-   "state": "yes",
-   "evidence": "- 장애인에 한하여 응시 가능하며, 장애인증명서를 반드시 제출하여야 함",
-   "source": "첨부: 2026년 제3회 업무직 직원 공개채용 시행계획 공고.pdf",
-   "end": "2026-12-14",
-   "tries": 0,
-   "checkedAt": "2026-12-09"
-  },
-  "cleaneye-2027-B000348-000002": {
-   "state": "no",
-   "end": "2026-12-11",
-   "tries": 0,
-   "checkedAt": "2026-12-09"
-  },
-  "cleaneye-2026-B000790-000014": {
-   "state": "no",
-   "end": "2026-12-14",
-   "tries": 0,
-   "checkedAt": "2026-12-09"
-  },
-  "cleaneye-2026-2007100381-000078": {
-   "state": "no",
-   "end": "2026-12-13",
-   "tries": 0,
-   "checkedAt": "2026-12-09"
-  },
   "cleaneye-2026-B000693-000013": {
    "state": "yes",
    "evidence": "② 장애인 제한경쟁 분야",
    "source": "첨부: 채용공고문(2026년 제8차 기간제).pdf",
    "end": "2026-12-15",
    "tries": 0,
-   "checkedAt": "2026-12-09"
+   "checkedAt": "2026-12-15"
   },
   "cleaneye-2027-B000407-000002": {
    "state": "no",
@@ -64,6 +38,70 @@
    "end": "2026-12-18",
    "tries": 0,
    "checkedAt": "2026-12-09"
+  },
+  "cleaneye-2027-B000627-000007": {
+   "state": "noText",
+   "why": "첨부 없음",
+   "end": "2026-12-22",
+   "tries": 1,
+   "checkedAt": "2026-12-15"
+  },
+  "cleaneye-2026-B000453-000056": {
+   "state": "no",
+   "end": "2026-12-16",
+   "tries": 0,
+   "checkedAt": "2026-12-15"
+  },
+  "cleaneye-2026-B000453-000055": {
+   "state": "no",
+   "end": "2026-12-16",
+   "tries": 0,
+   "checkedAt": "2026-12-15"
+  },
+  "cleaneye-2026-B001000-000009": {
+   "state": "no",
+   "end": "2026-12-21",
+   "tries": 0,
+   "checkedAt": "2026-12-15"
+  },
+  "cleaneye-2026-B000951-000012": {
+   "state": "no",
+   "end": "2026-12-21",
+   "tries": 0,
+   "checkedAt": "2026-12-15"
+  },
+  "cleaneye-2026-B000897-000005": {
+   "state": "no",
+   "end": "2026-12-29",
+   "tries": 0,
+   "checkedAt": "2026-12-15"
+  },
+  "cleaneye-2026-B000553-000475": {
+   "state": "no",
+   "end": "2026-12-24",
+   "tries": 0,
+   "checkedAt": "2026-12-15"
+  },
+  "cleaneye-2026-B000551-000025": {
+   "state": "yes",
+   "evidence": "② 장애인 제한경쟁의 경우, 장애인 증명서 1부",
+   "source": "첨부: (재)경기대진테크노파크_유기계약직_채용_공고.pdf",
+   "end": "2026-12-29",
+   "tries": 0,
+   "checkedAt": "2026-12-15"
+  },
+  "cleaneye-2026-B000511-000028": {
+   "state": "no",
+   "end": "2026-12-21",
+   "tries": 0,
+   "checkedAt": "2026-12-15"
+  },
+  "cleaneye-2026-B000511-000027": {
+   "state": "noText",
+   "why": "첨부 없음",
+   "end": "2026-12-21",
+   "tries": 1,
+   "checkedAt": "2026-12-15"
   }
  }
 }
