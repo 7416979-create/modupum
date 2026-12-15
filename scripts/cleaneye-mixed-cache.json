@@ -43,7 +43,7 @@
    "state": "noText",
    "why": "첨부 없음",
    "end": "2026-12-22",
-   "tries": 2,
+   "tries": 3,
    "checkedAt": "2026-12-15"
   },
   "cleaneye-2026-B000453-000056": {
@@ -100,7 +100,7 @@
    "state": "noText",
    "why": "첨부 없음",
    "end": "2026-12-21",
-   "tries": 2,
+   "tries": 3,
    "checkedAt": "2026-12-15"
   },
   "cleaneye-2026-B000502-000116": {
@@ -156,6 +156,63 @@
   "cleaneye-2026-B000371-000030": {
    "state": "no",
    "end": "2026-12-21",
+   "tries": 0,
+   "checkedAt": "2026-12-15"
+  },
+  "cleaneye-2026-B000371-000029": {
+   "state": "no",
+   "end": "2026-12-21",
+   "tries": 0,
+   "checkedAt": "2026-12-15"
+  },
+  "cleaneye-2026-B000310-000041": {
+   "state": "no",
+   "end": "2026-12-21",
+   "tries": 0,
+   "checkedAt": "2026-12-15"
+  },
+  "cleaneye-2026-B000310-000040": {
+   "state": "no",
+   "end": "2026-12-21",
+   "tries": 0,
+   "checkedAt": "2026-12-15"
+  },
+  "cleaneye-2026-B000281-000036": {
+   "state": "noText",
+   "why": "첨부 없음",
+   "end": "2026-12-24",
+   "tries": 1,
+   "checkedAt": "2026-12-15"
+  },
+  "cleaneye-2026-B000281-000035": {
+   "state": "noText",
+   "why": "첨부 없음",
+   "end": "2026-12-24",
+   "tries": 1,
+   "checkedAt": "2026-12-15"
+  },
+  "cleaneye-2026-B000281-000034": {
+   "state": "noText",
+   "why": "첨부 없음",
+   "end": "2026-12-24",
+   "tries": 1,
+   "checkedAt": "2026-12-15"
+  },
+  "cleaneye-2026-B000267-000019": {
+   "state": "no",
+   "end": "2026-12-25",
+   "tries": 0,
+   "checkedAt": "2026-12-15"
+  },
+  "cleaneye-2026-B000258-000008": {
+   "state": "no",
+   "end": "2026-12-21",
+   "tries": 0,
+   "checkedAt": "2026-12-15"
+  },
+  "cleaneye-2026-B000156-000004": {
+   "state": "no",
+   "end": "2026-12-25",
    "tries": 0,
    "checkedAt": "2026-12-15"
   }
