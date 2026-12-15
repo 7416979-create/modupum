@@ -67,6 +67,21 @@ export const attachmentLinks = (html, base) => {
   return out.slice(0, MAX_FILES)
 }
 
+// 클린아이(job.cleaneye.go.kr) 페이지의 javascript:fn_FileDown('업로드명','원본명','경로',...) 추출
+export const parseCleaneyeFileDowns = (html) => {
+  const out = []
+  const seen = new Set()
+  for (const m of html.matchAll(/fn_FileDown\(\s*'([^']+)'\s*,\s*'([^']+)'\s*,\s*'([^']+)'/g)) {
+    const uploadFilename = decode(m[1]).trim()
+    const originalFilename = decode(m[2]).trim()
+    const filePath = decode(m[3]).trim()
+    if (!uploadFilename || seen.has(uploadFilename)) continue
+    seen.add(uploadFilename)
+    out.push({ uploadFilename, originalFilename, filePath })
+  }
+  return out.slice(0, MAX_FILES)
+}
+
 export const kindOf = (name, buf) => {
   if (buf.subarray(0, 4).toString('latin1') === '%PDF') return 'pdf'
   if (buf.subarray(0, 4).toString('hex') === 'd0cf11e0') return 'hwp'
@@ -157,6 +172,55 @@ export async function extractJob(job, workDir) {
     }
   } }
   await readAttachments(html, job.url)
+  // 클린아이 사본(modupum.kr/cleaneye-copy/...)에는 첨부가 복사되지 않으므로 원문(job.cleaneye.go.kr)의 fn_FileDown 첨부를 읽는다.
+  if (job.originalUrl && /^https:\/\/job\.cleaneye\.go\.kr\//i.test(job.originalUrl) && job.originalUrl !== job.url) {
+    try {
+      const res = await fetch(job.originalUrl, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(45000) })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      const origHtml = await res.text()
+      await readAttachments(origHtml, job.originalUrl)
+      for (const fd of parseCleaneyeFileDowns(origHtml)) {
+        const key = String(fd.originalFilename || fd.uploadFilename).replace(/\s+/g, '')
+        if (key && seen.has(key)) continue
+        if (key) seen.add(key)
+        n += 1
+        try {
+          const body = new URLSearchParams({
+            UPLOAD_FILENAME: fd.uploadFilename,
+            ORIGINAL_FILENAME: fd.originalFilename,
+            FILE_PATH: fd.filePath,
+          })
+          const fres = await fetch('https://job.cleaneye.go.kr/file/FileDownload.do', {
+            method: 'POST',
+            headers: {
+              'user-agent': UA,
+              referer: job.originalUrl,
+              'content-type': 'application/x-www-form-urlencoded',
+            },
+            body: body.toString(),
+            signal: AbortSignal.timeout(60000),
+          })
+          if (!fres.ok) { warnings.push(`클린아이 첨부 HTTP ${fres.status}: ${fd.originalFilename}`); continue }
+          if (Number(fres.headers.get('content-length') || 0) > MAX_BYTES) { warnings.push(`첨부가 너무 큼: ${fd.originalFilename}`); continue }
+          const buf = Buffer.from(await fres.arrayBuffer())
+          if (buf.length > MAX_BYTES) { warnings.push(`첨부가 너무 큼: ${fd.originalFilename}`); continue }
+          const name = fd.originalFilename || nameFromHeaders(fres, job.originalUrl)
+          const kind = kindOf(name, buf)
+          if (!kind) { warnings.push(`지원 안 하는 첨부(${name})`); continue }
+          const f = path.join(workDir, `att${n}.${kind}`)
+          await writeFile(f, buf)
+          const t = await convert(kind, f)
+          if (t.trim().length < 20) warnings.push(`첨부 글자 추출 안 됨: ${name}`)
+          parts.push({ label: name, chars: t.length })
+          text += `\n===== 첨부: ${name} =====\n${t}\n`
+        } catch (e) {
+          warnings.push(`클린아이 첨부 처리 실패(${fd.originalFilename}): ${String(e.message).slice(0, 80)}`)
+        }
+      }
+    } catch (e) {
+      warnings.push(`클린아이 원문 읽기 실패: ${String(e.message).slice(0, 80)}`)
+    }
+  }
   // 기관 사이트는 첨부가 안 보이거나(목록 화면·로그인·스크립트 링크) 일부만 보이는 일이 잦다(11-25: 6건 연속 실패).
   // 숫자 id 공고는 글자 양과 상관없이 JOB-ALIO 상세 페이지의 응시자격과 공고문 첨부도 함께 읽는다(이미 읽은 첨부는 건너뜀).
   const alio = alioDetailUrl(job.id)
