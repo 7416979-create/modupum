@@ -136,13 +136,15 @@ async function collectJobs() {
   // KEAD 공고는 별도 단계(collect-kead.mjs)가 채운다. 여기서 지워지지 않게 이전 분 가운데 마감 전인 것을 이어 둔다.
   const prevJobs = JSON.parse(await readFile(new URL('../public/data/jobs.json', import.meta.url), 'utf8').catch(() => '{}'))
   const keepKead = (Array.isArray(prevJobs.items) ? prevJobs.items : []).filter((j) => isKead(j) && j.end >= today)
+  // 클린아이 공고는 GitHub 서버에서 접속이 막혀(fetch failed) PC 수집(클린아이_PC수집.py)이 채운다. 여기서 지워지지 않게 마감 전인 것을 이어 둔다.
+  const keepCleaneye = (Array.isArray(prevJobs.items) ? prevJobs.items : []).filter((j) => j.source === '클린아이' && j.end >= today)
   // 사람이 검증한 요약(verified, easy)은 수집 때마다 지워지지 않게 이전 값을 id 기준으로 옮긴다.
   const prevById = new Map((Array.isArray(prevJobs.items) ? prevJobs.items : []).filter((j) => j.verified === true).map((j) => [j.id, j]))
   items = items.map((j) => {
     // urlFixed: 수집 API 의 원문 주소가 잘려 사람이 바로잡은 주소는 그대로 둔다. auto: 자동 요약 내부 표시도 함께 옮긴다.
     return carryVerified(j, prevById.get(j.id))
   })
-  items = [...items, ...keepKead].sort((a, b) => (a.end < b.end ? -1 : a.end > b.end ? 1 : 0))
+  items = [...items, ...keepKead, ...keepCleaneye].sort((a, b) => (a.end < b.end ? -1 : a.end > b.end ? 1 : 0))
   items = filterHidden(items, await loadHideIds())
   const out = { sample: false, updatedAt: kstNow.toISOString().slice(0, 16).replace('T', ' '), items }
   await writeFile(new URL('../public/data/jobs.json', import.meta.url), `${JSON.stringify(out, null, 2)}\n`)
