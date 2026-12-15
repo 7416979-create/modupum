@@ -191,6 +191,36 @@
       "source": "KEAD",
       "status": "pending",
       "addedAt": "2026-12-14T10:32:14.083Z"
+    },
+    {
+      "id": "kead-218266",
+      "title": "[홍익대학교] 중앙도서관 오전 단시간 근무자 모집 (~12.18. 13시까지)",
+      "org": "홍익대학교",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218266&menuId=MENU2201",
+      "end": "2026-12-18",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-15T01:50:38.000Z"
+    },
+    {
+      "id": "kead-218256",
+      "title": "[서울지역본부] 종로문화재단 환경미화(고령친화직) 1명 채용(~12.24.18:00)",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218256&menuId=MENU2201",
+      "end": "2026-12-24",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-15T01:50:38.000Z"
+    },
+    {
+      "id": "kead-218254",
+      "title": "[서울지역본부] 종로문화재단 문화예술행정(문헌정보관리) 1명 채용(~12.24. 18:00)",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218254&menuId=MENU2201",
+      "end": "2026-12-24",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-15T01:50:38.000Z"
     }
   ]
 }
