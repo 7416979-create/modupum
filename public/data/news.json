@@ -8,7 +8,12 @@
       "summary": "보조기기 품목분류 등에 관한 고시 일부개정고시안 행정예고",
       "source": "보건복지부 공고",
       "date": "2026-12-15",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492924"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492924",
+      "license": "KOGL_UNVERIFIED_LINK_ONLY",
+      "category": "수당·생활지원",
+      "relevance": "참고소식",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-15"
     },
     {
       "id": "mohw-notice-1492936",
@@ -16,7 +21,12 @@
       "summary": "2027년 보건복지부 소관 장애인단체 국고보조사업 공모사업 공고",
       "source": "보건복지부 공고",
       "date": "2026-12-15",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492936"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492936",
+      "license": "KOGL_UNVERIFIED_LINK_ONLY",
+      "category": "정책·권익",
+      "relevance": "참고소식",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-15"
     },
     {
       "id": "mohw-1492898",
@@ -2612,5 +2622,6 @@
       "subTag": "기관소식",
       "briefCheckedAt": "2026-12-08"
     }
-  ]
+  ],
+  "briefUpdatedAt": "2026-12-15"
 }
