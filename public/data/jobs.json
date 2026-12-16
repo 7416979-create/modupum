@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-16 18:20",
+  "updatedAt": "2026-12-16 18:28",
   "items": [
     {
       "id": "307930",
@@ -122,7 +122,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-16 14:29",
+      "copiedAt": "2026-12-16 18:27",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 16일(수) 18:00까지",
@@ -158,7 +158,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-16 14:29",
+      "copiedAt": "2026-12-16 18:27",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 16일(수) 17:00까지",
@@ -292,7 +292,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-16 14:29",
+      "copiedAt": "2026-12-16 18:27",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 17일(목) 18:00까지",
@@ -334,7 +334,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-16 14:29",
+      "copiedAt": "2026-12-16 18:27",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 17일(목) 18:00까지",
@@ -374,7 +374,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-16 14:29",
+      "copiedAt": "2026-12-16 18:27",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 17일(목) 18:00까지 접수해요.",
@@ -484,7 +484,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-16 14:29",
+      "copiedAt": "2026-12-16 18:27",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 18일(금) 18:00까지 서류가 접수처에 도착해야 해요.",
@@ -521,7 +521,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-16 14:29",
+      "copiedAt": "2026-12-16 18:27",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 21일(월) 18:00까지예요.",
@@ -559,7 +559,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-16 14:29",
+      "copiedAt": "2026-12-16 18:27",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 21일(월) 18:00까지 (마감 날은 18:00까지만 받아요)",
@@ -598,7 +598,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-16 14:29",
+      "copiedAt": "2026-12-16 18:27",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 21일(월) 18:00까지",
@@ -829,7 +829,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-16 14:29",
+      "copiedAt": "2026-12-16 18:27",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 22일(화) 18:00까지",
@@ -1014,7 +1014,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-16 14:29",
+      "copiedAt": "2026-12-16 18:27",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 24일(목) 18:00까지예요.",
@@ -1052,7 +1052,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-16 14:29",
+      "copiedAt": "2026-12-16 18:27",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 24일(목) 18:00까지 제출해야 해요.",
@@ -1312,7 +1312,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-16 14:29",
+      "copiedAt": "2026-12-16 18:27",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 27일(일) 18:00까지 받아요.",
@@ -1539,6 +1539,28 @@
       }
     },
     {
+      "id": "308132",
+      "title": "2027년 상반기 해양환경공단 체험형 청년인턴(장애인 제한경쟁) 채용 공고",
+      "org": "해양환경공단",
+      "region": "서울,부산",
+      "hires": 8,
+      "start": "2026-12-16",
+      "end": "2026-12-30",
+      "url": "https://www.koem.or.kr/site/insa/ex/board/View.do?cbIdx=478&bcIdx=36638",
+      "disabledOnly": true
+    },
+    {
+      "id": "308131",
+      "title": "[세종] 2026년 12월 계약직(장애인체육선수) 채용공고",
+      "org": "충남대학교병원",
+      "region": "세종",
+      "hires": 6,
+      "start": "2026-12-16",
+      "end": "2026-12-30",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=308131",
+      "disabledOnly": true
+    },
+    {
       "id": "302097",
       "title": "2026년 하반기 체험형 청년인턴(장애인 전형) 모집",
       "org": "대한무역투자진흥공사",
@@ -1568,6 +1590,5 @@
       }
     }
   ],
-  "keadCheckedAt": "2026-12-16 14:30",
-  "cleaneyeCheckedAt": "2026-12-16 18:20"
+  "keadCheckedAt": "2026-12-16 18:28"
 }

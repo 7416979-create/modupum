@@ -1,7 +1,31 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
   "items": [
+    {
+      "id": "seoul-welfare-585250",
+      "title": "(일정변경)(#동대문구)'장안 솔렌시아 아파트' 서울시 장애인 특별공급 기관추천 일정 2차 변경 안내",
+      "summary": "(일정변경)(#동대문구)'장안 솔렌시아 아파트' 서울시 장애인 특별공급 기관추천 일정 2차 변경 안내",
+      "source": "서울시 복지 소식",
+      "date": "2026-12-16",
+      "url": "https://news.seoul.go.kr/welfare/archives/585250"
+    },
+    {
+      "id": "seoul-welfare-585241",
+      "title": "(일정변경)(#서초구)'디에이치 반포124' 서울시 장애인 특별공급 기관추천 일정 2차 변경 안내",
+      "summary": "(일정변경)(#서초구)'디에이치 반포124' 서울시 장애인 특별공급 기관추천 일정 2차 변경 안내",
+      "source": "서울시 복지 소식",
+      "date": "2026-12-16",
+      "url": "https://news.seoul.go.kr/welfare/archives/585241"
+    },
+    {
+      "id": "seoul-welfare-585235",
+      "title": "(새소식2026-136)(#시흥)'시흥거모 A10-BL' 서울시 장애인 특별공급 기관추천 안내",
+      "summary": "(새소식2026-136)(#시흥)'시흥거모 A10-BL' 서울시 장애인 특별공급 기관추천 안내",
+      "source": "서울시 복지 소식",
+      "date": "2026-12-16",
+      "url": "https://news.seoul.go.kr/welfare/archives/585235"
+    },
     {
       "id": "mohw-notice-1492924",
       "title": "보조기기 품목분류 등에 관한 고시 일부개정고시안 행정예고",
@@ -2622,6 +2646,5 @@
       "subTag": "기관소식",
       "briefCheckedAt": "2026-12-08"
     }
-  ],
-  "briefUpdatedAt": "2026-12-15"
+  ]
 }
