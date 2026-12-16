@@ -201,6 +201,16 @@
       "source": "KEAD",
       "status": "pending",
       "addedAt": "2026-12-16T01:25:52.028Z"
+    },
+    {
+      "id": "kead-218303",
+      "title": "[서울지역본부] 국립한글박물관_공무직근로자 2명채용",
+      "org": "국립한글박물관",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218303&menuId=MENU2201",
+      "end": "2026-12-30",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-16T01:45:54.010Z"
     }
   ]
 }
