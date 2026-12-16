@@ -8,7 +8,12 @@
       "summary": "(일정변경)(#동대문구)'장안 솔렌시아 아파트' 서울시 장애인 특별공급 기관추천 일정 2차 변경 안내",
       "source": "서울시 복지 소식",
       "date": "2026-12-16",
-      "url": "https://news.seoul.go.kr/welfare/archives/585250"
+      "url": "https://news.seoul.go.kr/welfare/archives/585250",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 일정변경",
+      "briefCheckedAt": "2026-12-16"
     },
     {
       "id": "seoul-welfare-585241",
@@ -16,7 +21,12 @@
       "summary": "(일정변경)(#서초구)'디에이치 반포124' 서울시 장애인 특별공급 기관추천 일정 2차 변경 안내",
       "source": "서울시 복지 소식",
       "date": "2026-12-16",
-      "url": "https://news.seoul.go.kr/welfare/archives/585241"
+      "url": "https://news.seoul.go.kr/welfare/archives/585241",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 일정변경",
+      "briefCheckedAt": "2026-12-16"
     },
     {
       "id": "seoul-welfare-585235",
@@ -24,7 +34,12 @@
       "summary": "(새소식2026-136)(#시흥)'시흥거모 A10-BL' 서울시 장애인 특별공급 기관추천 안내",
       "source": "서울시 복지 소식",
       "date": "2026-12-16",
-      "url": "https://news.seoul.go.kr/welfare/archives/585235"
+      "url": "https://news.seoul.go.kr/welfare/archives/585235",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 신청안내",
+      "briefCheckedAt": "2026-12-16"
     },
     {
       "id": "seoul-welfare-585256",
@@ -32,7 +47,12 @@
       "summary": "(일정변경)(#성북구)'해링턴 플레이스 장위포레' 서울시 장애인 특별공급 기관추천 일정 2차 변경 안내",
       "source": "서울시 복지 소식",
       "date": "2026-12-16",
-      "url": "https://news.seoul.go.kr/welfare/archives/585256"
+      "url": "https://news.seoul.go.kr/welfare/archives/585256",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 일정변경",
+      "briefCheckedAt": "2026-12-16"
     },
     {
       "id": "mohw-notice-1492924",
@@ -2654,5 +2674,6 @@
       "subTag": "기관소식",
       "briefCheckedAt": "2026-12-08"
     }
-  ]
+  ],
+  "briefUpdatedAt": "2026-12-16"
 }
