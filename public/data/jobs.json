@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-16 10:24",
+  "updatedAt": "2026-12-16 10:27",
   "items": [
     {
       "id": "307930",
@@ -1428,6 +1428,25 @@
       }
     },
     {
+      "id": "cleaneye-2026-B000021-000082",
+      "title": "직원채용(기간제 업무보조 - 장애인제한경쟁)채용 공고",
+      "org": "서산의료원",
+      "region": "충청남도",
+      "hires": 3,
+      "start": "2026-12-15",
+      "end": "2026-12-28",
+      "url": "https://modupum.kr/cleaneye-copy/cleaneye-2026-B000021-000082/",
+      "disabledOnly": true,
+      "disabledEvidence": "직원채용(기간제 업무보조 - 장애인제한경쟁)채용 공고",
+      "orgType": "공공기관",
+      "source": "클린아이",
+      "sourceLabel": "클린아이(공공기관 채용정보)",
+      "pay": "1200만원 이하",
+      "employType": "신입+경력",
+      "notes": [],
+      "originalUrl": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=B000021&entSeq=000082"
+    },
+    {
       "id": "cleaneye-2026-B000551-000025",
       "title": "(재)경기대진테크노파크 유기계약직 일반직 5급 채용 신규공고(TF파주청년창업지원센터)",
       "org": "경기대진테크노파크",
@@ -1502,5 +1521,6 @@
       }
     }
   ],
-  "keadCheckedAt": "2026-12-16 10:24"
+  "keadCheckedAt": "2026-12-16 10:24",
+  "cleaneyeCheckedAt": "2026-12-16 10:27"
 }
