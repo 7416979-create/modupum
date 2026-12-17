@@ -325,12 +325,12 @@ test('PDF 표 레이아웃에서 단독 콜론(:)이 줄 사이에 떨어지거�
   assert.ok(!verifyEasy({ ...easy, 언제까지: '2026년 11월 19일 17:00까지' }, evColon, srcColon).ok)
 })
 
-test('Gemini 503 일시 과부하 시 보조 모델(gemini-2.5-flash)로 자동 폴백한다', async () => {
+test('Gemini 503 일시 과부하 시 보조 모델(gemini-3.5-flash-lite)로 자동 폴백한다', async () => {
   const { askGeminiWithFailover } = await import('./autosum-ai.mjs')
   const triedUrls = []
   const fakeFetch = async (url) => {
     triedUrls.push(url)
-    if (url.includes('gemini-3.5-flash')) {
+    if (url.includes('gemini-3.5-flash') && !url.includes('gemini-3.5-flash-lite')) {
       return { ok: false, status: 503, text: async () => '{"error":{"code":503,"status":"UNAVAILABLE"}}' }
     }
     return {
@@ -343,6 +343,6 @@ test('Gemini 503 일시 과부하 시 보조 모델(gemini-2.5-flash)로 자동 
   }
   const r = await askGeminiWithFailover('테스트', [{ label: 'MODUPUM', key: 'K1' }], fakeFetch, 'gemini-3.5-flash')
   assert.equal(r.error, undefined)
-  assert.equal(r.model, 'gemini-2.5-flash')
-  assert.ok(triedUrls.some((u) => u.includes('gemini-2.5-flash')))
+  assert.equal(r.model, 'gemini-3.5-flash-lite')
+  assert.ok(triedUrls.some((u) => u.includes('gemini-3.5-flash-lite')))
 })
