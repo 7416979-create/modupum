@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "items": [
     {
       "id": "seoul-welfare-585250",
@@ -53,6 +53,22 @@
       "relevance": "핵심생활",
       "subTag": "특공 일정변경",
       "briefCheckedAt": "2026-12-16"
+    },
+    {
+      "id": "gg-bodo-72296",
+      "title": "경기도 특사경, 보조금 목적 외 사용 등 7개 사회복지법인 적발",
+      "summary": "경기도 특사경, 보조금 목적 외 사용 등 7개 사회복지법인 적발",
+      "source": "경기도 보도자료",
+      "date": "2026-12-16",
+      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72296"
+    },
+    {
+      "id": "gg-bodo-72289",
+      "title": "경기도, 31개 시군 전역에 주거복지센터 개소 완료",
+      "summary": "경기도, 31개 시군 전역에 주거복지센터 개소 완료",
+      "source": "경기도 보도자료",
+      "date": "2026-12-16",
+      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72289"
     },
     {
       "id": "mohw-notice-1492924",
@@ -2674,6 +2690,5 @@
       "subTag": "기관소식",
       "briefCheckedAt": "2026-12-08"
     }
-  ],
-  "briefUpdatedAt": "2026-12-16"
+  ]
 }
