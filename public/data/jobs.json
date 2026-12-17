@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-17 14:28",
+  "updatedAt": "2026-12-17 14:50",
   "items": [
     {
       "id": "gojobs-401898",
@@ -14,7 +14,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-17 10:48",
+      "copiedAt": "2026-12-17 14:49",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 17일(목) 18:00까지",
@@ -56,7 +56,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-17 10:48",
+      "copiedAt": "2026-12-17 14:49",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 17일(목) 18:00까지",
@@ -96,7 +96,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-17 10:48",
+      "copiedAt": "2026-12-17 14:49",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 17일(목) 18:00까지 접수해요.",
@@ -206,7 +206,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-17 10:48",
+      "copiedAt": "2026-12-17 14:49",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 18일(금) 18:00까지 서류가 접수처에 도착해야 해요.",
@@ -243,7 +243,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-17 10:48",
+      "copiedAt": "2026-12-17 14:49",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 21일(월) 18:00까지예요.",
@@ -281,7 +281,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-17 10:48",
+      "copiedAt": "2026-12-17 14:49",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 21일(월) 18:00까지 (마감 날은 18:00까지만 받아요)",
@@ -320,7 +320,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-17 10:48",
+      "copiedAt": "2026-12-17 14:49",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 21일(월) 18:00까지",
@@ -551,7 +551,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-17 10:48",
+      "copiedAt": "2026-12-17 14:49",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 22일(화) 18:00까지",
@@ -838,6 +838,39 @@
       }
     },
     {
+      "id": "308160",
+      "title": "[한국수자원공사] 천안권지사 사회형평적 인재 단기계약근로자(사무관리_서무보조) 채용 공고(장애인 제한채용)",
+      "org": "한국수자원공사",
+      "region": "충남",
+      "hires": 1,
+      "start": "2026-12-17",
+      "end": "2026-12-24",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=308160",
+      "disabledOnly": true
+    },
+    {
+      "id": "308152",
+      "title": "[한국수자원공사] 아산권지사 사회형평적 인재 단기계약근로자(사무관리_서무보조) 채용 공고(장애인 제한채용)",
+      "org": "한국수자원공사",
+      "region": "충남",
+      "hires": 1,
+      "start": "2026-12-17",
+      "end": "2026-12-24",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=308152",
+      "disabledOnly": true
+    },
+    {
+      "id": "308151",
+      "title": "[한국수자원공사] 보령권지사 장항물재생센터 사회형평적 인재 단기계약근로자(사무관리_서무보조) 채용 공고(장애인 제한채용)",
+      "org": "한국수자원공사",
+      "region": "충남",
+      "hires": 1,
+      "start": "2026-12-17",
+      "end": "2026-12-24",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=308151",
+      "disabledOnly": true
+    },
+    {
       "id": "307921",
       "title": "(장애인 제한경쟁) 대한법률구조공단 상용직(환경관리직) 직원 채용 공고",
       "org": "대한법률구조공단",
@@ -921,7 +954,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-17 10:48",
+      "copiedAt": "2026-12-17 14:49",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 24일(목) 18:00까지예요.",
@@ -959,7 +992,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-17 10:48",
+      "copiedAt": "2026-12-17 14:49",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 24일(목) 18:00까지 제출해야 해요.",
@@ -1219,7 +1252,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-17 10:48",
+      "copiedAt": "2026-12-17 14:49",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 27일(일) 18:00까지 받아요.",
@@ -1580,6 +1613,17 @@
       "originalUrl": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=B000405&entSeq=000011"
     },
     {
+      "id": "308159",
+      "title": "[한국수자원공사] 금산권지사 금산수도센터 사회형평적 인재 단기계약근로자(사무관리_서무보조) 채용 공고(장애인 제한채용)",
+      "org": "한국수자원공사",
+      "region": "충남",
+      "hires": 1,
+      "start": "2026-12-17",
+      "end": "2026-12-31",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=308159",
+      "disabledOnly": true
+    },
+    {
       "id": "302097",
       "title": "2026년 하반기 체험형 청년인턴(장애인 전형) 모집",
       "org": "대한무역투자진흥공사",
@@ -1644,6 +1688,5 @@
       }
     }
   ],
-  "keadCheckedAt": "2026-12-17 14:28",
-  "cleaneyeCheckedAt": "2026-12-17 14:20"
+  "keadCheckedAt": "2026-12-17 14:50"
 }
