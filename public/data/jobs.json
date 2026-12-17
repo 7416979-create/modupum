@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-17 15:41",
+  "updatedAt": "2026-12-17 18:21",
   "items": [
     {
       "id": "gojobs-401898",
@@ -1688,5 +1688,6 @@
       }
     }
   ],
-  "keadCheckedAt": "2026-12-17 15:41"
+  "keadCheckedAt": "2026-12-17 15:41",
+  "cleaneyeCheckedAt": "2026-12-17 18:21"
 }
