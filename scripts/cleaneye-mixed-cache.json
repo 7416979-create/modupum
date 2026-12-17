@@ -249,8 +249,8 @@
    "state": "noText",
    "why": "첨부 없음",
    "end": "2026-12-22",
-   "tries": 2,
-   "checkedAt": "2026-12-16"
+   "tries": 3,
+   "checkedAt": "2026-12-17"
   },
   "cleaneye-2026-B000553-000476": {
    "state": "no",
@@ -262,7 +262,7 @@
    "state": "noText",
    "why": "첨부 없음",
    "end": "2026-12-23",
-   "tries": 2,
+   "tries": 3,
    "checkedAt": "2026-12-17"
   },
   "cleaneye-2026-B000340-000011": {
@@ -327,7 +327,7 @@
    "state": "noText",
    "why": "첨부 없음",
    "end": "2026-12-21",
-   "tries": 1,
+   "tries": 2,
    "checkedAt": "2026-12-17"
   },
   "cleaneye-2026-B000138-000035": {
@@ -356,7 +356,7 @@
    "state": "noText",
    "why": "첨부 없음",
    "end": "2026-12-23",
-   "tries": 1,
+   "tries": 2,
    "checkedAt": "2026-12-17"
   },
   "cleaneye-2026-2021000003-000020": {
@@ -376,6 +376,55 @@
   "cleaneye-2026-2007100278-000031": {
    "state": "no",
    "end": "2026-12-27",
+   "tries": 0,
+   "checkedAt": "2026-12-17"
+  },
+  "cleaneye-2027-B000627-000009": {
+   "state": "noText",
+   "why": "첨부 없음",
+   "end": "2026-12-24",
+   "tries": 1,
+   "checkedAt": "2026-12-17"
+  },
+  "cleaneye-2026-2011000003-000063": {
+   "state": "no",
+   "end": "2026-12-30",
+   "tries": 0,
+   "checkedAt": "2026-12-17"
+  },
+  "cleaneye-2026-2007100256-000015": {
+   "state": "no",
+   "end": "2027-01-04",
+   "tries": 0,
+   "checkedAt": "2026-12-17"
+  },
+  "cleaneye-2026-2007100381-000084": {
+   "state": "no",
+   "end": "2026-12-23",
+   "tries": 0,
+   "checkedAt": "2026-12-17"
+  },
+  "cleaneye-2026-2007100381-000083": {
+   "state": "no",
+   "end": "2026-12-23",
+   "tries": 0,
+   "checkedAt": "2026-12-17"
+  },
+  "cleaneye-2026-2007100287-000094": {
+   "state": "no",
+   "end": "2026-12-31",
+   "tries": 0,
+   "checkedAt": "2026-12-17"
+  },
+  "cleaneye-2026-B000813-000004": {
+   "state": "no",
+   "end": "2026-12-27",
+   "tries": 0,
+   "checkedAt": "2026-12-17"
+  },
+  "cleaneye-2026-B000103-000026": {
+   "state": "no",
+   "end": "2026-12-22",
    "tries": 0,
    "checkedAt": "2026-12-17"
   }

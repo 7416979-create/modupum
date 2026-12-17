@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-17 10:49",
+  "updatedAt": "2026-12-17 14:20",
   "items": [
     {
       "id": "gojobs-401898",
@@ -1561,6 +1561,25 @@
       }
     },
     {
+      "id": "cleaneye-2026-B000405-000011",
+      "title": "(재)경상북도경제진흥원 기간제근로자(장애인) 채용 공고",
+      "org": "경상북도경제진흥원",
+      "region": "경상북도",
+      "hires": 1,
+      "start": "2026-12-17",
+      "end": "2026-12-30",
+      "url": "https://modupum.kr/cleaneye-copy/cleaneye-2026-B000405-000011/",
+      "disabledOnly": true,
+      "disabledEvidence": "(재)경상북도경제진흥원 기간제근로자(장애인) 채용 공고",
+      "orgType": "공공기관",
+      "source": "클린아이",
+      "sourceLabel": "클린아이(공공기관 채용정보)",
+      "pay": "2800만원 이상",
+      "employType": "신입",
+      "notes": [],
+      "originalUrl": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=B000405&entSeq=000011"
+    },
+    {
       "id": "302097",
       "title": "2026년 하반기 체험형 청년인턴(장애인 전형) 모집",
       "org": "대한무역투자진흥공사",
@@ -1625,5 +1644,6 @@
       }
     }
   ],
-  "keadCheckedAt": "2026-12-17 10:49"
+  "keadCheckedAt": "2026-12-17 10:49",
+  "cleaneyeCheckedAt": "2026-12-17 14:20"
 }
