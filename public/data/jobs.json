@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-18 14:20",
+  "updatedAt": "2026-12-18 14:30",
   "items": [
     {
       "id": "307834",
@@ -85,7 +85,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 10:51",
+      "copiedAt": "2026-12-18 14:29",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 18일(금) 18:00까지 서류가 접수처에 도착해야 해요.",
@@ -122,7 +122,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 10:51",
+      "copiedAt": "2026-12-18 14:29",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 21일(월) 18:00까지예요.",
@@ -160,7 +160,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 10:51",
+      "copiedAt": "2026-12-18 14:29",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 21일(월) 18:00까지 (마감 날은 18:00까지만 받아요)",
@@ -199,7 +199,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 10:51",
+      "copiedAt": "2026-12-18 14:29",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 21일(월) 18:00까지",
@@ -430,7 +430,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 10:51",
+      "copiedAt": "2026-12-18 14:29",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 22일(화) 18:00까지",
@@ -904,7 +904,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 10:51",
+      "copiedAt": "2026-12-18 14:29",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 24일(목) 18:00까지예요.",
@@ -942,7 +942,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 10:51",
+      "copiedAt": "2026-12-18 14:29",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 24일(목) 18:00까지 제출해야 해요.",
@@ -1213,7 +1213,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 10:51",
+      "copiedAt": "2026-12-18 14:29",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 27일(일) 18:00까지 받아요.",
@@ -1279,6 +1279,17 @@
         "model": "gemini-3.5-flash",
         "trialUntil": "2026-11-12"
       }
+    },
+    {
+      "id": "308188",
+      "title": "[한국수자원공사] 대산산업용수관리단 사회형평적 인재 단기계약근로자(사무관리_서무보조) 채용 공고(장애인 제한채용)",
+      "org": "한국수자원공사",
+      "region": "충남",
+      "hires": 1,
+      "start": "2026-12-18",
+      "end": "2026-12-28",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=308188",
+      "disabledOnly": true
     },
     {
       "id": "308000",
@@ -1453,7 +1464,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 10:51",
+      "copiedAt": "2026-12-18 14:29",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 29일(화) 18:00까지 (등기우편 접수는 마감일 18:00 이전 도착분에 한해요)",
@@ -1737,8 +1748,18 @@
         "model": "gemini-3.5-flash",
         "trialUntil": "2026-11-12"
       }
+    },
+    {
+      "id": "308182",
+      "title": "2026년 한국어촌어항공단 기간제계약직(사무지원(장애)) 제한경쟁 공개채용 공고",
+      "org": "한국어촌어항공단",
+      "region": "서울",
+      "hires": 3,
+      "start": "2026-12-18",
+      "end": "2027-01-04",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=308182",
+      "disabledOnly": true
     }
   ],
-  "keadCheckedAt": "2026-12-18 10:52",
-  "cleaneyeCheckedAt": "2026-12-18 14:20"
+  "keadCheckedAt": "2026-12-18 14:30"
 }
