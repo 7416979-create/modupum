@@ -104,3 +104,4 @@
 2026-12-17 14:40 | 대상 1 | 통과 0 | 확인 필요 1 (cleaneye-2026-B000405-000011: 근거가 너무 짧음: 일하는시간)
 2026-12-17 18:40 | 대상 5 | 통과 0 | 확인 필요 5 (308160: 요약 생성 실패: Gemini API HTTP 503: { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } ; 308152: 요약 생성 실패: Gemini API HTTP 503: { "error": { "code": 503, "message": ")
 2026-12-17 19:12 | 대상 5 | 통과 5 | 확인 필요 0
+2026-12-18 10:40 | 대상 2 | 통과 1 | 확인 필요 1 (308157: 요약 생성 실패: Gemini API 호출 실패: The operation was aborted due to timeout)
