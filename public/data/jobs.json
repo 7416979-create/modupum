@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-18 18:28",
+  "updatedAt": "2026-12-18 18:52",
   "items": [
     {
       "id": "307834",
@@ -85,7 +85,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 14:57",
+      "copiedAt": "2026-12-18 18:51",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 18일(금) 18:00까지 서류가 접수처에 도착해야 해요.",
@@ -122,7 +122,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 14:57",
+      "copiedAt": "2026-12-18 18:51",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 21일(월) 18:00까지예요.",
@@ -160,7 +160,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 14:57",
+      "copiedAt": "2026-12-18 18:51",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 21일(월) 18:00까지 (마감 날은 18:00까지만 받아요)",
@@ -199,7 +199,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 14:57",
+      "copiedAt": "2026-12-18 18:51",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 21일(월) 18:00까지",
@@ -430,7 +430,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 14:57",
+      "copiedAt": "2026-12-18 18:51",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 22일(화) 18:00까지",
@@ -893,6 +893,20 @@
       }
     },
     {
+      "id": "gojobs-402488",
+      "title": "수원서광학교 기숙사 간호조무사 장애인 제한경쟁 채용 공고",
+      "org": "경기도교육청 수원서광학교",
+      "region": "",
+      "hires": null,
+      "start": "2026-12-18",
+      "end": "2026-12-24",
+      "url": "https://modupum.kr/gojobs/402488/",
+      "disabledOnly": true,
+      "orgType": "교육청",
+      "source": "나라일터",
+      "copiedAt": "2026-12-18 18:51"
+    },
+    {
       "id": "gojobs-402234",
       "title": "광주지방고용노동청 기간제 직업상담원(장애인제한경쟁) 채용 서류접수 연장 공고",
       "org": "고용노동부 광주지방고용노동청",
@@ -904,7 +918,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 14:57",
+      "copiedAt": "2026-12-18 18:51",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 24일(목) 18:00까지예요.",
@@ -942,7 +956,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 14:57",
+      "copiedAt": "2026-12-18 18:51",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 24일(목) 18:00까지 제출해야 해요.",
@@ -1238,7 +1252,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 14:57",
+      "copiedAt": "2026-12-18 18:51",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 27일(일) 18:00까지 받아요.",
@@ -1513,7 +1527,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 14:57",
+      "copiedAt": "2026-12-18 18:51",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 29일(화) 18:00까지 (등기우편 접수는 마감일 18:00 이전 도착분에 한해요)",
@@ -1834,6 +1848,5 @@
       }
     }
   ],
-  "keadCheckedAt": "2026-12-18 18:28",
-  "cleaneyeCheckedAt": "2026-12-18 18:20"
+  "keadCheckedAt": "2026-12-18 18:52"
 }
