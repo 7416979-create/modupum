@@ -584,6 +584,60 @@
    "end": "2026-12-22",
    "tries": 0,
    "checkedAt": "2026-12-18"
+  },
+  "cleaneye-2027-B000620-000001": {
+   "state": "no",
+   "end": "2026-12-28",
+   "tries": 0,
+   "checkedAt": "2026-12-18"
+  },
+  "cleaneye-2026-B000836-000012": {
+   "state": "no",
+   "end": "2026-12-24",
+   "tries": 0,
+   "checkedAt": "2026-12-18"
+  },
+  "cleaneye-2026-B000623-000017": {
+   "state": "no",
+   "end": "2026-12-28",
+   "tries": 0,
+   "checkedAt": "2026-12-18"
+  },
+  "cleaneye-2026-B000566-000019": {
+   "state": "no",
+   "end": "2026-12-28",
+   "tries": 0,
+   "checkedAt": "2026-12-18"
+  },
+  "cleaneye-2026-B000553-000482": {
+   "state": "no",
+   "end": "2026-12-28",
+   "tries": 0,
+   "checkedAt": "2026-12-18"
+  },
+  "cleaneye-2026-B000553-000481": {
+   "state": "no",
+   "end": "2026-12-28",
+   "tries": 0,
+   "checkedAt": "2026-12-18"
+  },
+  "cleaneye-2026-B000539-000053": {
+   "state": "no",
+   "end": "2026-12-28",
+   "tries": 0,
+   "checkedAt": "2026-12-18"
+  },
+  "cleaneye-2026-B000286-000009": {
+   "state": "no",
+   "end": "2026-12-23",
+   "tries": 0,
+   "checkedAt": "2026-12-18"
+  },
+  "cleaneye-2026-2012000013-000089": {
+   "state": "no",
+   "end": "2026-12-21",
+   "tries": 0,
+   "checkedAt": "2026-12-18"
   }
  }
 }
