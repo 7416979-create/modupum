@@ -8,7 +8,12 @@
       "summary": "2026년 장애인 고용의무 불이행 기관·기업 명단공표",
       "source": "고용노동부 공지",
       "date": "2026-12-18",
-      "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261200918"
+      "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261200918",
+      "license": "KOGL_UNVERIFIED_LINK_ONLY",
+      "category": "일자리·고용",
+      "relevance": "참고소식",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-18"
     },
     {
       "id": "seoul-welfare-585301",
@@ -2851,5 +2856,6 @@
       "subTag": "기관소식",
       "briefCheckedAt": "2026-12-08"
     }
-  ]
+  ],
+  "briefUpdatedAt": "2026-12-18"
 }
