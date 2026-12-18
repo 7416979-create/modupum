@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17",
+ "updatedAt": "2026-12-18",
  "items": {
   "cleaneye-2027-B000407-000002": {
    "state": "no",
@@ -488,6 +488,48 @@
    "end": "2026-12-27",
    "tries": 0,
    "checkedAt": "2026-12-17"
+  },
+  "cleaneye-2026-B000995-000001": {
+   "state": "no",
+   "end": "2026-12-28",
+   "tries": 0,
+   "checkedAt": "2026-12-18"
+  },
+  "cleaneye-2026-B000931-000017": {
+   "state": "no",
+   "end": "2026-12-25",
+   "tries": 0,
+   "checkedAt": "2026-12-18"
+  },
+  "cleaneye-2026-B000453-000054": {
+   "state": "no",
+   "end": "2026-12-24",
+   "tries": 0,
+   "checkedAt": "2026-12-18"
+  },
+  "cleaneye-2026-B000453-000053": {
+   "state": "no",
+   "end": "2026-12-24",
+   "tries": 0,
+   "checkedAt": "2026-12-18"
+  },
+  "cleaneye-2026-B000416-000011": {
+   "state": "no",
+   "end": "2026-12-24",
+   "tries": 0,
+   "checkedAt": "2026-12-18"
+  },
+  "cleaneye-2026-B000371-000033": {
+   "state": "no",
+   "end": "2026-12-29",
+   "tries": 0,
+   "checkedAt": "2026-12-18"
+  },
+  "cleaneye-2026-B000357-000006": {
+   "state": "no",
+   "end": "2027-01-07",
+   "tries": 0,
+   "checkedAt": "2026-12-18"
   }
  }
 }
