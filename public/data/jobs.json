@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-18 10:20",
+  "updatedAt": "2026-12-18 10:28",
   "items": [
     {
       "id": "307834",
@@ -85,7 +85,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 00:26",
+      "copiedAt": "2026-12-18 10:27",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 18일(금) 18:00까지 서류가 접수처에 도착해야 해요.",
@@ -122,7 +122,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 00:26",
+      "copiedAt": "2026-12-18 10:27",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 21일(월) 18:00까지예요.",
@@ -160,7 +160,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 00:26",
+      "copiedAt": "2026-12-18 10:27",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 21일(월) 18:00까지 (마감 날은 18:00까지만 받아요)",
@@ -199,7 +199,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 00:26",
+      "copiedAt": "2026-12-18 10:27",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 21일(월) 18:00까지",
@@ -430,7 +430,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 00:26",
+      "copiedAt": "2026-12-18 10:27",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 22일(화) 18:00까지",
@@ -904,7 +904,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 00:26",
+      "copiedAt": "2026-12-18 10:27",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 24일(목) 18:00까지예요.",
@@ -942,7 +942,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 00:26",
+      "copiedAt": "2026-12-18 10:27",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 24일(목) 18:00까지 제출해야 해요.",
@@ -1213,7 +1213,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-18 00:26",
+      "copiedAt": "2026-12-18 10:27",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 27일(일) 18:00까지 받아요.",
@@ -1440,6 +1440,20 @@
         "trialUntil": "2026-11-12",
         "mixed": true
       }
+    },
+    {
+      "id": "gojobs-402425",
+      "title": "[서울남부출입국·외국인사무소] 2026년 제3회 기간제근로자(사무보조) 채용 재공고(장애인 제한경쟁)",
+      "org": "법무부 서울남부출입국.외국인사무소",
+      "region": "",
+      "hires": null,
+      "start": "2026-12-18",
+      "end": "2026-12-29",
+      "url": "https://modupum.kr/gojobs/402425/",
+      "disabledOnly": true,
+      "orgType": "국가기관",
+      "source": "나라일터",
+      "copiedAt": "2026-12-18 10:27"
     },
     {
       "id": "cleaneye-2026-B000551-000025",
@@ -1697,6 +1711,5 @@
       }
     }
   ],
-  "keadCheckedAt": "2026-12-18 00:27",
-  "cleaneyeCheckedAt": "2026-12-18 10:20"
+  "keadCheckedAt": "2026-12-18 10:28"
 }
