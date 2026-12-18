@@ -5,10 +5,34 @@
     "org": "학교법인한국폴리텍",
     "end": "2026-12-27",
     "url": "https://www.kopo.ac.kr/dongbusan/board.do?menu=10554&mode=view&post=793408",
+    "attempts": 2,
+    "last": "2026-12-18",
+    "reasons": [
+      "요약 생성 실패: Gemini API 호출 실패: The operation was aborted due to timeout"
+    ]
+  },
+  {
+    "id": "308188",
+    "title": "[한국수자원공사] 대산산업용수관리단 사회형평적 인재 단기계약근로자(사무관리_서무보조) 채용 공고(장애인 제한채용)",
+    "org": "한국수자원공사",
+    "end": "2026-12-28",
+    "url": "https://job.alio.go.kr/recruitview.do?idx=308188",
     "attempts": 1,
     "last": "2026-12-18",
     "reasons": [
       "요약 생성 실패: Gemini API 호출 실패: The operation was aborted due to timeout"
+    ]
+  },
+  {
+    "id": "308182",
+    "title": "2026년 한국어촌어항공단 기간제계약직(사무지원(장애)) 제한경쟁 공개채용 공고",
+    "org": "한국어촌어항공단",
+    "end": "2027-01-04",
+    "url": "https://job.alio.go.kr/recruitview.do?idx=308182",
+    "attempts": 1,
+    "last": "2026-12-18",
+    "reasons": [
+      "요약 생성 실패: Gemini API HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
     ]
   }
 ]
