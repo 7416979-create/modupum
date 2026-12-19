@@ -107,3 +107,4 @@
 2026-12-18 10:40 | 대상 2 | 통과 1 | 확인 필요 1 (308157: 요약 생성 실패: Gemini API 호출 실패: The operation was aborted due to timeout)
 2026-12-18 14:40 | 대상 3 | 통과 0 | 확인 필요 3 (308157: 요약 생성 실패: Gemini API 호출 실패: The operation was aborted due to timeout; 308188: 요약 생성 실패: Gemini API 호출 실패: The operation was aborted due to timeout; 308182: 요약 생성 실패: Gemini API HTTP 429: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing)
 2026-12-18 18:40 | 대상 3 | 통과 3 | 확인 필요 0
+2026-12-19 10:40 | 대상 1 | 통과 1 | 확인 필요 0
