@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { splitBlank, mixedEligible, mixedNote, needsSummary, buildPending, carryVerified, applyResults, verifyEasy, updateReview, numTokens, linkTokens, isAuthError, NO_INFO, deadlineLimitHours, firstClockHour } from './autosum-lib.mjs'
 import { mergeKead } from './kead-lib.mjs'
-import { attachmentLinks, htmlToText, alioDetailUrl } from './autosum-extract.mjs'
+import { attachmentLinks, htmlToText, alioDetailUrl, kindOf } from './autosum-extract.mjs'
 import { askGemini, askGeminiWithFailover, isQuotaError, parseModelJson, resolveGeminiKey, resolveGeminiKeys } from './autosum-ai.mjs'
 
 const today = '2026-10-29'
@@ -241,6 +241,17 @@ test('JOB-ALIO 상세 주소는 숫자 id 만 만든다', () => {
   assert.equal(alioDetailUrl('kead-217388'), null)
   assert.equal(alioDetailUrl('gojobs-307450'), null)
   assert.equal(attachmentLinks('<a href="https://www.alio.go.kr/download/download.json?fileNo=1">공고문.pdf</a>', 'https://job.alio.go.kr/').length, 1)
+})
+
+test('ZIP 첨부 링크·형식(zip vs hwpx)을 정확히 구분한다', () => {
+  const html = '<a href="/file/down.do?id=1">붙임 공고 및 직무기술서.zip</a>'
+  assert.equal(attachmentLinks(html, 'https://e.kr/').length, 1)
+  const zipPk = Buffer.concat([Buffer.from('PK\x03\x04'), Buffer.from('test.hwp')])
+  const hwpxPk = Buffer.concat([Buffer.from('PK\x03\x04'), Buffer.from('Contents/section0.xml')])
+  assert.equal(kindOf('공고.zip', zipPk), 'zip')
+  assert.equal(kindOf('down.do', zipPk), 'zip')
+  assert.equal(kindOf('down.do', hwpxPk), 'hwpx')
+  assert.equal(kindOf('공고.hwpx', hwpxPk), 'hwpx')
 })
 
 test('로그인 만료·API키 오류는 공고 실패와 구분한다', () => {

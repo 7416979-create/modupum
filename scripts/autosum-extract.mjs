@@ -56,7 +56,7 @@ export const attachmentLinks = (html, base) => {
     const href = decode(m[1]).trim()
     const label = decode(m[2].replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim()
     if (/^(javascript|mailto|tel):/i.test(href) || href.startsWith('#')) continue
-    const hit = /\.(pdf|hwpx?|docx?)(\?|$)/i.test(href) || /\.(pdf|hwpx?|docx?)\b/i.test(label) || /(download|filedown|atchfile)/i.test(href)
+    const hit = /\.(pdf|hwpx?|docx?|zip)(\?|$)/i.test(href) || /\.(pdf|hwpx?|docx?|zip)\b/i.test(label) || /(download|filedown|atchfile)/i.test(href)
     if (!hit) continue
     let abs
     try { abs = new URL(href, base).toString() } catch { continue }
@@ -85,7 +85,11 @@ export const parseCleaneyeFileDowns = (html) => {
 export const kindOf = (name, buf) => {
   if (buf.subarray(0, 4).toString('latin1') === '%PDF') return 'pdf'
   if (buf.subarray(0, 4).toString('hex') === 'd0cf11e0') return 'hwp'
-  if (buf.subarray(0, 2).toString('latin1') === 'PK' && /hwpx|generalfile|download/i.test(name)) return 'hwpx'
+  if (buf.subarray(0, 2).toString('latin1') === 'PK') {
+    if (/\.hwpx$/i.test(name) || buf.includes('application/hwp+zip') || buf.includes('Contents/section')) return 'hwpx'
+    if (/\.zip$/i.test(name) || buf.includes('.hwp') || buf.includes('.pdf')) return 'zip'
+    if (/hwpx|generalfile|download/i.test(name)) return 'hwpx'
+  }
   return null
 }
 
@@ -94,6 +98,49 @@ export const nameFromHeaders = (res, url) => {
   const m = /filename\*=UTF-8''([^;]+)|filename="?([^";]+)"?/i.exec(cd)
   if (m) { try { return decodeURIComponent(m[1] || m[2]) } catch { return m[1] || m[2] } }
   try { return decodeURIComponent(new URL(url).pathname.split('/').pop() || 'file') } catch { return 'file' }
+}
+
+const UNPACK_ZIP_PY = [
+  'import sys, zipfile, pathlib, json',
+  'zp, od, max_b, max_n = sys.argv[1], pathlib.Path(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])',
+  'od.mkdir(parents=True, exist_ok=True)',
+  'out, total = [], 0',
+  'with zipfile.ZipFile(zp) as zf:',
+  '  infos = [i for i in zf.infolist() if not i.is_dir() and not (i.flag_bits & 1)]',
+  '  def dec(i):',
+  '    fn = i.filename',
+  '    if not (i.flag_bits & 0x800):',
+  '      try: fn = fn.encode("cp437").decode("cp949")',
+  '      except Exception: pass',
+  '    return pathlib.PurePosixPath(fn.replace("\\\\", "/")).name',
+  '  infos.sort(key=lambda i: (0 if ("공고" in dec(i) or "안내" in dec(i)) else 1, dec(i)))',
+  '  for idx, info in enumerate(infos, 1):',
+  '    if len(out) >= max_n or info.file_size <= 0 or total + info.file_size > max_b: continue',
+  '    name = dec(info)',
+  '    ext = pathlib.Path(name).suffix.lower().lstrip(".")',
+  '    if ext not in ("pdf", "hwp", "hwpx"): continue',
+  '    total += info.file_size',
+  '    dst = od / f"z{idx}.{ext}"',
+  '    dst.write_bytes(zf.read(info.filename))',
+  '    out.append({"name": name, "path": str(dst), "kind": ext})',
+  'print(json.dumps(out))',
+].join('\n')
+
+export async function extractAttachment(kind, file, label) {
+  if (kind !== 'zip') {
+    const t = await convert(kind, file)
+    return [{ label, text: t }]
+  }
+  const opt = { timeout: 30000, maxBuffer: 1024 * 1024, encoding: 'utf8', windowsHide: true, env: { ...process.env, PYTHONUTF8: '1' } }
+  const outDir = `${file}_unzipped`
+  const raw = (await run(path.join(VENV, 'python.exe'), ['-I', '-c', UNPACK_ZIP_PY, file, outDir, String(MAX_BYTES * 2), String(MAX_FILES)], opt)).stdout
+  const entries = JSON.parse(raw || '[]')
+  const results = []
+  for (const e of entries) {
+    const t = await convert(e.kind, e.path)
+    results.push({ label: e.name || label, text: t })
+  }
+  return results
 }
 
 export async function convert(kind, file) {
@@ -163,10 +210,13 @@ export async function extractJob(job, workDir) {
       if (!kind) { warnings.push(`지원 안 하는 첨부(${name})`); continue }
       const f = path.join(workDir, `att${n}.${kind}`)
       await writeFile(f, buf)
-      const t = await convert(kind, f)
-      if (t.trim().length < 20) warnings.push(`첨부 글자 추출 안 됨: ${name}`)
-      parts.push({ label: a.label || name, chars: t.length })
-      text += `\n===== 첨부: ${a.label || name} =====\n${t}\n`
+      const extracted = await extractAttachment(kind, f, a.label || name)
+      if (!extracted.length) warnings.push(`ZIP 안에 읽을 문서 없음: ${name}`)
+      for (const item of extracted) {
+        if (item.text.trim().length < 20) warnings.push(`첨부 글자 추출 안 됨: ${item.label}`)
+        parts.push({ label: item.label, chars: item.text.length })
+        text += `\n===== 첨부: ${item.label} =====\n${item.text}\n`
+      }
     } catch (e) {
       warnings.push(`첨부 처리 실패(${a.label}): ${String(e.message).slice(0, 80)}`)
     }
