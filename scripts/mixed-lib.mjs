@@ -97,7 +97,7 @@ export const pruneCache = (cache, today) =>
 
 // 공식 출처에서 직접 확인한 수동 확정 공고(scripts/mixed-manual.json)를 목록에 넣는다. 마감 전이고 근거가 있는 것만, 같은 공고가 이미 있으면 하나만 남긴다.
 export const applyManual = (items, manual, today) => {
-  const live = (Array.isArray(manual) ? manual : []).filter((j) => j?.id && j.title && j.mixed === true && j.mixedEvidence && j.end >= today)
+  const live = (Array.isArray(manual) ? manual : []).filter((j) => j?.id && j.title && ((j.mixed === true && j.mixedEvidence) || (j.disabledOnly === true && j.disabledEvidence)) && j.end >= today)
   if (!live.length) return { items, added: 0 }
   const merged = dedupeJobs([...items, ...live]).items.sort((a, b) => (a.end < b.end ? -1 : a.end > b.end ? 1 : 0))
   return { items: merged, added: merged.length - items.length }

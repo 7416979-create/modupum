@@ -13,10 +13,28 @@
       "disabledOnly": true,
       "mixed": true,
       "mixedEvidence": "채용분야: 사업계약직, 일반계약직(육아휴직 대체, 보훈 제한경쟁, 장애인 제한경쟁)",
-      "mixedFields": ["대외협력실 행정업무 지원 1명 (장애인 제한경쟁, 대전)"],
+      "mixedFields": [
+        "대외협력실 행정업무 지원 1명 (장애인 제한경쟁, 대전)"
+      ],
       "mixedSource": "기관 누리집 공고 본문과 첨부 공고문(2026-11-05 확인)",
       "source": "기관 누리집",
       "sourceLabel": "한국화학연구원 누리집"
+    },
+    {
+      "id": "manual-kicj-218258",
+      "title": "한국형사법무정책연구원 체험형 장애인 청년인턴 채용",
+      "org": "한국형사법무정책연구원",
+      "region": "서울특별시 서초구",
+      "hires": 1,
+      "start": "2026-12-14",
+      "end": "2026-12-28",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218258&menuId=MENU2201",
+      "disabledOnly": true,
+      "disabledEvidence": "기관 지원서 양식의 지원직종: 청년인턴(장애인)",
+      "evidenceSource": "공단 게시글 제목과 첨부된 기관 지원서 양식(2026-12-20 확인)",
+      "orgType": "공공기관",
+      "source": "고용공단 게시글",
+      "sourceLabel": "한국장애인고용공단(KEAD)"
     }
   ]
 }

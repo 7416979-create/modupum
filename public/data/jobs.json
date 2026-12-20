@@ -1507,6 +1507,22 @@
       }
     },
     {
+      "id": "manual-kicj-218258",
+      "title": "한국형사법무정책연구원 체험형 장애인 청년인턴 채용",
+      "org": "한국형사법무정책연구원",
+      "region": "서울특별시 서초구",
+      "hires": 1,
+      "start": "2026-12-14",
+      "end": "2026-12-28",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218258&menuId=MENU2201",
+      "disabledOnly": true,
+      "disabledEvidence": "기관 지원서 양식의 지원직종: 청년인턴(장애인)",
+      "evidenceSource": "공단 게시글 제목과 첨부된 기관 지원서 양식(2026-12-20 확인)",
+      "orgType": "공공기관",
+      "source": "고용공단 게시글",
+      "sourceLabel": "한국장애인고용공단(KEAD)"
+    },
+    {
       "id": "gojobs-402425",
       "title": "[서울남부출입국·외국인사무소] 2026년 제3회 기간제근로자(사무보조) 채용 재공고(장애인 제한경쟁)",
       "org": "법무부 서울남부출입국.외국인사무소",

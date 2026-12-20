@@ -102,7 +102,7 @@ test('수동 확정 목록은 검수를 통과하고 근거·출처가 있다', 
   const manual = JSON.parse(readFileSync(new URL('./mixed-manual.json', import.meta.url), 'utf8')).items
   assert.ok(manual.length >= 1)
   for (const j of manual) {
-    assert.ok(j.mixedEvidence && j.mixedSource && j.url.startsWith('https://'))
+    assert.ok((j.mixedEvidence || j.disabledEvidence) && (j.mixedSource || j.evidenceSource) && j.url.startsWith('https://'))
     const r = validateJobs([j], { today: j.start, rules: { 제목_제외: ['포함'] } })
     assert.deepEqual(r.errors, [])
     assert.equal(r.items.length, 1)
@@ -115,14 +115,14 @@ test('수동 확정 공고는 마감 전이면 넣고, 이미 있으면 중복 �
   const { readFileSync } = await import('node:fs')
   const manual = JSON.parse(readFileSync(new URL('./mixed-manual.json', import.meta.url), 'utf8')).items
   const base = [{ id: '1', title: '다른 공고', org: '기관', end: '2026-11-30', url: 'https://a.kr/1', disabledOnly: true }]
-  const r1 = applyManual(base, manual, '2026-11-05')
+  const r1 = applyManual(base, [manual[0]], '2026-11-05')
   assert.equal(r1.added, 1)
   assert.equal(r1.items.length, 2)
-  assert.equal(applyManual(r1.items, manual, '2026-11-05').added, 0)
-  assert.equal(applyManual(base, manual, '2026-11-20').added, 0)
+  assert.equal(applyManual(r1.items, [manual[0]], '2026-11-05').added, 0)
+  assert.equal(applyManual(base, [manual[0]], '2026-11-20').added, 0)
   // 같은 공고가 공공데이터에도 올라오면(기관·제목·마감일 같음) 하나만 남고 공공데이터 쪽이 우선한다
   const api = { id: '306999', title: manual[0].title, org: manual[0].org, end: manual[0].end, url: 'https://x.kr', disabledOnly: true, mixed: true, mixedEvidence: 'e' }
-  const r3 = applyManual([api], manual, '2026-11-05')
+  const r3 = applyManual([api], [manual[0]], '2026-11-05')
   assert.equal(r3.items.length, 1)
   assert.equal(r3.items[0].id, '306999')
 })
