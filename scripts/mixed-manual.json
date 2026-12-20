@@ -35,6 +35,46 @@
       "orgType": "공공기관",
       "source": "고용공단 게시글",
       "sourceLabel": "한국장애인고용공단(KEAD)"
+    },
+    {
+      "id": "manual-koagi-2026-4",
+      "title": "한국수목원정원관리원 2026년 제4차 신규직원 채용 공고",
+      "org": "한국수목원정원관리원",
+      "region": "세종, 전북 김제",
+      "hires": 5,
+      "start": "2026-12-18",
+      "end": "2026-12-28",
+      "url": "https://www.koagi.or.kr/www/user/bbs/BD_selectBbs.do?q_bbsSn=1009&q_bbsDocNo=20261211143007517",
+      "disabledOnly": true,
+      "mixed": true,
+      "mixedEvidence": "(필수)「장애인 고용촉진 및 직업 재활법 시행령」 제3조의 장애인",
+      "mixedFields": [
+        "일반행정 5급가 1명 (장애인 제한경쟁, 세종)",
+        "고객지원 5급가 1명 (장애인 제한경쟁, 김제)",
+        "교육기획·운영 5급가 1명 (장애인 제한경쟁, 김제)",
+        "전시원·정원관리 5급가 1명 (장애인 제한경쟁, 김제)",
+        "시설관리(건축·전기) 공무직 1명 (장애인 제한경쟁, 김제, 건설안전산업기사 또는 전기기능사 이상 필요)"
+      ],
+      "mixedSource": "기관 누리집 첨부 공고문(2026-12-20 확인, 접수 12월 28일 오전 11시까지)",
+      "orgType": "공공기관",
+      "source": "기관 누리집",
+      "sourceLabel": "한국수목원정원관리원 누리집"
+    },
+    {
+      "id": "manual-pen-haeundae-2027",
+      "title": "[장애인우선채용] 2027년 해운대도서관 동행실무사(열람지도원) 채용 공고",
+      "org": "부산광역시립해운대도서관",
+      "region": "부산광역시 해운대구",
+      "hires": 1,
+      "start": "2026-12-19",
+      "end": "2026-12-22",
+      "url": "https://www.pen.go.kr/main/na/ntt/selectNttInfo.do?mi=30367&nttSn=1186922",
+      "disabledOnly": true,
+      "disabledEvidence": "응시자격: 「장애인복지법」 제32조에 따른 장애인 등록증(복지카드)을 소지한 자",
+      "evidenceSource": "부산광역시교육청 누리집 공고 본문(2026-12-20 확인, 접수 12월 22일 낮 12시까지)",
+      "orgType": "공공기관",
+      "source": "기관 누리집",
+      "sourceLabel": "부산광역시교육청 누리집"
     }
   ]
 }
