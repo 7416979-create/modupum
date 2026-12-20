@@ -163,9 +163,37 @@ const KEAD_TAG = /\[\s*장애인\s*만?\s*채용\s*\]/g
 const bodyText = (lines) => lines.join(' ').replace(KEAD_TAG, ' ').replace(/\s+/g, ' ')
 const RESTRICT_IN_BODY = /제한\s*경쟁|장애인\s*제한\s*(채용|경쟁|모집)|장애인만\s*(응시|지원|채용)|장애인\s*전용|장애인에게만|장애인으로\s*(응시\s*)?(자격을?\s*)?한정|장애인으로만|장애인\s*대상으로\s*한정/
 export const hasRestrictInBody = (lines) => RESTRICT_IN_BODY.test(bodyText(lines))
-export const isPreferenceOnlyBody = (lines) => {
+
+// 지원자격 칸에 장애인 요건이 적힌 줄을 찾는다(12-20: '장애인인 자', '장애인에 한함', '(장애인제한)' 공고가 빠지던 문제).
+// 우대·가점 줄과 우대사항 칸 아래 줄은 인정하지 않는다(검단구 사례). '지원자격 및 우대사항'처럼 섞인 칸은 제목도 장애인 대상일 때만 인정한다.
+const ELIGIBLE_STRONG = /장애인인\s*자|장애인에\s*한(함|하여|해|정)|\(\s*장애인\s*제한\s*\)/
+// 지원자격 칸 안에서는 '장애인'이라는 말만 있으면 인정한다(12-20 대표님 제안). 법·기관 이름, 증명서, 비장애인은 지우고 본다.
+const NOT_TARGET = /비장애인|장애인\s*고용\s*촉진|장애인\s*복지법|장애인\s*고용\s*공단|장애인\s*(등록증|증명서|복지카드)|장애인\s*등록\s*선진행|장애인[가-힣]{0,10}(센터|복지관|협회|시설)/g
+const mentionsDisabled = (l) => l.replace(NOT_TARGET, ' ').includes('장애인')
+// 자격·우대가 아닌 다음 칸 제목('4. 근로조건', '□ 채용절차')이 나오면 지원자격 칸이 끝난 것으로 본다.
+const NEXT_SECTION = /^(\d+\s*[.)]|[□■◇◆○●▶])\s*[가-힣·,\s]{2,18}(\s*[:：].*)?$/
+const HEADING = /자격|우대/
+export const eligibilityLineOf = (lines, titleDisabled = false) => {
+  let heading = ''
+  for (const raw of lines) {
+    const l = raw.replace(KEAD_TAG, ' ').replace(/\s+/g, ' ').trim()
+    if (HEADING.test(l) && (l.length <= 30 || /(자격|우대)[가-힣]*\s*(\([^)]*\))?\s*[:：]/.test(l))) heading = l
+    else if (NEXT_SECTION.test(l) && !mentionsDisabled(l)) heading = ''
+    if (/우대|가점|비장애인/.test(l) && !/자격/.test(l)) continue
+    const inPref = /우대/.test(heading)
+    const inElig = /자격/.test(heading)
+    if (inPref && !(inElig && titleDisabled)) continue
+    if (ELIGIBLE_STRONG.test(l) || (inElig && mentionsDisabled(l) && !/제외|불가/.test(l))) return cut(l.replace(/^[-·●○※★⦁\s]+/, ''), 60)
+  }
+  return ''
+}
+
+// 본문에 사업체명이 없을 때 제목 앞머리('[지사] 기관이름 …')에서 기관 이름을 읽는다(없으면 '').
+export const orgFromTitle = (title) =>
+  /^[[［][^\]］]*[\]］]\s*(?:\d{2,4}년\s*)?([가-힣]{2,20}?(?:재단|공단|공사|연구원|관리원|기증원|진흥원|위원회|박물관|대학교|고등학교|초등학교|중학교|우편집중국))(?=[\s_]|$)/.exec(String(title ?? '').trim())?.[1] ?? ''
+export const isPreferenceOnlyBody = (lines, titleDisabled = false) => {
   const text = bodyText(lines)
-  if (RESTRICT_IN_BODY.test(text)) return false
+  if (RESTRICT_IN_BODY.test(text) || eligibilityLineOf(lines, titleDisabled)) return false
   return /우대/.test(text) && /장애인/.test(text)
 }
 
@@ -195,16 +223,18 @@ export const buildJob = (row, lines, rules, attach = null) => {
   if (!lines.length) notes.push('본문을 읽지 못해 요약이 없습니다. 원문에서 확인하세요.')
   // 고용공단 제목·본문의 '[장애인만 채용]' 표시만으로는 전용으로 보지 않는다(11-21, 검단구 공고 오분류).
   // 제목이 장애인 대상이면 본문에서 기관이 쓴 제한 표현을 한 번 더 확인해 전용으로 올린다(우체국 '장애인 제한 채용' 같은 공고가 빠지지 않게).
-  let disabledOnly = isDisabledOnlyTitle(row.title, rules) ||
+  const titleDisabled = isKeadDisabledTitle(row.title)
+  const eligible = eligibilityLineOf(lines, titleDisabled)
+  let disabledOnly = isDisabledOnlyTitle(row.title, rules) || eligible !== '' ||
     (lines.length > 0 && isKeadDisabledTitle(row.title) && hasRestrictInBody(lines))
   // 제목에 '장애인만'이 있어도 원문이 '우대사항'으로만 장애인을 적고 제한 표현이 없으면 전용으로 올리지 않는다(검단구 공고 사례, 11-21).
-  if (disabledOnly && lines.length && isPreferenceOnlyBody(lines)) {
+  if (disabledOnly && lines.length && isPreferenceOnlyBody(lines, titleDisabled)) {
     disabledOnly = false
     notes.push('제목에는 장애인 대상으로 보이나, 원문은 장애인을 우대사항으로만 적고 있어 장애인 전용 공고로 표시하지 않았습니다. 원문에서 확인하세요.')
   }
   // 첨부 공고문: 우대만 있고 제한 표현이 없으면 전용 해제(더 엄격한 쪽). 못 읽었으면 전용은 유지하고 안내만 붙인다.
   if (disabledOnly && attach) {
-    if (attach.text && isPreferenceOnlyBody([attach.text])) {
+    if (attach.text && isPreferenceOnlyBody(attach.text.split('\n'), titleDisabled)) {
       disabledOnly = false
       notes.push('첨부 공고문에서 장애인을 우대로만 적고 있어 장애인 전용 공고로 표시하지 않았습니다. 원문에서 확인하세요.')
     } else if (!attach.text) {
@@ -212,8 +242,8 @@ export const buildJob = (row, lines, rules, attach = null) => {
     }
   }
   // 전용으로 본 근거 한 줄(60자 이내): 본문의 제한 표현 줄을 쓰고, 없으면 제목. 전용이 아니면 빈 값(화면에 안 나옴).
-  const disabledEvidence = disabledOnly ? restrictLineOf(lines) || cut(row.title.replace(/\s+/g, ' ').trim(), 60) : ''
-  const org = (lines.length && employerOf(lines)) || KEAD_ORG
+  const disabledEvidence = disabledOnly ? eligible || restrictLineOf(lines) || cut(row.title.replace(/\s+/g, ' ').trim(), 60) : ''
+  const org = (lines.length && employerOf(lines)) || orgFromTitle(row.title) || KEAD_ORG
   return {
     id: `kead-${row.id}`,
     title: row.title,
@@ -239,10 +269,11 @@ export const isKead = (j) => j?.source === KEAD_SOURCE
 export const duplicatesOf = (job, existing) => {
   const tk = `${normOrg(job.org)}|${normTitle(job.title)}|${job.end}`
   const realOrg = job.org !== KEAD_ORG
+  const bare = (o) => normOrg(String(o ?? '').replace(/재단법인|사단법인|\(재\)|\(사\)/g, ''))
   return existing.some(
     (e) =>
       `${normOrg(e.org)}|${normTitle(e.title)}|${e.end}` === tk ||
-      (realOrg && normOrg(e.org) === normOrg(job.org) && e.end === job.end),
+      (realOrg && bare(e.org) === bare(job.org) && e.end === job.end),
   )
 }
 

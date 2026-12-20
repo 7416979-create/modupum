@@ -139,3 +139,27 @@ test('두 자리 연도와 임용일: 접수 마감일만 고른다', () => {
   assert.equal(bodyEndDate([a, b], '2026-11-16'), '2026-11-16')
   assert.equal(bodyEndDate([b], '2026-11-16'), '2026-11-16')
 })
+
+test('지원자격 칸의 장애인 요건은 전용으로 보고, 우대사항 칸은 보지 않는다(12-20)', () => {
+  const row = { id: '9', title: '[서울지역본부] 종로문화재단 환경미화 1명 채용', region: '', category: '공사/공기업', end: '2026-12-24', start: '2026-12-15' }
+  const law = '「장애인고용촉진 및 직업재활법」에 따른 장애인'
+  const j = buildJob(row, ['3. 응시자격', '⦁「장애인고용촉진 및 직업재활법 시행령」 제3조(장애인의 기준)에 해당인 장애인인 자'], rules)
+  assert.equal(j.disabledOnly, true)
+  assert.equal(j.org, '종로문화재단')
+  assert.equal(buildJob(row, ['○ 모집직무 및 인원: 행정(공통) 계약직(장애인제한) 1명', '- 우대사항: 엑셀 능숙자'], rules).disabledOnly, true)
+  assert.equal(buildJob(row, ['응시자격', '- 만 18세 이상', '우대사항', `- ${law}`], rules).disabledOnly, false)
+  assert.equal(buildJob(row, ['우대사항', '- 장애인인 자'], rules).disabledOnly, false)
+  assert.equal(buildJob(row, ['응시자격 및 우대사항', `- ${law}`], rules).disabledOnly, false)
+  assert.equal(buildJob({ ...row, title: '[서울남부지사] 공간정보품질관리원 장애인 사무행정 직원 채용(3명)' }, ['□ 지원자격 및 우대사항', `- ${law}`, '- 자격증 소지자 우대'], rules).disabledOnly, true)
+})
+
+test("지원자격 칸 안에서는 '장애인'이라는 말만 있으면 인정하고, 기관·법 이름·증명서·다음 칸은 보지 않는다(12-20)", () => {
+  const row = { id: '9', title: '[경기지역본부] 어느재단 총무 채용', region: '', category: '공사/공기업', end: '2026-12-24', start: '2026-12-15' }
+  const only = (lines) => buildJob(row, lines, rules).disabledOnly
+  assert.equal(only(['지원자격', '- 장애인에 해당하는 자']), true)
+  assert.equal(only(['지원자격', '- 만 18세 이상', '- 장애인등록증 소지 시 제출']), false)
+  assert.equal(only(['지원자격', '- 비장애인도 지원 가능']), false)
+  assert.equal(only(['지원자격', '- 장애인 우대']), false)
+  assert.equal(only(['지원자격', '- 만 18세 이상', '4. 채용절차', '- 장애인은 필기 면제']), false)
+  assert.equal(only(['- 문의: 한국장애인고용공단 경기지역본부']), false)
+})

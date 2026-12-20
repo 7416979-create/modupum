@@ -1,5 +1,5 @@
 // 한국장애인고용공단(KEAD) 채용정보(공사/공기업)의 최신 공고를 읽어 public/data/jobs.json 에 합친다. 키 불필요.
-// 정중한 수집: 식별되는 User-Agent, 요청 사이 3초 쉼, 목록은 앞 2쪽만, 상세 본문은 새 공고만(이미 저장된 공고는 다시 읽지 않는다).
+// 정중한 수집: 식별되는 User-Agent, 요청 사이 3초 쉼, 목록은 앞 5쪽까지(12-20, 2쪽만 읽어 11건을 못 보던 문제), 상세 본문은 새 공고만(이미 저장된 공고는 다시 읽지 않는다).
 // 어떤 오류가 나도 기존 jobs.json 은 건드리지 않고 정상 종료한다(전체 수집·배포를 막지 않는다).
 
 import { readFile, writeFile } from 'node:fs/promises'
@@ -10,7 +10,7 @@ import { listUrl, viewUrl, parseList, bodyLines, viewTitle, buildJob, mergeKead,
 import { attachmentUrl, readAttachment } from './attach-lib.mjs'
 
 const UA = 'modupum-bot (+https://modupum.kr)'
-const PAGES = Number(process.env.KEAD_PAGES || 2)
+const PAGES = Number(process.env.KEAD_PAGES || 5)
 const MAX_DETAIL = 20
 // 첨부는 전용으로 잡힌 새 공고의 첫 번째 첨부 1건만 받는다(하루 호출은 상세 조회 상한의 1.5배 이내).
 const ATTACH_MAX = 10
