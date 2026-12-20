@@ -332,5 +332,13 @@
     "ok": 1,
     "fail": 0,
     "failIds": []
+  },
+  "2026-12-20": {
+    "runs": 1,
+    "ok": 5,
+    "fail": 1,
+    "failIds": [
+      "manual-koagi-2026-4"
+    ]
   }
 }
