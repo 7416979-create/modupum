@@ -691,7 +691,7 @@
    "state": "noText",
    "why": "첨부 없음",
    "end": "2026-12-31",
-   "tries": 1,
+   "tries": 2,
    "checkedAt": "2026-12-21"
   },
   "cleaneye-2026-B000300-000009": {
@@ -709,6 +709,50 @@
    "checkedAt": "2026-12-21"
   },
   "cleaneye-2026-B000272-000018": {
+   "state": "no",
+   "end": "2026-12-31",
+   "tries": 0,
+   "checkedAt": "2026-12-21"
+  },
+  "cleaneye-2026-B000137-000073": {
+   "state": "no",
+   "end": "2026-12-31",
+   "tries": 0,
+   "checkedAt": "2026-12-21"
+  },
+  "cleaneye-2026-B000895-000003": {
+   "state": "no",
+   "end": "2026-12-31",
+   "tries": 0,
+   "checkedAt": "2026-12-21"
+  },
+  "cleaneye-2026-B000256-000015": {
+   "state": "no",
+   "end": "2026-12-31",
+   "tries": 0,
+   "checkedAt": "2026-12-21"
+  },
+  "cleaneye-2026-B000256-000014": {
+   "state": "no",
+   "end": "2026-12-31",
+   "tries": 0,
+   "checkedAt": "2026-12-21"
+  },
+  "cleaneye-2026-B000194-000008": {
+   "state": "no",
+   "end": "2026-12-28",
+   "tries": 0,
+   "checkedAt": "2026-12-21"
+  },
+  "cleaneye-2026-B000193-000045": {
+   "state": "yes",
+   "evidence": "| - 장애사항 : 장애인에 한함",
+   "source": "첨부: 응시원서 외.hwp",
+   "end": "2026-12-28",
+   "tries": 0,
+   "checkedAt": "2026-12-21"
+  },
+  "cleaneye-2026-B000137-000074": {
    "state": "no",
    "end": "2026-12-31",
    "tries": 0,
