@@ -204,3 +204,16 @@ export const MAX_ATTEMPTS = 3
 
 // 공고 문제가 아니라 PC의 AI 인증/API키 오류. 공고별 실패로 세지 않는다.
 export const isAuthError = (msg) => /Failed to authenticate|OAuth session expired|Please run \/login|Not logged in|GEMINI_API_KEY|Gemini API 인증 오류|API_KEY_INVALID|API key not valid/i.test(String(msg ?? ''))
+
+// 마지막 안전망: 직전 커밋에 있던 검증된 요약이 이번 수집에서 사라졌으면 되살린다. 어느 수집 단계가 빠뜨려도 여기서 잡는다(12-21).
+export const restoreLost = (items, prevItems) => {
+  const prev = new Map((prevItems || []).map((j) => [j.id, j]))
+  const restored = []
+  const out = (items || []).map((j) => {
+    if (j.verified === true && j.easy) return j
+    const k = carryVerified(j, prev.get(j.id))
+    if (k !== j) restored.push(j.id)
+    return k
+  })
+  return { items: out, restored }
+}

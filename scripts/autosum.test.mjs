@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { splitBlank, mixedEligible, mixedNote, needsSummary, buildPending, carryVerified, applyResults, verifyEasy, updateReview, numTokens, linkTokens, isAuthError, NO_INFO, deadlineLimitHours, firstClockHour } from './autosum-lib.mjs'
+import { splitBlank, mixedEligible, mixedNote, needsSummary, buildPending, carryVerified, applyResults, verifyEasy, updateReview, numTokens, linkTokens, isAuthError, restoreLost, NO_INFO, deadlineLimitHours, firstClockHour } from './autosum-lib.mjs'
 import { mergeKead } from './kead-lib.mjs'
 import { attachmentLinks, htmlToText, alioDetailUrl, kindOf } from './autosum-extract.mjs'
 import { askGemini, askGeminiWithFailover, isQuotaError, parseModelJson, resolveGeminiKey, resolveGeminiKeys } from './autosum-ai.mjs'
@@ -370,4 +370,14 @@ test('스크립트에만 있는 첨부(AddUploadedFile)도 찾고 다른 사이�
   const h = "AddUploadedFile('1', '공고문.hwp', '/upload/a.hwp', '1'); AddUploadedFile('2', 'x.hwp', 'https://evil.example/x.hwp', '1')"
   const l = attachmentLinks(h, 'https://www.pen.go.kr/main')
   assert.deepEqual(l.map((x) => x.url), ['https://www.pen.go.kr/upload/a.hwp'])
+})
+
+test('수집에서 사라진 검증 요약은 되살리고, 새 공고와 이미 있는 요약은 그대로 둔다', () => {
+  const r = restoreLost([{ id: 'a', end: '2026-12-30' }, { id: 'b' }, { id: 'c', verified: true, easy: { 급여: '새' } }],
+    [{ id: 'a', verified: true, easy: { 급여: '옛' } }, { id: 'c', verified: true, easy: { 급여: '옛' } }])
+  assert.deepEqual(r.restored, ['a'])
+  assert.equal(r.items[0].easy.급여, '옛')
+  assert.equal(r.items[0].end, '2026-12-30')
+  assert.equal(r.items[1].easy, undefined)
+  assert.equal(r.items[2].easy.급여, '새')
 })
