@@ -12,7 +12,7 @@ import { enqueueSave } from './review-lib.mjs'
 import { normOrg, normTitle } from './dedupe-lib.mjs'
 import { findDedicated, needsFetch, pruneCache } from './mixed-lib.mjs'
 import { judgeAttachFiles } from './mixed-run.mjs'
-import { askGpt, contextOf, gateEntry } from './gpt-judge.mjs'
+import { contextOf } from './gpt-judge.mjs'
 import {
   BASE, LIST_PATH, CODE_PATH, FILE_DOWNLOAD_PATH, CLEANEYE_SOURCE,
   listForm, codeForm, attachForm, parseList, parseAttachLinks, codeMapOf, detailOf, codesOf, detailTextForJudge,
@@ -204,8 +204,7 @@ async function main() {
       if (ma !== mb) return mb - ma
       return (b.start || '').localeCompare(a.start || '') || b.id.localeCompare(a.id)
     })
-  const mixedStats = { 후보: mixedCands.length, 확정: 0, 첨부확인: 0, 근거없음: 0, 글자없음: 0, 미확인대기: 0, GPT보류: 0, GPT대기: 0 }
-  let gptDown = '' // GPT 를 한 번 못 부르면 이번 실행에서는 더 부르지 않는다
+  const mixedStats = { 후보: mixedCands.length, 확정: 0, 첨부확인: 0, 근거없음: 0, 글자없음: 0, 미확인대기: 0, 검토대기: 0 }
   const mixedStarted = Date.now()
   let mixedFetched = 0
   let mixedFails = 0
@@ -255,8 +254,8 @@ async function main() {
       mixedFetched += 1
       await sleep(WAIT)
       let verdict
-      if (ce?.state === 'yes' && ce.gpt === '전용') {
-        verdict = { state: 'yes', evidence: ce.evidence, source: ce.source || '클린아이 첨부', gpt: ce.gpt }
+      if (ce?.state === 'yes' && (ce.gpt === '전용' || ce.hydrogen === '전용')) {
+        verdict = { state: 'yes', evidence: ce.evidence, source: ce.source || '클린아이 첨부', ...(ce.gpt ? { gpt: ce.gpt } : {}), ...(ce.hydrogen ? { hydrogen: ce.hydrogen } : {}) }
       } else {
         const hit = findDedicated(detailTextForJudge(d))
         verdict = hit
@@ -270,12 +269,10 @@ async function main() {
         }
         mixedStats.첨부확인 += 1
       }
-      // 제목에는 없고 본문·첨부에서만 근거를 찾은 공고는 올리기 전에 GPT 가 앞뒤 문맥을 확인한다. '전용' 이 아니면 올리지 않는다(12-21).
-      if (verdict.state === 'yes' && !verdict.gpt) {
-        const answer = gptDown ? { error: gptDown } : await askGpt({ title: row.title, org: row.org, ...verdict })
-        if (answer.error) gptDown = answer.error
-        verdict = { ...gateEntry(verdict, answer, today, ce), title: row.title }
-        console.log(`[GPT 확인] ${row.id} ${answer.verdict ?? '못 물음'}: ${answer.reason ?? answer.error}`)
+      // 제목에는 없고 본문·첨부에서만 근거를 찾은 공고는 바로 올리지 않고 일일 하이드로젠(20:00) 검토 대기로 보낸다(GPT 미사용).
+      if (verdict.state === 'yes' && !verdict.gpt && !verdict.hydrogen) {
+        verdict = { state: 'review', evidence: verdict.evidence, source: verdict.source || '클린아이 첨부', title: row.title, why: '일일 하이드로젠 검토 대기' }
+        console.log(`[하이드로젠 대기] ${row.id} ${row.title}: ${verdict.evidence.slice(0, 60)}`)
       }
       ce = { ...verdict, end: row.end, tries: verdict.state === 'noText' ? (ce?.tries ?? 0) + 1 : 0, checkedAt: today }
       mixedCache[row.id] = ce
@@ -286,16 +283,14 @@ async function main() {
         built.push(job)
         mixedStats.확정 += 1
       } else if (ce.state === 'review') {
-        mixedStats.GPT보류 += 1
-      } else if (ce.state === 'gptWait') {
-        mixedStats.GPT대기 += 1
+        mixedStats.검토대기 += 1
       } else if (ce.state === 'no') {
         mixedStats.근거없음 += 1
       } else {
         mixedStats.글자없음 += 1
       }
     } else if (ce?.state === 'review') {
-      mixedStats.GPT보류 += 1
+      mixedStats.검토대기 += 1
     } else if (ce?.state === 'no') {
       mixedStats.근거없음 += 1
     } else {
