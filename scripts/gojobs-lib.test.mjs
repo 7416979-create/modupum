@@ -52,6 +52,11 @@ test('서류전형 결과 공고는 공고 제목에 있어도 뺀다', () => {
   assert.equal(isNotice('국립현대미술관 공무직 근로자 채용(장애인 제한경쟁) 공고', rules), false)
 })
 
+test('장애인 특별전형도 전용으로 본다(12-21 경찰서 공고 누락)', () => {
+  assert.equal(isDisabledOnlyTitle('은평경찰서 공무직 근로자[무기직‧환경미화분야] 장애인 특별전형 채용 공고', rules), true)
+  assert.equal(isDisabledOnlyTitle('2026년 제1회 공무직근로자(사무보조-장애) 제한경쟁채용 공고', rules), true)
+})
+
 test('전용 표현이 없으면 제외한다(우대·우선채용 포함)', () => {
   assert.equal(isDisabledOnlyTitle('2026년 환경실무사 채용 공고(장애인우선채용)', rules), false)
   assert.equal(isDisabledOnlyTitle('공무직근로자(시설관리_장애인) 채용 공고문', rules), true)

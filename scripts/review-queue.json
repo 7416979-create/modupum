@@ -18,8 +18,11 @@
       "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=214455&menuId=MENU2201",
       "end": "2026-12-31",
       "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-10-29T23:53:59.017Z"
+      "status": "hidden",
+      "addedAt": "2026-10-29T23:53:59.017Z",
+      "judge": "manual",
+      "judgedAt": "2026-12-21T07:00:00.000Z",
+      "verdict": "민간기업(모두품 게시 대상 아님)"
     },
     {
       "id": "kead-217845",
@@ -158,8 +161,11 @@
       "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218415&menuId=MENU2201",
       "end": "2026-12-24",
       "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-12-21T05:35:04.147Z"
+      "status": "hidden",
+      "addedAt": "2026-12-21T05:35:04.147Z",
+      "judge": "manual",
+      "judgedAt": "2026-12-21T07:00:00.000Z",
+      "verdict": "이미 있음(gojobs-402488)"
     },
     {
       "id": "kead-218409",

@@ -121,6 +121,7 @@ export const confirmedJobs = (queue) =>
       end: q.end,
       url: q.url,
       disabledOnly: true,
+      ...(q.mixed ? { mixed: true, mixedEvidence: q.evidence } : {}),
       source: q.source,
       reviewed: { verdict: q.verdict, judge: q.judge, evidence: q.evidence, evidenceUrl: q.evidenceUrl, judgedAt: q.judgedAt },
     }))

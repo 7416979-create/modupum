@@ -279,9 +279,11 @@ export const duplicatesOf = (job, existing) => {
 
 // 기존 목록에서 이전 KEAD 분을 빼고 새 KEAD 공고를 합친다. 마감 지난 것·이미 있는 공고와 겹치는 것은 넣지 않는다.
 export const mergeKead = (existing, keadJobs, today) => {
-  const base = existing.filter((j) => !isKead(j))
+  // 대기열에서 원문 근거로 확정한 공고(reviewed)는 요약과 함께 그대로 둔다.
+  const base = existing.filter((j) => !isKead(j) || (j.reviewed && j.end >= today))
+  const baseIds = new Set(base.map((j) => j.id))
   // 장애인 대상이 제목에 명시된 공고만 담는다(명시 없음은 노출하지 않는다).
-  const fresh = keadJobs.filter((j) => j.end && j.end >= today && j.disabledOnly === true)
+  const fresh = keadJobs.filter((j) => j.end && j.end >= today && j.disabledOnly === true && !baseIds.has(j.id))
   const dupes = fresh.filter((j) => duplicatesOf(j, base))
   // 사람이 원문을 보고 채운 쉬운 요약(verified, easy)은 매번 새로 만드는 KEAD 공고에도 id 기준으로 옮긴다.
   const prev = new Map(existing.filter((j) => isKead(j) && j.verified === true && j.easy).map((j) => [j.id, j]))
