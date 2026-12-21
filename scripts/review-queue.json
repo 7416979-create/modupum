@@ -150,6 +150,26 @@
       "source": "KEAD",
       "status": "pending",
       "addedAt": "2026-12-17T05:30:08.248Z"
+    },
+    {
+      "id": "kead-218415",
+      "title": "[경기지역본부] 서광학교 기숙사 간호조무사 채용(교육공무직원)",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218415&menuId=MENU2201",
+      "end": "2026-12-24",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-21T05:35:04.147Z"
+    },
+    {
+      "id": "kead-218409",
+      "title": "[서울남부지사] 한국어촌어항공단[사무지원(장애)] 제한경쟁 공개채용(~서류접수 2027.1.4.(월) 13:00)",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218409&menuId=MENU2201",
+      "end": "2027-01-04",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-21T05:35:04.147Z"
     }
   ]
 }
