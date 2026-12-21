@@ -9,7 +9,9 @@
       "end": "2027-01-28",
       "source": "KEAD",
       "status": "pending",
-      "addedAt": "2026-10-29T09:33:24.283Z"
+      "addedAt": "2026-10-29T09:33:24.283Z",
+      "checkedOn": "2026-12-21",
+      "verdict": "확인 필요"
     },
     {
       "id": "kead-214455",
@@ -32,7 +34,9 @@
       "end": "2026-12-31",
       "source": "KEAD",
       "status": "pending",
-      "addedAt": "2026-11-25T09:02:31.221Z"
+      "addedAt": "2026-11-25T09:02:31.221Z",
+      "checkedOn": "2026-12-21",
+      "verdict": "확인 필요"
     },
     {
       "id": "kead-218113",
@@ -41,8 +45,11 @@
       "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218113&menuId=MENU2201",
       "end": "2026-12-21",
       "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-12-08T03:15:16.422Z"
+      "status": "hidden",
+      "addedAt": "2026-12-08T03:15:16.422Z",
+      "judge": "rule",
+      "judgedAt": "2026-12-21T06:48:24.458Z",
+      "verdict": "이미 있음(kead-218113)"
     },
     {
       "id": "kead-218123",
@@ -51,8 +58,11 @@
       "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218123&menuId=MENU2201",
       "end": "2026-12-22",
       "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-12-08T08:31:58.598Z"
+      "status": "hidden",
+      "addedAt": "2026-12-08T08:31:58.598Z",
+      "judge": "rule",
+      "judgedAt": "2026-12-21T06:48:24.458Z",
+      "verdict": "이미 있음(307910)"
     },
     {
       "id": "kead-218131",
@@ -61,8 +71,11 @@
       "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218131&menuId=MENU2201",
       "end": "2026-12-27",
       "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-12-09T10:31:27.814Z"
+      "status": "hidden",
+      "addedAt": "2026-12-09T10:31:27.814Z",
+      "judge": "rule",
+      "judgedAt": "2026-12-21T06:48:24.458Z",
+      "verdict": "이미 있음(manual-guriyouth-2026-149)"
     },
     {
       "id": "kead-218208",
@@ -72,7 +85,9 @@
       "end": "2026-12-31",
       "source": "KEAD",
       "status": "pending",
-      "addedAt": "2026-12-13T19:35:02.441Z"
+      "addedAt": "2026-12-13T19:35:02.441Z",
+      "checkedOn": "2026-12-21",
+      "verdict": "확인 필요"
     },
     {
       "id": "kead-218232",
@@ -81,8 +96,11 @@
       "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218232&menuId=MENU2201",
       "end": "2026-12-28",
       "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-12-14T01:45:04.379Z"
+      "status": "hidden",
+      "addedAt": "2026-12-14T01:45:04.379Z",
+      "judge": "rule",
+      "judgedAt": "2026-12-21T06:48:24.458Z",
+      "verdict": "이미 있음(308017)"
     },
     {
       "id": "kead-218234",
@@ -91,8 +109,11 @@
       "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218234&menuId=MENU2201",
       "end": "2026-12-24",
       "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-12-14T05:46:19.068Z"
+      "status": "hidden",
+      "addedAt": "2026-12-14T05:46:19.068Z",
+      "judge": "rule",
+      "judgedAt": "2026-12-21T06:48:24.458Z",
+      "verdict": "이미 있음(cleaneye-2026-B000256-000011)"
     },
     {
       "id": "kead-218258",
@@ -101,8 +122,11 @@
       "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218258&menuId=MENU2201",
       "end": "2026-12-28",
       "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-12-14T10:32:14.083Z"
+      "status": "hidden",
+      "addedAt": "2026-12-14T10:32:14.083Z",
+      "judge": "rule",
+      "judgedAt": "2026-12-21T06:48:24.458Z",
+      "verdict": "이미 있음(manual-kicj-218258)"
     },
     {
       "id": "kead-218255",
@@ -111,8 +135,11 @@
       "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218255&menuId=MENU2201",
       "end": "2026-12-27",
       "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-12-14T10:32:14.083Z"
+      "status": "hidden",
+      "addedAt": "2026-12-14T10:32:14.083Z",
+      "judge": "rule",
+      "judgedAt": "2026-12-21T06:48:24.458Z",
+      "verdict": "이미 있음(manual-snu-180986)"
     },
     {
       "id": "kead-218256",
@@ -121,8 +148,11 @@
       "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218256&menuId=MENU2201",
       "end": "2026-12-24",
       "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-12-15T01:50:38.000Z"
+      "status": "hidden",
+      "addedAt": "2026-12-15T01:50:38.000Z",
+      "judge": "rule",
+      "judgedAt": "2026-12-21T06:48:24.458Z",
+      "verdict": "이미 있음(kead-218256)"
     },
     {
       "id": "kead-218254",
@@ -131,8 +161,11 @@
       "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218254&menuId=MENU2201",
       "end": "2026-12-24",
       "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-12-15T01:50:38.000Z"
+      "status": "hidden",
+      "addedAt": "2026-12-15T01:50:38.000Z",
+      "judge": "rule",
+      "judgedAt": "2026-12-21T06:48:24.458Z",
+      "verdict": "이미 있음(kead-218256)"
     },
     {
       "id": "kead-218303",
@@ -141,8 +174,11 @@
       "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218303&menuId=MENU2201",
       "end": "2026-12-30",
       "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-12-16T01:45:54.010Z"
+      "status": "hidden",
+      "addedAt": "2026-12-16T01:45:54.010Z",
+      "judge": "rule",
+      "judgedAt": "2026-12-21T06:48:24.458Z",
+      "verdict": "일반 채용(장애인 우대·가점만)"
     },
     {
       "id": "kead-218367",
@@ -152,7 +188,9 @@
       "end": "2026-12-21",
       "source": "KEAD",
       "status": "pending",
-      "addedAt": "2026-12-17T05:30:08.248Z"
+      "addedAt": "2026-12-17T05:30:08.248Z",
+      "checkedOn": "2026-12-21",
+      "verdict": "확인 필요"
     },
     {
       "id": "kead-218415",
@@ -174,8 +212,37 @@
       "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218409&menuId=MENU2201",
       "end": "2027-01-04",
       "source": "KEAD",
+      "status": "hidden",
+      "addedAt": "2026-12-21T05:35:04.147Z",
+      "judge": "rule",
+      "judgedAt": "2026-12-21T06:48:24.458Z",
+      "verdict": "이미 있음(308182)"
+    },
+    {
+      "id": "kead-218442",
+      "title": "[경기서부지사] 군포문화재단 장애인 행정지원 6개월 계약직 채용",
+      "org": "군포문화재단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218442&menuId=MENU2201",
+      "end": "2026-12-27",
+      "source": "KEAD",
       "status": "pending",
-      "addedAt": "2026-12-21T05:35:04.147Z"
+      "addedAt": "2026-12-21T06:47:37.704Z",
+      "checkedOn": "2026-12-21",
+      "verdict": "확인 필요"
+    },
+    {
+      "id": "korea-402368",
+      "title": "2027년도 동물용의약품등 전문심사관(장애인 우선 구분) 채용 공고",
+      "org": "농림축산식품부 농림축산검역본부",
+      "start": "2026-12-15",
+      "end": "2026-12-31",
+      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=402368",
+      "source": "정책브리핑",
+      "status": "pending",
+      "addedAt": "2026-12-21T06:48:24.458Z",
+      "verdict": "읽기 실패(fetch failed)"
     }
-  ]
+  ],
+  "checkedAt": "2026-12-21T06:48:24.458Z",
+  "koreaAt": "2026-12-21T06:48:24.458Z"
 }

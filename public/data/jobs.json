@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-21 15:33",
+  "updatedAt": "2026-12-21 15:45",
   "items": [
     {
       "id": "gojobs-402093",
@@ -14,7 +14,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-21 15:32",
+      "copiedAt": "2026-12-21 15:44",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 21일(월) 18:00까지예요.",
@@ -52,7 +52,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-21 15:32",
+      "copiedAt": "2026-12-21 15:44",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 21일(월) 18:00까지 (마감 날은 18:00까지만 받아요)",
@@ -91,7 +91,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-21 15:32",
+      "copiedAt": "2026-12-21 15:44",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 21일(월) 18:00까지",
@@ -362,6 +362,20 @@
       }
     },
     {
+      "id": "gojobs-402183",
+      "title": "서울지방중대범죄수사청 2026년 제1회 공무직근로자(사무보조-장애) 제한경쟁채용 공고",
+      "org": "중대범죄수사청 서울지방중대범죄수사청",
+      "region": "",
+      "hires": null,
+      "start": "2026-12-15",
+      "end": "2026-12-22",
+      "url": "https://modupum.kr/gojobs/402183/",
+      "disabledOnly": true,
+      "orgType": "국가기관",
+      "source": "나라일터",
+      "copiedAt": "2026-12-21 15:44"
+    },
+    {
       "id": "gojobs-402027",
       "title": "[수원출입국·외국인청 ] 2026년 제6회 공무직근로자(사무보조원) 채용(장애인 제한경쟁) 공고",
       "org": "법무부 수원출입국.외국인청",
@@ -373,7 +387,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-21 15:32",
+      "copiedAt": "2026-12-21 15:44",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 22일(화) 18:00까지",
@@ -864,7 +878,7 @@
       "disabledOnly": true,
       "orgType": "교육청",
       "source": "나라일터",
-      "copiedAt": "2026-12-21 15:32",
+      "copiedAt": "2026-12-21 15:44",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 24일(목) 오전 9시 30분까지 받아요.",
@@ -902,7 +916,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-21 15:32",
+      "copiedAt": "2026-12-21 15:44",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 24일(목) 18:00까지예요.",
@@ -929,6 +943,20 @@
       }
     },
     {
+      "id": "gojobs-402102",
+      "title": "서울남대문경찰서 공무직 근로자(무기직, 환경미화) 장애인 특별전형 채용 공고",
+      "org": "경찰청 서울특별시경찰청 서울남대문경찰서",
+      "region": "",
+      "hires": null,
+      "start": "2026-12-14",
+      "end": "2026-12-24",
+      "url": "https://modupum.kr/gojobs/402102/",
+      "disabledOnly": true,
+      "orgType": "국가기관",
+      "source": "나라일터",
+      "copiedAt": "2026-12-21 15:44"
+    },
+    {
       "id": "gojobs-402050",
       "title": "서울특별시경찰청 청사관리계 무기계약직(환경미화)장애인 전형 채용 공고",
       "org": "경찰청 서울특별시경찰청",
@@ -940,7 +968,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-21 15:32",
+      "copiedAt": "2026-12-21 15:44",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 24일(목) 18:00까지 제출해야 해요.",
@@ -1331,7 +1359,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-21 15:32",
+      "copiedAt": "2026-12-21 15:44",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 27일(일) 18:00까지 받아요.",
@@ -1579,6 +1607,48 @@
       }
     },
     {
+      "id": "gojobs-402468",
+      "title": "서울강동경찰서 무기계약직 근로자(환경미화) 장애인 특별전형 채용 공고",
+      "org": "경찰청 서울특별시경찰청 서울강동경찰서",
+      "region": "",
+      "hires": null,
+      "start": "2026-12-18",
+      "end": "2026-12-28",
+      "url": "https://modupum.kr/gojobs/402468/",
+      "disabledOnly": true,
+      "orgType": "국가기관",
+      "source": "나라일터",
+      "copiedAt": "2026-12-21 15:44"
+    },
+    {
+      "id": "gojobs-402427",
+      "title": "은평경찰서 공무직 근로자[무기직‧환경미화분야] 장애인 특별전형 채용 공고",
+      "org": "경찰청 서울특별시경찰청 서울은평경찰서",
+      "region": "",
+      "hires": null,
+      "start": "2026-12-18",
+      "end": "2026-12-28",
+      "url": "https://modupum.kr/gojobs/402427/",
+      "disabledOnly": true,
+      "orgType": "국가기관",
+      "source": "나라일터",
+      "copiedAt": "2026-12-21 15:44"
+    },
+    {
+      "id": "gojobs-402203",
+      "title": "부산연제경찰서 무기계약직 채용 공고(장애인특별전형)",
+      "org": "경찰청 부산광역시경찰청 부산연제경찰서",
+      "region": "",
+      "hires": null,
+      "start": "2026-12-15",
+      "end": "2026-12-28",
+      "url": "https://modupum.kr/gojobs/402203/",
+      "disabledOnly": true,
+      "orgType": "국가기관",
+      "source": "나라일터",
+      "copiedAt": "2026-12-21 15:44"
+    },
+    {
       "id": "cleaneye-2026-B000021-000082",
       "title": "직원채용(기간제 업무보조 - 장애인제한경쟁)채용 공고",
       "org": "서산의료원",
@@ -1730,7 +1800,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-21 15:32",
+      "copiedAt": "2026-12-21 15:44",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 29일(화) 18:00까지 (등기우편 접수는 마감일 18:00 이전 도착분에 한해요)",
@@ -1885,7 +1955,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-21 15:32"
+      "copiedAt": "2026-12-21 15:44"
     },
     {
       "id": "cleaneye-2026-B000405-000011",
@@ -2153,7 +2223,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-21 15:32",
+      "copiedAt": "2026-12-21 15:44",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 6일까지 접수해요.",
@@ -2177,5 +2247,5 @@
       }
     }
   ],
-  "keadCheckedAt": "2026-12-21 15:33"
+  "keadCheckedAt": "2026-12-21 15:45"
 }
