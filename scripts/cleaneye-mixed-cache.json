@@ -662,6 +662,57 @@
    "end": "2026-12-28",
    "tries": 0,
    "checkedAt": "2026-12-21"
+  },
+  "cleaneye-2026-B000987-000011": {
+   "state": "no",
+   "end": "2026-12-31",
+   "tries": 0,
+   "checkedAt": "2026-12-21"
+  },
+  "cleaneye-2026-B000489-000004": {
+   "state": "no",
+   "end": "2026-12-31",
+   "tries": 0,
+   "checkedAt": "2026-12-21"
+  },
+  "cleaneye-2026-B000446-000043": {
+   "state": "no",
+   "end": "2026-12-28",
+   "tries": 0,
+   "checkedAt": "2026-12-21"
+  },
+  "cleaneye-2026-B000413-000039": {
+   "state": "no",
+   "end": "2027-01-08",
+   "tries": 0,
+   "checkedAt": "2026-12-21"
+  },
+  "cleaneye-2026-B000396-000015": {
+   "state": "noText",
+   "why": "첨부 없음",
+   "end": "2026-12-31",
+   "tries": 1,
+   "checkedAt": "2026-12-21"
+  },
+  "cleaneye-2026-B000300-000009": {
+   "state": "yes",
+   "evidence": "❍ 운영직 (장애인 제한경쟁채용 분야/ 기간제 근로자)",
+   "source": "첨부: 1. 채용공고문.hwp",
+   "end": "2027-01-04",
+   "tries": 0,
+   "checkedAt": "2026-12-21"
+  },
+  "cleaneye-2026-B000287-000002": {
+   "state": "no",
+   "end": "2026-12-29",
+   "tries": 0,
+   "checkedAt": "2026-12-21"
+  },
+  "cleaneye-2026-B000272-000018": {
+   "state": "no",
+   "end": "2026-12-31",
+   "tries": 0,
+   "checkedAt": "2026-12-21"
   }
  }
 }
