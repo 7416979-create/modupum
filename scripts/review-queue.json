@@ -244,7 +244,99 @@
       "addedAt": "2026-12-21T06:48:24.458Z",
       "verdict": "확인 필요",
       "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "jobaba-93316",
+      "title": "2027년 남양주시 장애인일자리사업 일반형참여자 추가 모집 공고",
+      "org": "남양주시청",
+      "start": "2026-12-16",
+      "end": "2026-12-21",
+      "url": "https://nyj.go.kr/www/selectBbsNttView.do?key=2497&bbsNo=67&nttNo=552885&pageUnit=10&pageIndex=1&searchCnd=all",
+      "source": "경기도 잡아바",
+      "status": "pending",
+      "addedAt": "2026-12-21T07:07:04.992Z",
+      "checkedOn": "2026-12-21",
+      "verdict": "확인 필요"
+    },
+    {
+      "id": "jobaba-93315",
+      "title": "2027년 남양주시 장애인일자리사업(복지일자리) 참여자 추가 모집 공고(남양주시북부장애인복지관)",
+      "org": "남양주시북부장애인복지관",
+      "start": "2026-12-16",
+      "end": "2026-12-22",
+      "url": "https://nyj.go.kr/www/selectBbsNttView.do?key=2497&bbsNo=67&nttNo=552883&pageUnit=10&pageIndex=2&searchCnd=all",
+      "source": "경기도 잡아바",
+      "status": "pending",
+      "addedAt": "2026-12-21T07:07:04.992Z",
+      "checkedOn": "2026-12-21",
+      "verdict": "확인 필요"
+    },
+    {
+      "id": "jobaba-92383",
+      "title": "2027년 장애인특화형일자리(장애인 편의시설 모니터링) 사업 참여자 모집",
+      "org": "(사)한국지체장애인협회 남양주시지회",
+      "start": "2026-12-07",
+      "end": "2026-12-21",
+      "url": "https://nyj.go.kr/www/selectBbsNttView.do?key=2497&bbsNo=67&nttNo=552564&pageUnit=10&pageIndex=1&searchCnd=all",
+      "source": "경기도 잡아바",
+      "status": "pending",
+      "addedAt": "2026-12-21T07:07:04.992Z",
+      "checkedOn": "2026-12-21",
+      "verdict": "확인 필요"
+    },
+    {
+      "id": "jobaba-92017",
+      "title": "2027년 장애인일자리사업 참여자 모집 공고",
+      "org": "(사)경기도시각장애인연합회 오산시지회",
+      "start": "2026-12-17",
+      "end": "2026-12-21",
+      "url": "https://www.osan.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=53434&mId=0302040000",
+      "source": "경기도 잡아바",
+      "status": "pending",
+      "addedAt": "2026-12-21T07:07:04.992Z",
+      "checkedOn": "2026-12-21",
+      "verdict": "확인 필요"
+    },
+    {
+      "id": "jobaba-93218",
+      "title": "계약직 단시간근로자-장애인(진단검사의학과) 채용 재공고",
+      "org": "국립중앙의료원",
+      "start": "2026-12-17",
+      "end": "2026-12-28",
+      "url": "https://nmc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275618",
+      "source": "경기도 잡아바",
+      "status": "pending",
+      "addedAt": "2026-12-21T07:07:04.992Z",
+      "checkedOn": "2026-12-21",
+      "verdict": "확인 필요"
+    },
+    {
+      "id": "jobaba-92808",
+      "title": "계약직 단시간 근로자-장애인(중앙응급의료센터) 채용 공고",
+      "org": "국립중앙의료원",
+      "start": "2026-12-14",
+      "end": "2026-12-29",
+      "url": "https://nmc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275321",
+      "source": "경기도 잡아바",
+      "status": "pending",
+      "addedAt": "2026-12-21T07:07:04.992Z",
+      "checkedOn": "2026-12-21",
+      "verdict": "확인 필요"
+    },
+    {
+      "id": "jobaba-93384",
+      "title": "2026-52(중증 장애인 청년인턴) 채용공고",
+      "org": "강원대학교병원",
+      "start": "2026-12-18",
+      "end": "2027-01-01",
+      "url": "https://knuh.fairyhr.com/announcement/detail/138",
+      "source": "경기도 잡아바",
+      "status": "pending",
+      "addedAt": "2026-12-21T07:07:04.992Z",
+      "checkedOn": "2026-12-21",
+      "verdict": "확인 필요"
     }
   ],
-  "checkedAt": "2026-12-21T06:59:15.748Z"
+  "checkedAt": "2026-12-21T07:07:04.992Z",
+  "koreaAt": "2026-12-21T07:07:04.992Z"
 }
