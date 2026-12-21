@@ -9,7 +9,7 @@ import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { HOME, extractJob } from './autosum-extract.mjs'
-import { askHaiku, isQuotaError } from './autosum-ai.mjs'
+import { askHaiku, isQuotaError, isTransientModelError } from './autosum-ai.mjs'
 import { needsSummary, verifyEasy, applyResults, updateReview, buildPending, MAX_ATTEMPTS, isAuthError } from './autosum-lib.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -76,8 +76,8 @@ try {
       } else {
         let ai = await askHaiku(job, ex.text, path.join(wd, 'ai'))
         if (ai.error) {
-          // 분당 한도는 1분쯤 지나면 풀린다. 바로 다시 부르면 또 막히므로 기다렸다가 한 번 더 시도한다(하루 한도면 여전히 실패로 남는다).
-          if (isQuotaError(ai.error)) await new Promise((r) => setTimeout(r, 65000))
+          // 분당 한도와 서버 과부하(503)는 1분쯤 지나면 풀리곤 한다. 바로 다시 부르면 또 막히므로 기다렸다가 한 번 더 시도한다(하루 한도면 여전히 실패로 남는다).
+          if (isQuotaError(ai.error) || isTransientModelError(ai.error)) await new Promise((r) => setTimeout(r, 65000))
           ai = await askHaiku(job, ex.text, path.join(wd, 'ai'))
         }
         if (isAuthError(ai.error)) { authFail = true; console.log(`AI 인증 확인 필요: ${ai.error}`); break }
@@ -166,7 +166,7 @@ try {
       } catch (e) {
         console.log(`푸시 거절(${round}회): 최신으로 맞춰 다시 시도`)
         git('reset', '--soft', 'HEAD~1')
-        git('checkout', '--', 'public/data/jobs.json', 'scripts/pending.json', 'logs')
+        git('checkout', 'HEAD', '--', 'public/data/jobs.json', 'scripts/pending.json', 'logs')
         git('pull', '--rebase', '--autostash', 'origin', 'main')
         if (round === 4) throw new Error('푸시 4번 실패')
       }
