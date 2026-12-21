@@ -103,6 +103,11 @@ export async function askGeminiWithFailover(userPrompt, keys, fetchImpl = fetch,
         idx = nextIdx
         continue
       }
+      // 모든 키가 한도에 걸려도 보조 모델은 한도가 따로라 한 번 더 해 본다(12-21).
+      if (isQuotaError(res.error) && curModel !== models[models.length - 1]) {
+        console.error(`[MODEL_FALLBACK] ${curModel} 모든 키 할당량 초과 -> ${models[models.length - 1]} 모델로 전환 재시도`)
+        break
+      }
       if (isTransientModelError(res.error) && curModel !== models[models.length - 1]) {
         console.error(`[MODEL_FALLBACK] ${curModel} 일시 과부하(503) -> ${models[models.length - 1]} 모델로 전환 재시도`)
         break

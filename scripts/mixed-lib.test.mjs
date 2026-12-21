@@ -139,3 +139,10 @@ test('장애인 전용 주차구역·화장실 등 시설 문구는 채용 근�
   assert.ok(findDedicated('모집분야: 주차매표(장애인 제한경쟁) 1명'))
   assert.ok(findDedicated('채용분야: 장애인 전용 채용 1명'))
 })
+
+test('지원서의 장애사항 칸 안내(장애인에 한함)는 장애인 전용 근거가 아니다', () => {
+  assert.equal(findDedicated('| - 장애사항 : 장애인에 한함'), null)
+  assert.equal(findDedicated('장애유형(장애인에 한함)'), null)
+  assert.ok(findDedicated('응시자격 : 장애인에 한함'))
+  assert.ok(findDedicated('사무보조 1명 (장애인에 한하여 지원 가능)'))
+})

@@ -9,7 +9,7 @@ import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { HOME, extractJob } from './autosum-extract.mjs'
-import { askHaiku } from './autosum-ai.mjs'
+import { askHaiku, isQuotaError } from './autosum-ai.mjs'
 import { needsSummary, verifyEasy, applyResults, updateReview, buildPending, MAX_ATTEMPTS, isAuthError } from './autosum-lib.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -75,17 +75,21 @@ try {
         o.reasons.push(`원문 글자 부족(${ex.text.replace(/\s/g, '').length}자). ${ex.warnings.join(' / ')}`.trim())
       } else {
         let ai = await askHaiku(job, ex.text, path.join(wd, 'ai'))
-        if (ai.error) ai = await askHaiku(job, ex.text, path.join(wd, 'ai')) // 한 번 더 시도
+        if (ai.error) {
+          // 분당 한도는 1분쯤 지나면 풀린다. 바로 다시 부르면 또 막히므로 기다렸다가 한 번 더 시도한다(하루 한도면 여전히 실패로 남는다).
+          if (isQuotaError(ai.error)) await new Promise((r) => setTimeout(r, 65000))
+          ai = await askHaiku(job, ex.text, path.join(wd, 'ai'))
+        }
         if (isAuthError(ai.error)) { authFail = true; console.log(`AI 인증 확인 필요: ${ai.error}`); break }
         if (ai.error) o.reasons.push(`요약 생성 실패: ${ai.error}`)
         else {
           await writeFile(path.join(wd, 'ai.json'), JSON.stringify(ai.json, null, 2))
           let v = verifyEasy(ai.json.easy, ai.json.evidence, ex.text, job)
-          if (!v.ok) {
-            // 검사에서 걸린 이유를 알려 주고 한 번만 고쳐 쓰게 한다(통과 기준은 그대로).
+          for (let fixRound = 1; !v.ok && fixRound <= 2; fixRound += 1) {
+            // 검사에서 걸린 이유를 알려 주고 최대 두 번 고쳐 쓰게 한다(통과 기준은 그대로).
             const ai2 = await askHaiku(job, ex.text, path.join(wd, 'ai'), v.reasons.slice(0, 8).join(String.fromCharCode(10)), ai.json)
-            if (ai2.error) console.log(`[${job.id}] 재시도 호출 실패: ${ai2.error}`)
-            if (!ai2.error) {
+            if (ai2.error) { console.log(`[${job.id}] 재시도 호출 실패: ${ai2.error}`); break }
+            {
               const v2 = verifyEasy(ai2.json.easy, ai2.json.evidence, ex.text, job)
               await writeFile(path.join(wd, 'ai2.json'), JSON.stringify(ai2.json, null, 2))
               if (v2.ok || v2.reasons.length < v.reasons.length) { ai = ai2; v = v2 }

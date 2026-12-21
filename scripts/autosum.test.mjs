@@ -357,3 +357,17 @@ test('Gemini 503 일시 과부하 시 보조 모델(gemini-3.5-flash-lite)로 �
   assert.equal(r.model, 'gemini-3.5-flash-lite')
   assert.ok(triedUrls.some((u) => u.includes('gemini-3.5-flash-lite')))
 })
+
+test('모든 키가 할당량을 넘으면 보조 모델로 넘어간다', async () => {
+  const f = async (url) => url.includes('flash-lite')
+    ? { ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: '{"a":1}' }] } }] }) }
+    : { ok: false, status: 429, text: async () => 'RESOURCE_EXHAUSTED' }
+  const r = await askGeminiWithFailover('테스트', [{ label: 'A', key: '1' }, { label: 'B', key: '2' }], f, 'gemini-3.5-flash')
+  assert.equal(r.model, 'gemini-3.5-flash-lite')
+})
+
+test('스크립트에만 있는 첨부(AddUploadedFile)도 찾고 다른 사이트 주소는 버린다', () => {
+  const h = "AddUploadedFile('1', '공고문.hwp', '/upload/a.hwp', '1'); AddUploadedFile('2', 'x.hwp', 'https://evil.example/x.hwp', '1')"
+  const l = attachmentLinks(h, 'https://www.pen.go.kr/main')
+  assert.deepEqual(l.map((x) => x.url), ['https://www.pen.go.kr/upload/a.hwp'])
+})

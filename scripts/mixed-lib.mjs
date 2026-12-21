@@ -20,6 +20,9 @@ const DEDICATED = [
 // 근거 주변에 이런 말이 있으면 전용이 아니라고 보고 버린다.
 const NEGATIVE = ['비장애인', '동점', '우대','가점', '가산', '결격', '고용촉진', '직업재활', '장애인복지법', '「', '」', '『', '』', '의무고용', '해당없음', '제한없', '구분없', '불문', '미해당', '미적용', '적용안', '제외', '%']
 
+// 지원서·동의서의 '장애사항 : 장애인에 한함'은 장애인만 그 칸을 적으라는 안내다. 채용 대상 제한이 아니므로 버린다(12-21 강릉·목포·진안의료원 6건 오분류).
+const FORM_FIELD = /장애(인)?(사항|여부|유형|정도|등급|종류|내용)(은|는|란)?[-()\[\]]*$/
+
 const WINDOW = 16
 
 // 글 전체에서 근거가 되는 줄을 찾는다. 반환: { evidence } 또는 null
@@ -34,6 +37,7 @@ export const findDedicated = (text) => {
       for (const m of sq.matchAll(g)) {
         const around = sq.slice(Math.max(0, m.index - WINDOW), m.index + m[0].length + WINDOW)
         if (NEGATIVE.some((w) => around.includes(w))) continue
+        if (/^장애인(에한|만)/.test(m[0]) && FORM_FIELD.test(sq.slice(0, m.index))) continue
         return { evidence: line.length > 140 ? `${line.slice(0, 140)}…` : line }
       }
     }

@@ -64,6 +64,16 @@ export const attachmentLinks = (html, base) => {
     seen.add(abs)
     out.push({ url: abs, label })
   }
+  // 부산교육청 등: 첨부가 링크가 아니라 RAONKUPLOAD.AddUploadedFile('번호','파일명','경로',...) 스크립트에만 있다(12-21 해운대도서관).
+  for (const m of html.matchAll(/AddUploadedFile\(\s*'[^']*'\s*,\s*'([^']+)'\s*,\s*'([^']+)'/g)) {
+    const label = decode(m[1]).trim()
+    if (!/\.(pdf|hwpx?|docx?|zip)$/i.test(label)) continue
+    let abs
+    try { abs = new URL(decode(m[2]).trim(), base).toString() } catch { continue }
+    if (!/^https?:/.test(abs) || new URL(abs).host !== new URL(base).host || seen.has(abs)) continue
+    seen.add(abs)
+    out.push({ url: abs, label })
+  }
   return out.slice(0, MAX_FILES)
 }
 
