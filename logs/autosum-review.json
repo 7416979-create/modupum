@@ -5,23 +5,10 @@
     "org": "경북IT융합산업기술원",
     "end": "2027-01-04",
     "url": "https://modupum.kr/cleaneye-copy/cleaneye-2026-B000300-000009/",
-    "attempts": 2,
+    "attempts": 3,
     "last": "2026-12-21",
     "reasons": [
-      "근거가 원문에 없음: 접수 \"1차 서류전형\n2차 면접전형\"",
       "병행 공고: 몇명 숫자가 장애인 모집분야와 함께 나온 근거 문장이 없음(분야 표기와 인원이 다른 줄이면 \"...\" 로 이어서 한 근거로 복사)"
-    ]
-  },
-  {
-    "id": "gojobs-402616",
-    "title": "법무부 법무과 공무직 근로자 제1차(장애인 제한경쟁) 채용 공고",
-    "org": "법무부",
-    "end": "2026-12-30",
-    "url": "https://modupum.kr/gojobs/402616/",
-    "attempts": 1,
-    "last": "2026-12-21",
-    "reasons": [
-      "요약 생성 실패: Gemini API HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
     ]
   }
 ]
