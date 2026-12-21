@@ -12,7 +12,7 @@ try {
   let okSources = 0
   for (const src of SOURCES) {
     try {
-      const res = await fetch(src.rss, { headers: { 'User-Agent': 'modupum-bot (+https://modupum.kr)' }, signal: AbortSignal.timeout(30000) })
+      const res = await fetch(typeof src.rss === 'function' ? src.rss() : src.rss, { headers: { 'User-Agent': 'modupum-bot (+https://modupum.kr)' }, signal: AbortSignal.timeout(30000) })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       const text = await res.text()
       const got = src.parse ? src.parse(text, src) : parseRss(text, src)
@@ -29,7 +29,9 @@ try {
   if (items.length < prevItems.length) throw new Error(`건수 감소(${prevItems.length} → ${items.length})`)
   const errors = validateNews(items)
   if (errors.length) throw new Error(errors.join('; '))
-  const added = items.length - prevItems.length
+  // 상한(200건)에 차면 전체 건수는 늘지 않으므로 새 id 로 센다(12-18부터 새 소식이 저장되지 않던 원인).
+  const prevIds = new Set(prevItems.map((n) => n.id))
+  const added = items.filter((n) => !prevIds.has(n.id)).length
   if (added > 0) {
     const kst = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10)
     await writeFile(url, `${JSON.stringify({ sample: false, updatedAt: kst, items }, null, 2)}\n`)

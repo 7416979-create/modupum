@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { judgeText, judgeAll, alreadyOnSite, isKoreaCandidate, parseKorea, siteTitle, needsAlert } from './queue-check-lib.mjs'
+import { isJobabaCandidate, parseJobaba, judgeText, judgeAll, alreadyOnSite, isKoreaCandidate, parseKorea, siteTitle, needsAlert } from './queue-check-lib.mjs'
 
 test('서울대: 기관 원문의 지원자격에서 장애인 요건을 찾는다(12-21 누락)', () => {
   const r = judgeText('2. 지원자격 ○ 「장애인 고용촉진 및 직업재활법」 제2조 제1항에 따른 장애인에 해당하는 자 ※ 우대사항: 연건캠퍼스는 발달장애인(중증) 우대.')
@@ -53,4 +53,13 @@ test('종로문화재단: 같은 재단의 다른 분야 공고를 같은 공고
   const jobs = [{ id: 'kead-218256', org: '종로문화재단', title: '환경미화 채용', end: '2026-12-24', source: 'KEAD' }]
   assert.equal(alreadyOnSite({ id: 'kead-218254', org: '한국장애인고용공단', title: '종로문화재단 문화예술행정 1명 채용', end: '2026-12-24', source: 'KEAD' }, jobs), null)
   assert.equal(judgeText('3. 응시자격 ⦁ 학력, 전공, 성별 제한없음 ⦁ 「장애인고용촉진 및 직업재활법 시행령」 제3조(장애인의 기준)에 해당인 장애인인 자').state, 'yes')
+})
+test('잡아바: 채용 대상만 고르고, 나라일터에 있는 같은 공고와 다른 기관 공고를 구분한다', () => {
+  for (const t of ['계약직 단시간근로자-장애인(진단검사의학과) 채용 재공고', '2026-52(중증 장애인 청년인턴) 채용공고', '2027년 장애인일자리사업 참여자 모집 공고', '병원보조원(장애인, 비정규직) 신규채용']) assert.equal(isJobabaCandidate(t), true, t)
+  for (const t of ['구리시장애인체육회 일반사무직(과장) 채용공고', '2027년 장애인일자리사업(직무지도원) 모집 공고', '하남장애인자립생활센터 직원 채용 공고']) assert.equal(isJobabaCandidate(t), false, t)
+  const [r] = parseJobaba({ PUBLIC_JOB_LIST: [{ seq: '1', title: '[수원시] 수원서광학교 간호조무사 채용', instNm: '경기도교육청', endDt: '2026-12-24', dtlUrl: 'https://www.gojobs.go.kr/apmView.do?empmnsn=402488&flag=U' }] })
+  assert.equal(r.title, '수원서광학교 간호조무사 채용')
+  assert.equal(alreadyOnSite(r, [{ id: 'gojobs-402488', org: 'x', title: 'y', end: '2026-12-24' }])?.id, 'gojobs-402488')
+  const site = [{ id: '1', org: '국립중앙의료원', title: '간호사 정규직 채용 공고', end: '2026-12-28' }]
+  assert.equal(alreadyOnSite({ id: 'jobaba-2', org: '국립중앙의료원', title: '계약직 단시간근로자-장애인(진단검사의학과) 채용 재공고', end: '2026-12-28', source: '경기도 잡아바' }, site), null)
 })

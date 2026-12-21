@@ -43,14 +43,26 @@ export const judgeAll = (texts) => {
   return r.find((x) => x.state === 'yes') ?? r.find((x) => x.state === 'no') ?? { state: 'unsure' }
 }
 
+// 제목이 얼마나 비슷한지(두 글자 묶음 겹침, 0~1)
+const similar = (a, b) => {
+  const g = (s) => new Set([...normTitle(s)].slice(0, -1).map((c, i, l) => c + (l[i + 1] ?? normTitle(s).at(-1))))
+  const x = g(a)
+  const y = g(b)
+  return x.size && y.size ? (2 * [...x].filter((v) => y.has(v)).length) / (x.size + y.size) : 0
+}
+
 // 이미 사이트에 있는 공고인지. 대기열의 기관명은 공단으로 적힌 경우가 많아 제목에 든 기관 이름으로도 본다.
 export const alreadyOnSite = (q, jobs) =>
   jobs.find((j) => {
     if (j.id === q.id) return true
+    const sn = /gojobs\.go\.kr\/.*empmnsn=(\d+)/.exec(q.url ?? '')?.[1]
+    if (sn && j.id === `gojobs-${sn}`) return true
     if (j.end !== q.end) return false
     if (normTitle(j.title) === normTitle(q.title) && normTitle(q.title).length >= 12) return true
     const jo = normOrg(String(j.org ?? '').replace(/재단법인|사단법인|\(재\)|\(사\)/g, ''))
     if (jo.length < 3) return false
+    // 같은 기관이 같은 날 마감하는 다른 공고를 내기도 하므로 제목도 비슷해야 한다.
+    if (normOrg(q.org) === jo && q.source !== 'KEAD') return similar(j.title, q.title) >= 0.6
     if (normOrg(q.org) === jo) return j.source !== q.source || normTitle(j.title) === normTitle(q.title)
     // 공단 글끼리는 글마다 다른 공고다(종로문화재단 두 분야 사례). 다른 출처와만 비교한다.
     return q.source === 'KEAD' && j.source !== 'KEAD' && jo.length >= 4 && normOrg(q.title).includes(jo)
@@ -88,3 +100,16 @@ export const needsAlert = (q, now = Date.now()) => {
   if (q.status !== 'pending' && q.status !== 'needs-haiku') return false
   return now - Date.parse(q.addedAt) >= 2 * 86400000 || Date.parse(`${q.end}T23:59:59+09:00`) - now <= 5 * 86400000
 }
+
+// 경기도 잡아바 공공채용('장애' 검색). 장애인 채용관은 대부분 민간이라 쓰지 않는다. 상시(2999년) 공고는 뺀다.
+export const JOBABA = 'https://job.gg.go.kr'
+export const isJobabaCandidate = (title) =>
+  !NOT_OPEN.test(title) && !/직무지도원|전담인력/.test(title) &&
+  (isKoreaCandidate(title) || /장애인\s*(복지|특화형?|맞춤형)?\s*일자리/.test(title) || /[-(（[]\s*(중증|경증)?\s*장애인?\s*([),(（）\]]|제한|전형)/.test(title) || /중증\s*장애인/.test(title))
+
+export const parseJobaba = (json) =>
+  (json?.PUBLIC_JOB_LIST ?? []).flatMap((x) => {
+    const url = String(x.dtlUrl ?? '')
+    if (!x.seq || !x.title || !/^\d{4}-\d{2}-\d{2}$/.test(x.endDt ?? '') || !/^https?:\/\//.test(url)) return []
+    return [{ id: `jobaba-${x.seq}`, title: flat(String(x.title).normalize('NFKC').replace(/^\[[가-힣]+[시군]\]\s*/, '')), org: flat(x.instNm), start: x.bgnDt ?? '', end: x.endDt, url, source: '경기도 잡아바' }]
+  })

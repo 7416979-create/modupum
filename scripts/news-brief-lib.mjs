@@ -7,7 +7,7 @@
 export const NEWS_CATEGORIES = ['의료·재활', '돌봄·활동지원', '주거·청약', '일자리·고용', '수당·생활지원', '정책·권익']
 export const RELEVANCE_VALUES = ['핵심생활', '정책동향', '참고소식', '제외']
 export const KOGL4_PREFIXES = ['seoul-welfare-', 'koddi-press-']
-export const KOGL1_CANDIDATE_PREFIXES = ['mohw-', 'moel-', 'gg-bodo-']
+export const KOGL1_CANDIDATE_PREFIXES = ['mohw-', 'moel-', 'gg-bodo-', 'korea-']
 
 export const isKogl4Source = (item) => KOGL4_PREFIXES.some((p) => String(item?.id || '').startsWith(p))
 export const isKogl1Candidate = (item) => !isKogl4Source(item) && KOGL1_CANDIDATE_PREFIXES.some((p) => String(item?.id || '').startsWith(p))
@@ -79,6 +79,10 @@ export const extractArticleBody = (url, html) => {
       const start = raw.search(/class="[^"]*postbody[^"]*"/i)
       if (start >= 0) slice = raw.slice(start, start + 30000)
     }
+  } else if (u.includes('www.korea.kr')) {
+    const start = raw.search(/<div class="view_cont"/i)
+    const end = raw.indexOf('공공누리', start > 0 ? start : 0)
+    if (start >= 0) slice = raw.slice(start, end > start ? end : start + 30000).replace(/<[^>]*$/, '')
   }
   return htmlToText(slice)
 }

@@ -1,7 +1,95 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-21",
   "items": [
+    {
+      "id": "mohw-1493094",
+      "title": "발달장애인 지원 10년의 여정, 함께 만든 권리가 보통의 삶 향한 변화로",
+      "summary": "보건복지부(장관 정은경)와 한국장애인개발원(원장 김정열)은 12월 21일(월) 아르떼서울(서울특별시 양천구 소재)에서 「2026년 발달장애인 지원사업 10주년 성과 공유회(이하 '성과 공유회')」와 정책 세미나를 개최하였다.",
+      "source": "보건복지부 보도자료",
+      "date": "2026-12-21",
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493094"
+    },
+    {
+      "id": "koddi-press-7431245",
+      "title": "한국장애인개발원, ‘인공지능 윤리 확인 마크’ 획득",
+      "summary": "한국장애인개발원, ‘인공지능 윤리 확인 마크’ 획득",
+      "source": "한국장애인개발원 보도자료",
+      "date": "2026-12-21",
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431245&brdType=PRESS"
+    },
+    {
+      "id": "koddi-press-7431243",
+      "title": "눈에 가려진 점자블록…대설·한파 때 장애인 이동은?",
+      "summary": "눈에 가려진 점자블록…대설·한파 때 장애인 이동은?",
+      "source": "한국장애인개발원 보도자료",
+      "date": "2026-12-21",
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431243&brdType=PRESS"
+    },
+    {
+      "id": "koddi-press-7431241",
+      "title": "한국장애인개발원, 제5회 대한민국 환경·사회·투명(ESG) 경영대상, ‘조직위원장상’ 수상",
+      "summary": "한국장애인개발원, 제5회 대한민국 환경·사회·투명(ESG) 경영대상, ‘조직위원장상’ 수상",
+      "source": "한국장애인개발원 보도자료",
+      "date": "2026-12-21",
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431241&brdType=PRESS"
+    },
+    {
+      "id": "koddi-press-7431239",
+      "title": "개발원 충북센터, 발달장애 자녀의 성인기 전환 돕는 부모교육 마무리",
+      "summary": "개발원 충북센터, 발달장애 자녀의 성인기 전환 돕는 부모교육 마무리",
+      "source": "한국장애인개발원 보도자료",
+      "date": "2026-12-21",
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431239&brdType=PRESS"
+    },
+    {
+      "id": "koddi-press-7431235",
+      "title": "개발원 경북센터-포항시장애인종합복지관, 영유아·아동 및 가족 지원을 위해 맞손",
+      "summary": "개발원 경북센터-포항시장애인종합복지관, 영유아·아동 및 가족 지원을 위해 맞손",
+      "source": "한국장애인개발원 보도자료",
+      "date": "2026-12-21",
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431235&brdType=PRESS"
+    },
+    {
+      "id": "koddi-press-7431233",
+      "title": "개발원 세종센터, 최중증 발달장애인 통합돌봄서비스 이용 안내서 발간",
+      "summary": "개발원 세종센터, 최중증 발달장애인 통합돌봄서비스 이용 안내서 발간",
+      "source": "한국장애인개발원 보도자료",
+      "date": "2026-12-21",
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431233&brdType=PRESS"
+    },
+    {
+      "id": "koddi-press-7431231",
+      "title": "한국장애인개발원, 21일 발달장애인 지원 10주년 정책 세미나 개최",
+      "summary": "한국장애인개발원, 21일 발달장애인 지원 10주년 정책 세미나 개최",
+      "source": "한국장애인개발원 보도자료",
+      "date": "2026-12-21",
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431231&brdType=PRESS"
+    },
+    {
+      "id": "koddi-press-7431229",
+      "title": "영유아부터 성인까지…경북 장애아동·발달장애인지원센터 개소",
+      "summary": "영유아부터 성인까지…경북 장애아동·발달장애인지원센터 개소",
+      "source": "한국장애인개발원 보도자료",
+      "date": "2026-12-21",
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431229&brdType=PRESS"
+    },
+    {
+      "id": "korea-news-148978400",
+      "title": "'병원 가지 않고 집에서'…비대면진료 24일부터 본격 시행",
+      "summary": "'병원 가지 않고 집에서'…비대면진료 24일부터 본격 시행",
+      "source": "정책브리핑 기사(보건복지부)",
+      "date": "2026-12-21",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978400"
+    },
+    {
+      "id": "korea-press-156794643",
+      "title": "농촌돌봄의 오늘을 나누고, 내일을 잇다",
+      "summary": "농촌돌봄의 오늘을 나누고, 내일을 잇다",
+      "source": "정책브리핑 보도자료(농림축산식품부)",
+      "date": "2026-12-20",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794643"
+    },
     {
       "id": "moel-notice-20261200918",
       "title": "2026년 장애인 고용의무 불이행 기관·기업 명단공표",
@@ -14,6 +102,46 @@
       "relevance": "참고소식",
       "subTag": "기관소식",
       "briefCheckedAt": "2026-12-18"
+    },
+    {
+      "id": "mohw-1493003",
+      "title": "“청년의 목소리, 정책으로 잇는다” 제4차 청년 장애인정책 포럼 개최",
+      "summary": "보건복지부(장관 정은경)와 한국장애인개발원(원장 김정열)은 12월 18일(금) 서울시 마포구 소재 청년문화공간 JU에서 제4차 청년 장애인정책 포럼‘이음’을 개최했다고 밝혔다.",
+      "source": "보건복지부 보도자료",
+      "date": "2026-12-18",
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493003"
+    },
+    {
+      "id": "mohw-1493000",
+      "title": "조기발견부터 돌봄까지, 2026년 장애아동·가족 지원 사업 성과 공유",
+      "summary": "보건복지부(장관 정은경)와 한국장애인개발원(원장 김정열)은 12월 18일(금)에 「2026년 장애아동가족 지원사업 성과공유회」를 개최하여, 올 한 해 추진한 장애아가족 양육지원 사업과 장애아동·발달장애인지원센터 사업의 성과를 돌아보고, 2027년 사…",
+      "source": "보건복지부 보도자료",
+      "date": "2026-12-18",
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493000"
+    },
+    {
+      "id": "korea-news-148978305",
+      "title": "경북·경남·울산 산불 피해 의료비 지원 확대…비급여·간병비까지",
+      "summary": "경북·경남·울산 산불 피해 의료비 지원 확대…비급여·간병비까지",
+      "source": "정책브리핑 기사(행정안전부)",
+      "date": "2026-12-18",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978305"
+    },
+    {
+      "id": "korea-press-156794443",
+      "title": "경북·경남·울산 산불 피해 중증화상 등 피해자 의료비 우선 지원",
+      "summary": "경북·경남·울산 산불 피해 중증화상 등 피해자 의료비 우선 지원",
+      "source": "정책브리핑 보도자료(행정안전부)",
+      "date": "2026-12-18",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794443"
+    },
+    {
+      "id": "korea-press-156794405",
+      "title": "장애인 고용의무 불이행 사업체 267개소 명단 공표",
+      "summary": "장애인 고용의무 불이행 사업체 267개소 명단 공표",
+      "source": "정책브리핑 보도자료(고용노동부)",
+      "date": "2026-12-18",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794405"
     },
     {
       "id": "seoul-welfare-585301",
@@ -146,6 +274,14 @@
       "briefVerified": true
     },
     {
+      "id": "korea-news-148978228",
+      "title": "이달 21일부터 모바일 장애인 등록증으로 하이패스 통행료 감면",
+      "summary": "이달 21일부터 모바일 장애인 등록증으로 하이패스 통행료 감면",
+      "source": "정책브리핑 기사(보건복지부)",
+      "date": "2026-12-17",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978228"
+    },
+    {
       "id": "seoul-welfare-585250",
       "title": "(일정변경)(#동대문구)'장안 솔렌시아 아파트' 서울시 장애인 특별공급 기관추천 일정 2차 변경 안내",
       "summary": "(일정변경)(#동대문구)'장안 솔렌시아 아파트' 서울시 장애인 특별공급 기관추천 일정 2차 변경 안내",
@@ -235,6 +371,14 @@
         "when": "지난 16일 오산시 센터가 문을 열면서 경기도 31개 시군 전역에서 주거복지센터를 운영하고 있어요."
       },
       "briefVerified": true
+    },
+    {
+      "id": "korea-news-148978155",
+      "title": "내년 의료급여 식대, 건강보험 수준 지원…13.7% 인상",
+      "summary": "내년 의료급여 식대, 건강보험 수준 지원…13.7% 인상",
+      "source": "정책브리핑 기사(보건복지부)",
+      "date": "2026-12-16",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978155"
     },
     {
       "id": "mohw-notice-1492924",
@@ -473,6 +617,14 @@
       "briefCheckedAt": "2026-12-10"
     },
     {
+      "id": "korea-news-148977678",
+      "title": "의료비 지원 희귀질환 1489개로 확대…부양의무자 기준 단계적 폐지",
+      "summary": "의료비 지원 희귀질환 1489개로 확대…부양의무자 기준 단계적 폐지",
+      "source": "정책브리핑 기사(질병관리청)",
+      "date": "2026-12-10",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977678"
+    },
+    {
       "id": "mohw-1492844",
       "title": "어린이재활의료기관 전국 66개소로 확대, 전문재활치료 접근성 높인다",
       "summary": "보건복지부(장관 정은경)는 제3기(2027년 1월~2029년 12월) 어린이 재활의료기관 시범사업 기관을 54개소 지정했다고 밝혔다.",
@@ -652,6 +804,14 @@
       "relevance": "참고소식",
       "subTag": "특공 명단발표",
       "briefCheckedAt": "2026-12-08"
+    },
+    {
+      "id": "korea-news-148977274",
+      "title": "내년 복지예산 153조 원 규모…출산·양육 부담↓ 취약계층 지원 확대",
+      "summary": "내년 복지예산 153조 원 규모…출산·양육 부담↓ 취약계층 지원 확대",
+      "source": "정책브리핑 기사(보건복지부)",
+      "date": "2026-12-04",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977274"
     },
     {
       "id": "mohw-1492779",
@@ -2506,356 +2666,6 @@
         "when": "전국 10개 시군구에서 먼저 시작하며, 거주지 행정복지센터나 복지위기알림앱 등을 통해 신청할 수 있어요."
       },
       "briefVerified": true
-    },
-    {
-      "id": "mohw-1492361",
-      "title": "2027년 장애인일자리 사업 참여 가능 인원 2,600명 늘어 3만 8천 명으로 확대",
-      "summary": "보건복지부(장관 정은경)와 한국장애인개발원(원장 김정열)은 10월 29일(목) 오후 2시 서울 용산구 소재 피스앤파크컨벤션에서 ‘2027년 장애인일자리 사업설명회’를 개최해 차년도 사업 규모 확대 및 신규 직무 도입 등 주요 변경 사항을 사전 안내하…",
-      "source": "보건복지부 보도자료",
-      "date": "2026-10-29",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492361",
-      "license": "KOGL_1_VERIFIED",
-      "category": "일자리·고용",
-      "relevance": "핵심생활",
-      "briefCheckedAt": "2026-12-08",
-      "brief": {
-        "easyTitle": "2027년 장애인일자리 2,600명 늘어 3만 8천 명 모집해요",
-        "who": "취업에 어려움을 겪고 있는 18세 이상 미취업 등록장애인이 참여할 수 있어요.",
-        "what": "2027년 장애인일자리 지원규모가 2,600명 늘어난 3만 8,446명으로 확대되고, 장애인 편의시설 모니터링 등 맞춤형 직무도 새로 생겨요.",
-        "when": "참여자 모집은 올해 11월부터 12월까지 지방정부별로 진행돼요. 구체적인 일정과 신청 방법은 거주지 시·군·구청에 문의하면 돼요."
-      },
-      "briefVerified": true
-    },
-    {
-      "id": "mohw-1492358",
-      "title": "장애인 건강 수준과 격차, 건강지표로 본다 「2026년 장애인 건강보건통계 콘퍼런스」 개최",
-      "summary": "장애인 건강 수준과 격차, 건강지표로 본다 「2026년 장애인 건강보건통계 콘퍼런스」 개최",
-      "source": "보건복지부 보도자료",
-      "date": "2026-10-29",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492358",
-      "license": "KOGL_1_VERIFIED",
-      "category": "의료·재활",
-      "relevance": "정책동향",
-      "briefCheckedAt": "2026-12-08",
-      "excludeReason": "장애인 건강보건통계 주요 결과를 공유하고 활용 방안을 논의하는 콘퍼런스 개최 소식으로 개인이 당장 신청하는 지원 사업은 아니에요.",
-      "brief": {
-        "easyTitle": "2026년 장애인 건강보건통계 콘퍼런스 개최",
-        "who": "원문에 별도 이용 대상이 안 나와 있어요.",
-        "what": "국립재활원에서 장애인 건강보건통계 주요 결과를 공유하고 건강지표 활용 방안을 논의하는 콘퍼런스를 개최했어요. 상세 통계 자료는 국립재활원 누리집과 국가통계포털에서 누구나 열람할 수 있어요.",
-        "when": "콘퍼런스는 10월 29일 목요일 오후 1시 30분에 국립재활원 나래관 3층 중강당에서 개최되었어요."
-      },
-      "briefVerified": true
-    },
-    {
-      "id": "mohw-1492352",
-      "title": "신청주의에서 ‘선제지원 복지’로 전환한다 복지급여 4개법 하위법령 정비",
-      "summary": "보건복지부(정은경)는 ‘선제지원 복지’ 체계 구축을 위해 사회보장급여법 등 4개 법률*의 시행령과 시행규칙 개정안을 10월 30일(금)부터 12월 9일(수)까지 입법 예고한다고 밝혔다.",
-      "source": "보건복지부 보도자료",
-      "date": "2026-10-29",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492352",
-      "license": "KOGL_1_VERIFIED",
-      "category": "수당·생활지원",
-      "relevance": "핵심생활",
-      "briefCheckedAt": "2026-12-08",
-      "brief": {
-        "easyTitle": "장애인연금과 복지급여, 신청 안 해도 먼저 지원해요",
-        "who": "생계·의료급여 수급자와 장애의 정도가 심한 장애인 등이 해당돼요.",
-        "what": "생계·의료급여 수급자의 장애인연금 신청 간주 제도를 도입해 서류 제출을 간소화하고, 위기 시 공무원이 동의 없이도 복지급여를 직권 신청할 수 있게 지원을 확대해요.",
-        "when": "신청주의 개선 관련 법률은 2027년 1월 21일부터 시행될 예정이며, 하위법령 개정안은 10월 30일부터 12월 9일까지 입법예고돼요."
-      },
-      "briefVerified": true
-    },
-    {
-      "id": "moel-notice-20261000987",
-      "title": "2026년 장애인고용 우수사업주 선정 공고",
-      "summary": "2026년 장애인고용 우수사업주 선정 공고",
-      "source": "고용노동부 공지",
-      "date": "2026-10-29",
-      "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261000987",
-      "license": "KOGL_UNVERIFIED_LINK_ONLY",
-      "category": "일자리·고용",
-      "relevance": "참고소식",
-      "subTag": "기관소식",
-      "briefCheckedAt": "2026-12-08"
-    },
-    {
-      "id": "mohw-1492312",
-      "title": "발달장애인과 가족의 일상 변화 위해 발달장애인 돌봄 국가책임제, 현장과 함께한다",
-      "summary": "보건복지부(장관 정은경)는 10월 23일(금) 주요 장애인 부모단체와 간담회를 개최하여 「발달장애인 돌봄 국가책임제 추진방안」의 이행과 돌봄 사각지대에 놓인 위기가구 지원 등을 위한 협력 방안을 논의하였다고 밝혔다.",
-      "source": "보건복지부 보도자료",
-      "date": "2026-10-23",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492312",
-      "license": "KOGL_1_VERIFIED",
-      "category": "정책·권익",
-      "relevance": "정책동향",
-      "briefCheckedAt": "2026-12-08",
-      "excludeReason": "발달장애인 돌봄 국가책임제 추진과 위기가구 지원을 위해 부모단체와 의견을 나눈 간담회 내용으로, 개인이 당장 신청하는 서비스 안내는 아니에요.",
-      "brief": {
-        "easyTitle": "발달장애인 돌봄 국가책임제를 위해 현장과 논의해요",
-        "who": "발달장애인과 그 가족이 대상이에요.",
-        "what": "보건복지부가 주요 장애인 부모단체와 간담회를 열고 발달장애인 돌봄 국가책임제 이행과 위기가구 지원 협력 방안을 논의했어요.",
-        "when": "원문에 별도 신청·시행 일정이 안 나와 있어요."
-      },
-      "briefVerified": true
-    },
-    {
-      "id": "mohw-notice-1492316",
-      "title": "「중증근육성희귀질환 전문요양병원 건강보험 시범사업」참여기관 공모 공고",
-      "summary": "「중증근육성희귀질환 전문요양병원 건강보험 시범사업」참여기관 공모 공고",
-      "source": "보건복지부 공고",
-      "date": "2026-10-23",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492316",
-      "license": "KOGL_UNVERIFIED_LINK_ONLY",
-      "category": "의료·재활",
-      "relevance": "참고소식",
-      "subTag": "기관소식",
-      "briefCheckedAt": "2026-12-08"
-    },
-    {
-      "id": "mohw-1492298",
-      "title": "WHO·코크란 등 글로벌 전문기구 모여 통합돌봄에서 재활의 역할과 전략 논의",
-      "summary": "WHO·코크란 등 글로벌 전문기구 모여 통합돌봄에서 재활의 역할과 전략 논의",
-      "source": "보건복지부 보도자료",
-      "date": "2026-10-22",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492298",
-      "license": "KOGL_1_VERIFIED",
-      "category": "의료·재활",
-      "relevance": "제외",
-      "subTag": "기관소식",
-      "briefCheckedAt": "2026-12-08",
-      "excludeReason": "통합돌봄과 재활 전략을 논의하는 포럼 개최 소식으로 국내 장애인·가족이 직접 신청하거나 혜택을 받는 내용이 아닙니다."
-    },
-    {
-      "id": "mohw-1492299",
-      "title": "2025년 사회보장기본계획 120개 세부과제 추진실적 점검·평가, 제5차 사회보장 평가전문위 개최",
-      "summary": "보건복지부(장관 정은경)는 10월 22일(목) 오전 10시 서울시 중구 소재 한국프레스센터에서 제6기 사회보장 평가전문위원회(이하 ‘평가전문위’) 2026년도 제5차 회의를 개최해 ▲2025년 사회보장시행계획 추진실적 평가 최종 보고, ▲조건부 협의…",
-      "source": "보건복지부 보도자료",
-      "date": "2026-10-22",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492299",
-      "license": "KOGL_1_VERIFIED",
-      "category": "정책·권익",
-      "relevance": "정책동향",
-      "briefCheckedAt": "2026-12-08",
-      "excludeReason": "사회보장시행계획 추진실적 점검과 평가전문위원회 회의 개최 등 정기적인 정책 점검 및 동향에 관한 내용이에요.",
-      "brief": {
-        "easyTitle": "2025년 사회보장시행계획 추진실적 점검·평가 회의 개최",
-        "who": "원문에 별도 이용 대상이 안 나와 있어요.",
-        "what": "보건복지부가 사회보장 평가전문위원회 회의를 열고 2025년 사회보장시행계획 120개 과제 평가와 경기도 장애인 기회소득 등 주요 사업의 성과평가 결과를 검증하고 논의했어요.",
-        "when": "원문에 별도 신청·시행 일정이 안 나와 있어요."
-      },
-      "briefVerified": true
-    },
-    {
-      "id": "mohw-1492289",
-      "title": "좋은 교육이 좋은 재활을 만든다, 서울시 장애인복지관 특수체육교사 실무 역량 강화",
-      "summary": "좋은 교육이 좋은 재활을 만든다, 서울시 장애인복지관 특수체육교사 실무 역량 강화",
-      "source": "보건복지부 보도자료",
-      "date": "2026-10-21",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492289",
-      "license": "KOGL_1_VERIFIED",
-      "category": "의료·재활",
-      "relevance": "정책동향",
-      "briefCheckedAt": "2026-12-08",
-      "excludeReason": "장애인이 직접 신청하는 혜택이 아닌 장애인복지관 특수체육교사 대상 역량강화 교육 소식이에요.",
-      "brief": {
-        "easyTitle": "서울 장애인복지관 특수체육교사 역량강화 교육 개최",
-        "who": "서울시 장애인복지관에 종사하는 특수체육교사가 대상이에요.",
-        "what": "장애인을 위한 건강·영양관리, 장애 유형별 프로그램, 중추신경계 장애인의 보행 향상 실전운동 등 맞춤형 교육을 제공해요.",
-        "when": "10월 21일부터 10월 22일까지 국립재활원 나래관 3층 중강당에서 진행돼요."
-      },
-      "briefVerified": true
-    },
-    {
-      "id": "mohw-1492270",
-      "title": "장애인·노인 일상 바꾸는 기술 국립재활원, 2026년 보조기기 메이커 페어 개최",
-      "summary": "장애인·노인 일상 바꾸는 기술 국립재활원, 2026년 보조기기 메이커 페어 개최",
-      "source": "보건복지부 보도자료",
-      "date": "2026-10-20",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492270",
-      "license": "KOGL_1_VERIFIED",
-      "category": "의료·재활",
-      "relevance": "정책동향",
-      "subTag": "기관소식",
-      "briefCheckedAt": "2026-12-08",
-      "excludeReason": "보조기기 연구 성과를 전시하는 행사 안내로, 개인이 직접 보조기기 지원을 신청하는 사업은 아니에요.",
-      "brief": {
-        "easyTitle": "2026년 보조기기 메이커 페어에서 성과 23종을 전시해요",
-        "who": "전시회에 참관 등록한 관람객이면 누구나 관람할 수 있어요.",
-        "what": "국립재활원에서 능동회피 휠체어 등 장애인과 노인을 위해 개발해 온 보조기기 23종 연구성과를 선보여요.",
-        "when": "10월 21일(수)부터 23일(금)까지 서울 코엑스 D홀에서 열리는 2026 홈케어·재활·복지전시회에서 관람할 수 있어요."
-      },
-      "briefVerified": true
-    },
-    {
-      "id": "mohw-notice-1492271",
-      "title": "장애친화 산부인과 운영지원사업 4차 공모",
-      "summary": "장애친화 산부인과 운영지원사업 4차 공모",
-      "source": "보건복지부 공고",
-      "date": "2026-10-20",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492271",
-      "license": "KOGL_UNVERIFIED_LINK_ONLY",
-      "category": "정책·권익",
-      "relevance": "참고소식",
-      "subTag": "기관소식",
-      "briefCheckedAt": "2026-12-08"
-    },
-    {
-      "id": "mohw-notice-1492255",
-      "title": "2027년 장애인식개선교육기관 지정계획 공고",
-      "summary": "2027년 장애인식개선교육기관 지정계획 공고",
-      "source": "보건복지부 공고",
-      "date": "2026-10-19",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492255",
-      "license": "KOGL_UNVERIFIED_LINK_ONLY",
-      "category": "정책·권익",
-      "relevance": "참고소식",
-      "subTag": "기관소식",
-      "briefCheckedAt": "2026-12-08"
-    },
-    {
-      "id": "mohw-1492253",
-      "title": "2명 이상 장애인가구 1만 3천 명 집중조사 등 복지위기가구 총 19만 명 발굴·조사",
-      "summary": "보건복지부(장관 정은경)는 「금융 위기가구 발굴 및 지원 강화 방안(7.8.)*」의 후속 조치로, 신규 금융 위기정보(3종)** 전체 대상자를 포함한 금융 위기가구를 발굴하여 채무 등으로 고통받는 생계위기 가구를 집중 조사하고, 장애 정도가 심한 장…",
-      "source": "보건복지부 보도자료",
-      "date": "2026-10-18",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492253",
-      "license": "KOGL_1_VERIFIED",
-      "category": "정책·권익",
-      "relevance": "정책동향",
-      "subTag": "기관소식",
-      "briefCheckedAt": "2026-12-09",
-      "excludeReason": "정부가 위기 장애인 가구를 직접 발굴하고 조사하는 정책 추진 소식이에요.",
-      "brief": {
-        "easyTitle": "위기 장애인 가구 1만 3천 명을 집중 발굴·조사해요",
-        "who": "세대 안에 장애 정도가 심한 장애인을 포함해 복수의 장애인이 있는 가구가 대상이에요.",
-        "what": "정부가 복지위기 가구를 선별하고 기초자치단체(읍면동) 현장 방문 등을 거쳐 필요한 서비스를 지원해요.",
-        "when": "이번 5차 발굴은 10월 19일부터 12월 11일까지 8주간 진행돼요."
-      },
-      "briefVerified": true
-    },
-    {
-      "id": "mohw-1492236",
-      "title": "사회서비스 전자바우처 부정수급 예방·적발·제재 강화방안 발표",
-      "summary": "보건복지부가 사회서비스 전자바우처의 부정수급을 막기 위한 강화방안을 발표했습니다. 결제 시 위치정보 검증, 이용자가 승인하는 결제수단과 QR·생체인증 결제 확대, 부정수급 탐지 시스템 고도화, 과징금 상한 강화가 포함됩니다. 적용 시기는 항목마다 달라 원문에서 확인해야 합니다.",
-      "source": "보건복지부 보도자료",
-      "date": "2026-10-15",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492236&tag=&nPage=1",
-      "license": "KOGL_1_VERIFIED",
-      "category": "정책·권익",
-      "relevance": "정책동향",
-      "subTag": "기관소식",
-      "briefCheckedAt": "2026-12-08",
-      "excludeReason": "사회서비스 전자바우처 부정수급을 막기 위한 정부의 전주기 관리 강화 방안 발표로, 개인 신청·혜택 사업이 아닌 정책 추진 방향 내용이에요.",
-      "brief": {
-        "easyTitle": "전자바우처 부정수급 막는 전주기 관리 강화 방안이 발표되었어요",
-        "who": "장애인활동지원 서비스 등 사회서비스 전자바우처를 이용하거나 제공하는 기관과 인력이 관련되어 있어요.",
-        "what": "위치정보 검증과 QR·생체인증 결제를 늘려 허위 결제를 사전에 막고, 과징금을 부정수급 금액의 최대 5배까지 부과하는 등 제재 기준을 강화해요.",
-        "when": "보건복지부는 10월 16일 금요일에 강안을 발표했으며, 내년까지 결제앱 기능 개선을 추진하고 단계적으로 위치정보 검증 등을 적용할 예정이에요."
-      },
-      "briefVerified": true
-    },
-    {
-      "id": "mohw-1492211",
-      "title": "최중증 발달장애인·희귀질환자 가족 활동지원 허용 기간 연장안 의결",
-      "summary": "가족이 활동지원인력으로 서비스를 제공할 수 있는 한시 허용 기간을 2026년 10월 31일에서 2028년 12월 31일로 늘리는 「장애인활동 지원에 관한 법률 시행령」 일부개정령안이 국무회의에서 의결되었습니다.",
-      "source": "보건복지부 보도자료",
-      "date": "2026-10-13",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492211&tag=&nPage=1",
-      "license": "KOGL_1_VERIFIED",
-      "category": "돌봄·활동지원",
-      "relevance": "핵심생활",
-      "subTag": "기관소식",
-      "briefCheckedAt": "2026-12-08",
-      "brief": {
-        "easyTitle": "최중증 발달장애인·희귀질환자 가족 활동지원이 2028년까지 연장돼요",
-        "who": "최중증 발달장애인 및 희귀질환자인 활동지원급여 수급자와 그 가족이 대상이에요.",
-        "what": "활동지원인력을 구하기 힘든 경우 가족이 활동지원 서비스를 제공할 수 있는 허용 기간이 연장되었어요.",
-        "when": "기존 2026년 10월 31일까지였던 허용 기간이 2028년 12월 31일까지로 2년 2개월 연장되었어요."
-      },
-      "briefVerified": true
-    },
-    {
-      "id": "mohw-1492214",
-      "title": "“축구 배우고 싶어요” 작은 바람이 현실로... 장애인 개인예산제로 ‘아동 축구교실’ 탄생",
-      "summary": "보건복지부(장관 정은경)는 10월 13일(화) 오후 3시 30분, 현수엽 제1차관이 전남광주통합특별시 나주시 나주종합스포츠타운을 방문하여 ‘장애인 개인예산제’ 참여 아동과 보호자를 만나 소통하였으며, 장애 아동을 위한 축구 게임 및 나눔 활동 시간을…",
-      "source": "보건복지부 보도자료",
-      "date": "2026-10-13",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492214",
-      "license": "KOGL_1_VERIFIED",
-      "category": "정책·권익",
-      "relevance": "정책동향",
-      "subTag": "기관소식",
-      "briefCheckedAt": "2026-12-08",
-      "excludeReason": "장애인 개인예산제 현장방문 사례와 향후 시범사업 추진 방향을 다룬 정책동향 보도자료입니다.",
-      "brief": {
-        "easyTitle": "장애인 개인예산제로 원하는 서비스를 직접 선택해요",
-        "who": "장애인 활동지원, 발달 주간·방과후활동, 발달재활 등 4개 바우처 중 하나 이상 수급자격이 있는 장애인을 대상으로 해요.",
-        "what": "바우처의 일부를 개인예산으로 바꿔 스스로 세운 계획에 따라 필요한 재화나 서비스를 구매할 수 있어요.",
-        "when": "현재 3차 시범사업이 진행 중이며, 내년도 4차 시범사업에는 카드를 도입해 편의성을 늘릴 예정이에요."
-      },
-      "briefVerified": true
-    },
-    {
-      "id": "mohw-1492210",
-      "title": "어디가 부족한 지 정밀하게 찾았다데이터 기반 지역맞춤형 통합돌봄 본격 가동",
-      "summary": "보건복지부(장관 정은경)는 10월 13일(화) 「지역사회 통합돌봄 실태조사」 결과를 발표하였다.",
-      "source": "보건복지부 보도자료",
-      "date": "2026-10-13",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492210",
-      "license": "KOGL_1_VERIFIED",
-      "category": "돌봄·활동지원",
-      "relevance": "정책동향",
-      "subTag": "기관소식",
-      "briefCheckedAt": "2026-12-08",
-      "excludeReason": "전국 229개 시군구의 지역사회 통합돌봄 실태조사 결과와 향후 확충 방향을 다룬 정책 발표 내용이에요.",
-      "brief": {
-        "easyTitle": "지역사회 통합돌봄 첫 실태조사 결과 발표",
-        "who": "돌봄이 필요한 노인과 65세 미만 장애인이 주요 대상이에요.",
-        "what": "지역별 돌봄 수요와 서비스 공급 현황을 분석했으며, 조사 결과를 바탕으로 지역별 맞춤형 돌봄 서비스를 보완해 나갈 계획이에요.",
-        "when": "지방정부는 11월과 12월까지 지역계획을 수립하고, 재택의료센터 확충 등은 2030년까지 단계적으로 추진돼요."
-      },
-      "briefVerified": true
-    },
-    {
-      "id": "mohw-notice-1492205",
-      "title": "장애물 없는 생활환경(BF) 인증기관 지정신청 공고",
-      "summary": "장애물 없는 생활환경(BF) 인증기관 지정신청 공고",
-      "source": "보건복지부 공고",
-      "date": "2026-10-12",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492205",
-      "license": "KOGL_UNVERIFIED_LINK_ONLY",
-      "category": "정책·권익",
-      "relevance": "제외",
-      "subTag": "행정·내부공고",
-      "excludeReason": "부처 내부 파견·행정 지정·기관 입찰/수탁 공고(일반 장애인 실생활 무관)",
-      "briefCheckedAt": "2026-12-08"
-    },
-    {
-      "id": "mohw-notice-1492141",
-      "title": "중증장애인생산품 생산시설 및 수의계약 대행기관 현황 등 공고",
-      "summary": "중증장애인생산품 생산시설 및 수의계약 대행기관 현황 등 공고",
-      "source": "보건복지부 공고",
-      "date": "2026-10-02",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492141",
-      "license": "KOGL_UNVERIFIED_LINK_ONLY",
-      "category": "정책·권익",
-      "relevance": "참고소식",
-      "subTag": "기관소식",
-      "briefCheckedAt": "2026-12-08"
-    },
-    {
-      "id": "mohw-notice-1492005",
-      "title": "장애인보조견 전문훈련기관 지정 및 지원사업 보조사업자 재공모",
-      "summary": "장애인보조견 전문훈련기관 지정 및 지원사업 보조사업자 재공모",
-      "source": "보건복지부 공고",
-      "date": "2026-09-18",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492005",
-      "license": "KOGL_UNVERIFIED_LINK_ONLY",
-      "category": "일자리·고용",
-      "relevance": "참고소식",
-      "subTag": "기관소식",
-      "briefCheckedAt": "2026-12-08"
     }
-  ],
-  "briefUpdatedAt": "2026-12-18"
+  ]
 }

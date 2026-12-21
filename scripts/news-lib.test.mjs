@@ -67,3 +67,16 @@ assert.equal(validateNews([{ id: 'x', title: 't', date: '2026-10-29', url: 'http
   assert.equal(isRelevant(r), true)
   assert.deepEqual(validateNews([toNews(r)]), [])
 }
+
+test('정책브리핑 기사 목록을 읽고, 관계없는 글과 이미 받은 글은 뺀다', async () => {
+  const { parseKoreaNews } = await import('./news-lib.mjs')
+  const src = SOURCES.find((s) => s.prefix === 'korea-news')
+  const row = (id, t, lead) => `<a href="/news/policyNewsView.do?newsId=${id}&amp;pageIndex=1"><span class="text"><strong>${t}</strong><span class="lead">${lead}</span><span class="source"><span>2026-12-17</span><span>보건복지부</span></span></span></a>`
+  const rows = parseKoreaNews(row(1, '모바일 장애인등록증으로 통행료 감면', '본문') + row(2, '통신 장애 복구', '장애물 제거'), src, 'news/policyNewsView')
+  assert.equal(rows[0].date, '2026-12-17')
+  assert.equal(rows[0].source, '정책브리핑 기사(보건복지부)')
+  assert.deepEqual(rows.filter(isRelevant).map((r) => r.id), ['korea-news-1'])
+  assert.deepEqual(validateNews(rows.map(toNews)), [])
+  const prev = [{ id: 'mohw-1', title: '모바일 장애인등록증으로 통행료 감면', url: 'https://www.mohw.go.kr/a', date: '2026-12-17' }]
+  assert.equal(mergeNews(prev, rows.filter(isRelevant).map(toNews)).length, 1)
+})

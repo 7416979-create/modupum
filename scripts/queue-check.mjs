@@ -6,7 +6,8 @@ import { readQueue, writeQueue, confirmedJobs } from './review-lib.mjs'
 import { readAttachment } from './attach-lib.mjs'
 import { BASE, bodyLines } from './kead-lib.mjs'
 import { isDisabledOnlyTitle } from './gojobs-lib.mjs'
-import { KOREA, judgeAll, alreadyOnSite, isKoreaCandidate, parseKorea, koreaBody, siteTitle } from './queue-check-lib.mjs'
+import { specificUrl } from './dedupe-lib.mjs'
+import { KOREA, judgeAll, alreadyOnSite, isKoreaCandidate, parseKorea, koreaBody, siteTitle, JOBABA, isJobabaCandidate, parseJobaba } from './queue-check-lib.mjs'
 
 const UA = 'modupum-bot (+https://modupum.kr)'
 const PAGES = Number(process.env.KOREA_PAGES || 20)
@@ -23,6 +24,7 @@ const get = async (url) => {
 const textsOf = async (q) => {
   const html = await get(q.url)
   if (q.source === '정책브리핑') return [koreaBody(html)]
+  if (q.source === '경기도 잡아바') return [html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ')]
   if (q.source !== 'KEAD') return []
   const out = [bodyLines(html).join(' ')]
   const links = [...new Set([...html.matchAll(/\/cmm\/fms\/downloadDirect\.do\?key=[A-Za-z0-9]+/g)].map((m) => BASE + m[0]))].slice(0, 3)
@@ -56,6 +58,30 @@ export async function main() {
     console.error(`[점검] 정책브리핑 읽기 실패(건너뜀): ${e.message}`)
   }
 
+  try {
+    const rows = []
+    for (let p = 1; p <= 6; p += 1) {
+      const res = await fetch(`${JOBABA}/pblcEmpmn/listAjax.do`, {
+        method: 'POST',
+        headers: { 'User-Agent': UA, 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+        body: new URLSearchParams({ srchTxt: '장애', currentPageNo: String(p), recordCountPerPage: '16' }),
+        signal: AbortSignal.timeout(20000),
+      })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      const got = parseJobaba(await res.json())
+      rows.push(...got)
+      if (got.length < 10) break
+      await sleep(500)
+    }
+    const have = new Set(queue.items.map((q) => q.id))
+    const limit = `${Number(today.slice(0, 4)) + 1}${today.slice(4)}`
+    const add = rows.filter((r) => r.end >= today && r.end <= limit && isJobabaCandidate(r.title) && !have.has(r.id) && !alreadyOnSite(r, data.items))
+    queue = { ...queue, items: [...queue.items, ...add.map((r) => ({ ...r, status: 'pending', addedAt: now.toISOString() }))] }
+    console.log(`[점검] 잡아바 ${rows.length}건 대조, 새 후보 ${add.length}건`)
+  } catch (e) {
+    console.error(`[점검] 잡아바 읽기 실패(건너뜀): ${e.message}`)
+  }
+
   const items = []
   for (const q of queue.items) {
     if (q.status !== 'pending' && q.status !== 'needs-haiku') { items.push(q); continue }
@@ -66,7 +92,7 @@ export async function main() {
     if (q.checkedOn === today) { items.push(q); continue }
     let r
     // 정책브리핑 제목은 기관이 쓴 것이라 제한경쟁·특별전형이 분명하면 그대로 근거로 쓴다(우선채용은 본문 자격까지 확인).
-    if (q.source === '정책브리핑' && isDisabledOnlyTitle(q.title, rules)) r = { state: 'yes', evidence: q.title }
+    if (q.source !== 'KEAD' && specificUrl(q.url) && isDisabledOnlyTitle(q.title, rules)) r = { state: 'yes', evidence: q.title }
     else try { r = judgeAll(await textsOf(q)) } catch (e) { r = { state: 'error', why: e.message } }
     await sleep(700)
     if (r.state === 'yes') items.push({ ...stamp, title: siteTitle(q.title), status: 'confirmed', verdict: '확실', evidence: r.evidence, evidenceUrl: q.url, ...(r.mixed ? { mixed: true } : {}) })

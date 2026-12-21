@@ -140,7 +140,7 @@ async function collectJobs() {
   // 클린아이 공고는 GitHub 서버에서 접속이 막혀(fetch failed) PC 수집(클린아이_PC수집.py)이 채운다. 여기서 지워지지 않게 마감 전인 것을 이어 둔다.
   const keepCleaneye = (Array.isArray(prevJobs.items) ? prevJobs.items : []).filter((j) => j.source === '클린아이' && j.end >= today)
   // 대기열에서 확정한 정책브리핑 공고도 요약과 함께 이어 둔다. 나라일터 등에서 같은 공고가 잡히면 그쪽만 남긴다.
-  const keepReviewed = (Array.isArray(prevJobs.items) ? prevJobs.items : []).filter((j) => j.reviewed && j.source === '정책브리핑' && j.end >= today && !alreadyOnSite(j, items))
+  const keepReviewed = (Array.isArray(prevJobs.items) ? prevJobs.items : []).filter((j) => j.reviewed && ['정책브리핑', '경기도 잡아바'].includes(j.source) && j.end >= today && !alreadyOnSite(j, items))
   // 사람이 검증한 요약(verified, easy)은 수집 때마다 지워지지 않게 이전 값을 id 기준으로 옮긴다.
   const prevById = new Map((Array.isArray(prevJobs.items) ? prevJobs.items : []).filter((j) => j.verified === true).map((j) => [j.id, j]))
   items = items.map((j) => {
