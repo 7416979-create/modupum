@@ -10,7 +10,7 @@
       "source": "KEAD",
       "status": "pending",
       "addedAt": "2026-10-29T09:33:24.283Z",
-      "checkedOn": "2026-12-21",
+      "checkedOn": "2026-12-22",
       "verdict": "확인 필요"
     },
     {
@@ -35,21 +35,8 @@
       "source": "KEAD",
       "status": "pending",
       "addedAt": "2026-11-25T09:02:31.221Z",
-      "checkedOn": "2026-12-21",
+      "checkedOn": "2026-12-22",
       "verdict": "확인 필요"
-    },
-    {
-      "id": "kead-218113",
-      "title": "[서울남부지사] 공간정보품질관리원 장애인 사무행정 직원 채용(3명)",
-      "org": "한국장애인고용공단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218113&menuId=MENU2201",
-      "end": "2026-12-21",
-      "source": "KEAD",
-      "status": "hidden",
-      "addedAt": "2026-12-08T03:15:16.422Z",
-      "judge": "rule",
-      "judgedAt": "2026-12-21T06:48:24.458Z",
-      "verdict": "이미 있음(kead-218113)"
     },
     {
       "id": "kead-218123",
@@ -86,7 +73,7 @@
       "source": "KEAD",
       "status": "pending",
       "addedAt": "2026-12-13T19:35:02.441Z",
-      "checkedOn": "2026-12-21",
+      "checkedOn": "2026-12-22",
       "verdict": "확인 필요"
     },
     {
@@ -181,18 +168,6 @@
       "verdict": "일반 채용(장애인 우대·가점만)"
     },
     {
-      "id": "kead-218367",
-      "title": "[서울지역본부] 서울특별시교육청교육연구정보원_시설관리보조 1명 채용 (장애인만 채용)",
-      "org": "서울특별시교육청교육연구정보원",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218367&menuId=MENU2201",
-      "end": "2026-12-21",
-      "source": "KEAD",
-      "status": "pending",
-      "addedAt": "2026-12-17T05:30:08.248Z",
-      "checkedOn": "2026-12-21",
-      "verdict": "확인 필요"
-    },
-    {
       "id": "kead-218415",
       "title": "[경기지역본부] 서광학교 기숙사 간호조무사 채용(교육공무직원)",
       "org": "한국장애인고용공단",
@@ -242,21 +217,8 @@
       "source": "정책브리핑",
       "status": "pending",
       "addedAt": "2026-12-21T06:48:24.458Z",
-      "verdict": "확인 필요",
+      "verdict": "읽기 실패(fetch failed)",
       "checkedOn": "2026-12-21"
-    },
-    {
-      "id": "jobaba-93316",
-      "title": "2027년 남양주시 장애인일자리사업 일반형참여자 추가 모집 공고",
-      "org": "남양주시청",
-      "start": "2026-12-16",
-      "end": "2026-12-21",
-      "url": "https://nyj.go.kr/www/selectBbsNttView.do?key=2497&bbsNo=67&nttNo=552885&pageUnit=10&pageIndex=1&searchCnd=all",
-      "source": "경기도 잡아바",
-      "status": "pending",
-      "addedAt": "2026-12-21T07:07:04.992Z",
-      "checkedOn": "2026-12-21",
-      "verdict": "확인 필요"
     },
     {
       "id": "jobaba-93315",
@@ -268,33 +230,7 @@
       "source": "경기도 잡아바",
       "status": "pending",
       "addedAt": "2026-12-21T07:07:04.992Z",
-      "checkedOn": "2026-12-21",
-      "verdict": "확인 필요"
-    },
-    {
-      "id": "jobaba-92383",
-      "title": "2027년 장애인특화형일자리(장애인 편의시설 모니터링) 사업 참여자 모집",
-      "org": "(사)한국지체장애인협회 남양주시지회",
-      "start": "2026-12-07",
-      "end": "2026-12-21",
-      "url": "https://nyj.go.kr/www/selectBbsNttView.do?key=2497&bbsNo=67&nttNo=552564&pageUnit=10&pageIndex=1&searchCnd=all",
-      "source": "경기도 잡아바",
-      "status": "pending",
-      "addedAt": "2026-12-21T07:07:04.992Z",
-      "checkedOn": "2026-12-21",
-      "verdict": "확인 필요"
-    },
-    {
-      "id": "jobaba-92017",
-      "title": "2027년 장애인일자리사업 참여자 모집 공고",
-      "org": "(사)경기도시각장애인연합회 오산시지회",
-      "start": "2026-12-17",
-      "end": "2026-12-21",
-      "url": "https://www.osan.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=53434&mId=0302040000",
-      "source": "경기도 잡아바",
-      "status": "pending",
-      "addedAt": "2026-12-21T07:07:04.992Z",
-      "checkedOn": "2026-12-21",
+      "checkedOn": "2026-12-22",
       "verdict": "확인 필요"
     },
     {
@@ -343,6 +279,6 @@
       "judgedAt": "2026-12-21T09:32:28.802Z"
     }
   ],
-  "checkedAt": "2026-12-21T12:57:24.959Z",
-  "koreaAt": "2026-12-21T12:57:24.959Z"
+  "checkedAt": "2026-12-21T18:21:06.975Z",
+  "koreaAt": "2026-12-21T18:21:06.975Z"
 }
