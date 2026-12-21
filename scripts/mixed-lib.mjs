@@ -3,6 +3,7 @@
 // 우대·가점만 있는 공고, 비장애인 문구, 결격사유·법령 문구만 있는 공고는 통과시키지 않는다.
 import { toJob } from './jobs-lib.mjs'
 import { dedupeJobs } from './dedupe-lib.mjs'
+import { contextOf } from './gpt-judge.mjs'
 
 // 공백·기호를 모두 지운 글자로 비교한다(표 안에서 글자가 갈라져도 잡기 위해).
 export const squash = (s) => String(s ?? '').normalize('NFKC').replace(/[\s​|·・ㆍ,，、:：;；]+/g, '')
@@ -67,7 +68,7 @@ export const judgeRow = (it) => {
 export const judgeAttachText = (text, source) => {
   if (String(text ?? '').replace(/\s+/g, '').length < 80) return { state: 'noText' }
   const hit = findDedicated(text)
-  return hit ? { state: 'yes', evidence: hit.evidence, source } : { state: 'no' }
+  return hit ? { state: 'yes', evidence: hit.evidence, source, context: contextOf(text, hit.evidence) } : { state: 'no' }
 }
 
 export const toMixedJob = (it, verdict) => ({

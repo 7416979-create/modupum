@@ -12,6 +12,7 @@ import { enqueueSave } from './review-lib.mjs'
 import { normOrg, normTitle } from './dedupe-lib.mjs'
 import { findDedicated, needsFetch, pruneCache } from './mixed-lib.mjs'
 import { judgeAttachFiles } from './mixed-run.mjs'
+import { askGpt, contextOf, gateEntry } from './gpt-judge.mjs'
 import {
   BASE, LIST_PATH, CODE_PATH, FILE_DOWNLOAD_PATH, CLEANEYE_SOURCE,
   listForm, codeForm, attachForm, parseList, parseAttachLinks, codeMapOf, detailOf, codesOf, detailTextForJudge,
@@ -203,7 +204,8 @@ async function main() {
       if (ma !== mb) return mb - ma
       return (b.start || '').localeCompare(a.start || '') || b.id.localeCompare(a.id)
     })
-  const mixedStats = { 후보: mixedCands.length, 확정: 0, 첨부확인: 0, 근거없음: 0, 글자없음: 0, 미확인대기: 0 }
+  const mixedStats = { 후보: mixedCands.length, 확정: 0, 첨부확인: 0, 근거없음: 0, 글자없음: 0, 미확인대기: 0, GPT보류: 0, GPT대기: 0 }
+  let gptDown = '' // GPT 를 한 번 못 부르면 이번 실행에서는 더 부르지 않는다
   const mixedStarted = Date.now()
   let mixedFetched = 0
   let mixedFails = 0
@@ -219,7 +221,7 @@ async function main() {
       continue
     }
     let ce = mixedCache[row.id]
-    const needConfirm = ce?.state === 'yes' || needsFetch(ce)
+    const needConfirm = ce?.state === 'yes' || ce?.state === 'gptWait' || needsFetch(ce)
     if (needConfirm) {
       if (mixedHalted || mixedFetched >= MAX_MIXED_SCAN || Date.now() - mixedStarted > MIXED_BUDGET_MS) {
         mixedStats.미확인대기 += 1
@@ -253,12 +255,12 @@ async function main() {
       mixedFetched += 1
       await sleep(WAIT)
       let verdict
-      if (ce?.state === 'yes') {
-        verdict = { state: 'yes', evidence: ce.evidence, source: ce.source || '클린아이 첨부' }
+      if (ce?.state === 'yes' && ce.gpt === '전용') {
+        verdict = { state: 'yes', evidence: ce.evidence, source: ce.source || '클린아이 첨부', gpt: ce.gpt }
       } else {
         const hit = findDedicated(detailTextForJudge(d))
         verdict = hit
-          ? { state: 'yes', evidence: hit.evidence, source: '클린아이 공고 정보' }
+          ? { state: 'yes', evidence: hit.evidence, source: '클린아이 공고 정보', context: contextOf(Object.entries(d).map(([k, v]) => `${k}: ${v}`).join('\n'), hit.evidence) }
           : await judgeAttachFiles(parseAttachLinks(html), fetchCleaneyeAttach, { sleepMs: WAIT })
         if (verdict.state === 'halt') {
           mixedHalted = true
@@ -268,6 +270,13 @@ async function main() {
         }
         mixedStats.첨부확인 += 1
       }
+      // 제목에는 없고 본문·첨부에서만 근거를 찾은 공고는 올리기 전에 GPT 가 앞뒤 문맥을 확인한다. '전용' 이 아니면 올리지 않는다(12-21).
+      if (verdict.state === 'yes' && !verdict.gpt) {
+        const answer = gptDown ? { error: gptDown } : await askGpt({ title: row.title, org: row.org, ...verdict })
+        if (answer.error) gptDown = answer.error
+        verdict = { ...gateEntry(verdict, answer, today, ce), title: row.title }
+        console.log(`[GPT 확인] ${row.id} ${answer.verdict ?? '못 물음'}: ${answer.reason ?? answer.error}`)
+      }
       ce = { ...verdict, end: row.end, tries: verdict.state === 'noText' ? (ce?.tries ?? 0) + 1 : 0, checkedAt: today }
       mixedCache[row.id] = ce
       if (ce.state === 'yes') {
@@ -276,11 +285,17 @@ async function main() {
         await attachArchiveCopy(row, job, html)
         built.push(job)
         mixedStats.확정 += 1
+      } else if (ce.state === 'review') {
+        mixedStats.GPT보류 += 1
+      } else if (ce.state === 'gptWait') {
+        mixedStats.GPT대기 += 1
       } else if (ce.state === 'no') {
         mixedStats.근거없음 += 1
       } else {
         mixedStats.글자없음 += 1
       }
+    } else if (ce?.state === 'review') {
+      mixedStats.GPT보류 += 1
     } else if (ce?.state === 'no') {
       mixedStats.근거없음 += 1
     } else {
@@ -294,7 +309,7 @@ async function main() {
 
   // 혼합 후보 중복: 같은 기관·정규화 제목·마감일이 이미 jobs.json 에 있거나 첨부 규칙에서 확정/제외 판정이 끝난 공고는 대기열에 넣지 않는다.
   const mixedDup = mixed.filter((m) => existing.some((e) => e?.source !== CLEANEYE_SOURCE && normOrg(e.org) === normOrg(m.org) && normTitle(e.title) === normTitle(m.title) && e.end === m.end))
-  const mixedResolved = mixed.filter((m) => ['yes', 'no'].includes(mixedCache[m.id]?.state))
+  const mixedResolved = mixed.filter((m) => ['yes', 'no', 'review', 'gptWait'].includes(mixedCache[m.id]?.state))
   const mixedNew = mixed.filter((m) => !mixedDup.includes(m) && !mixedResolved.includes(m))
   if (!DRY_OUT && mixedNew.length) {
     try {

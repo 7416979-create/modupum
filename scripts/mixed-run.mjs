@@ -164,7 +164,7 @@ export const collectMixed = async (rows, { today, excludeIds = new Set(), getDet
       detailFails = 0
       fetched += 1
       const merged = { ...it, ...detail }
-      const v = judgeRow(merged) ?? (await judgeAttachments(merged))
+      const { context: _context, ...v } = judgeRow(merged) ?? (await judgeAttachments(merged)) // 문맥 글은 GPT 확인용이라 저장하지 않는다
       await sleep(500)
       e = { ...v, end, tries: v.state === 'noText' ? (e?.tries ?? 0) + 1 : 0, checkedAt: today }
       stats.첨부확인 += 1
