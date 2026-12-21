@@ -10,7 +10,7 @@ const cut = (s, n = 140) => (s.length > n ? `${s.slice(0, n - 1)}…` : s)
 // 공단이 붙이는 '[장애인만 채용]' 표시는 기관이 쓴 응시자격이 아니다(11-21 검단구 사례).
 const KEAD_TAG = /\[\s*(중증|경증)?\s*장애인\s*만?\s*채용\s*\]/g
 // 자격 칸 안에서 장애인 요건을 적은 문장
-const ELIGIBLE = /(?:응시\s*자격|지원\s*자격|자격\s*요건|응시\s*요건)(?:(?!우대|가점|가산).){0,90}?장애인\s*고용\s*촉진(?:(?!우대|가점|가산).){0,60}?(?:따른|의한|의거한?|상의?|해당하는|해당되는)\s*(?:등록\s*)?장애인(?!\s*고용)(?:에\s*해당하는\s*(?:자|사람|분))?/
+const ELIGIBLE = /(?:응시\s*자격|지원\s*자격|자격\s*요건|응시\s*요건)(?:(?!우대|가점|가산).){0,90}?장애인\s*고용\s*촉진(?:(?!우대|가점|가산).){0,60}?(?:따른|의한|의거한?|상의?|해당하는|해당되는|해당인)\s*(?:등록\s*)?장애인(?!\s*고용)(?:에\s*해당하는\s*(?:자|사람|분))?/
 // '환경미화 (장애인) 2명' 처럼 모집 인원 옆에 적힌 분야(12-21 구리시청소년재단 사례)
 const ROLE = /[가-힣]{2,12}\s*[(（]\s*장애인\s*(?:제한)?\s*[)）]\s*(?:총\s*)?\d+\s*명/
 const PREF = /우대|가점|가산|만점|비장애인|취약계층/
@@ -52,7 +52,8 @@ export const alreadyOnSite = (q, jobs) =>
     const jo = normOrg(String(j.org ?? '').replace(/재단법인|사단법인|\(재\)|\(사\)/g, ''))
     if (jo.length < 3) return false
     if (normOrg(q.org) === jo) return j.source !== q.source || normTitle(j.title) === normTitle(q.title)
-    return q.source === 'KEAD' && jo.length >= 4 && normOrg(q.title).includes(jo)
+    // 공단 글끼리는 글마다 다른 공고다(종로문화재단 두 분야 사례). 다른 출처와만 비교한다.
+    return q.source === 'KEAD' && j.source !== 'KEAD' && jo.length >= 4 && normOrg(q.title).includes(jo)
   }) ?? null
 
 const NOT_OPEN = /합격|결과|발표|일정|취소|면접/

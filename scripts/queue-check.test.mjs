@@ -49,3 +49,8 @@ test('확정 공고는 고용공단 재수집 뒤에도 요약과 함께 남고 
   assert.equal(r.items.length, 1)
   assert.deepEqual(r.items[0].easy, { a: 1 })
 })
+test('종로문화재단: 같은 재단의 다른 분야 공고를 같은 공고로 보지 않고, 자격 문구를 알아본다', () => {
+  const jobs = [{ id: 'kead-218256', org: '종로문화재단', title: '환경미화 채용', end: '2026-12-24', source: 'KEAD' }]
+  assert.equal(alreadyOnSite({ id: 'kead-218254', org: '한국장애인고용공단', title: '종로문화재단 문화예술행정 1명 채용', end: '2026-12-24', source: 'KEAD' }, jobs), null)
+  assert.equal(judgeText('3. 응시자격 ⦁ 학력, 전공, 성별 제한없음 ⦁ 「장애인고용촉진 및 직업재활법 시행령」 제3조(장애인의 기준)에 해당인 장애인인 자').state, 'yes')
+})

@@ -164,8 +164,8 @@
       "status": "hidden",
       "addedAt": "2026-12-15T01:50:38.000Z",
       "judge": "rule",
-      "judgedAt": "2026-12-21T06:48:24.458Z",
-      "verdict": "이미 있음(kead-218256)"
+      "judgedAt": "2026-12-21T06:51:20.763Z",
+      "verdict": "이미 있음(kead-218254)"
     },
     {
       "id": "kead-218303",
@@ -225,10 +225,12 @@
       "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218442&menuId=MENU2201",
       "end": "2026-12-27",
       "source": "KEAD",
-      "status": "pending",
+      "status": "hidden",
       "addedAt": "2026-12-21T06:47:37.704Z",
       "checkedOn": "2026-12-21",
-      "verdict": "확인 필요"
+      "verdict": "이미 있음(manual-gunpocf-2026-155)",
+      "judge": "rule",
+      "judgedAt": "2026-12-21T06:52:14.731Z"
     },
     {
       "id": "korea-402368",
@@ -240,9 +242,10 @@
       "source": "정책브리핑",
       "status": "pending",
       "addedAt": "2026-12-21T06:48:24.458Z",
-      "verdict": "읽기 실패(fetch failed)"
+      "verdict": "확인 필요",
+      "checkedOn": "2026-12-21"
     }
   ],
-  "checkedAt": "2026-12-21T06:48:24.458Z",
-  "koreaAt": "2026-12-21T06:48:24.458Z"
+  "checkedAt": "2026-12-21T06:52:14.731Z",
+  "koreaAt": "2026-12-21T06:52:14.731Z"
 }
