@@ -305,10 +305,12 @@
       "end": "2026-12-28",
       "url": "https://nmc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275618",
       "source": "경기도 잡아바",
-      "status": "pending",
+      "status": "hidden",
       "addedAt": "2026-12-21T07:07:04.992Z",
       "checkedOn": "2026-12-21",
-      "verdict": "확인 필요"
+      "verdict": "이미 있음(manual-nmc-2026-490)",
+      "judge": "rule",
+      "judgedAt": "2026-12-21T09:32:28.802Z"
     },
     {
       "id": "jobaba-92808",
@@ -318,10 +320,12 @@
       "end": "2026-12-29",
       "url": "https://nmc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275321",
       "source": "경기도 잡아바",
-      "status": "pending",
+      "status": "hidden",
       "addedAt": "2026-12-21T07:07:04.992Z",
       "checkedOn": "2026-12-21",
-      "verdict": "확인 필요"
+      "verdict": "이미 있음(manual-nmc-2026-489)",
+      "judge": "rule",
+      "judgedAt": "2026-12-21T09:32:28.802Z"
     },
     {
       "id": "jobaba-93384",
@@ -331,12 +335,14 @@
       "end": "2027-01-01",
       "url": "https://knuh.fairyhr.com/announcement/detail/138",
       "source": "경기도 잡아바",
-      "status": "pending",
+      "status": "hidden",
       "addedAt": "2026-12-21T07:07:04.992Z",
       "checkedOn": "2026-12-21",
-      "verdict": "확인 필요"
+      "verdict": "이미 있음(manual-knuh-2026-52)",
+      "judge": "rule",
+      "judgedAt": "2026-12-21T09:32:28.802Z"
     }
   ],
-  "checkedAt": "2026-12-21T07:07:04.992Z",
-  "koreaAt": "2026-12-21T07:07:04.992Z"
+  "checkedAt": "2026-12-21T09:32:28.802Z",
+  "koreaAt": "2026-12-21T09:32:28.802Z"
 }
