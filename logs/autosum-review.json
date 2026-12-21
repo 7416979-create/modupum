@@ -5,10 +5,10 @@
     "org": "한국수목원정원관리원",
     "end": "2026-12-28",
     "url": "https://www.koagi.or.kr/www/user/bbs/BD_selectBbs.do?q_bbsSn=1009&q_bbsDocNo=20261211143007517",
-    "attempts": 1,
+    "attempts": 2,
     "last": "2026-12-21",
     "reasons": [
-      "요약 생성 실패: JSON 해석 실패: Expected double-quoted property name in JSON at position 1661 (line 1 column 1662)"
+      "근거가 원문에 없음: 급여 \"직무 가급 숙련1단계 2,441,400\""
     ]
   },
   {
@@ -17,10 +17,71 @@
     "org": "경북IT융합산업기술원",
     "end": "2027-01-04",
     "url": "https://modupum.kr/cleaneye-copy/cleaneye-2026-B000300-000009/",
+    "attempts": 2,
+    "last": "2026-12-21",
+    "reasons": [
+      "근거가 원문에 없음: 접수 \"1차 서류전형\n2차 면접전형\"",
+      "병행 공고: 몇명 숫자가 장애인 모집분야와 함께 나온 근거 문장이 없음(분야 표기와 인원이 다른 줄이면 \"...\" 로 이어서 한 근거로 복사)"
+    ]
+  },
+  {
+    "id": "gojobs-402183",
+    "title": "서울지방중대범죄수사청 2026년 제1회 공무직근로자(사무보조-장애) 제한경쟁채용 공고",
+    "org": "중대범죄수사청 서울지방중대범죄수사청",
+    "end": "2026-12-22",
+    "url": "https://modupum.kr/gojobs/402183/",
     "attempts": 1,
     "last": "2026-12-21",
     "reasons": [
-      "병행 공고: 몇명 숫자가 장애인 모집분야와 함께 나온 근거 문장이 없음(분야 표기와 인원이 다른 줄이면 \"...\" 로 이어서 한 근거로 복사)"
+      "근거가 원문에 없음: 어디서 \"근무예정지 서울지방중대범죄수사청(서울특별시 중구)\""
+    ]
+  },
+  {
+    "id": "manual-pen-haeundae-2027",
+    "title": "2027년 해운대도서관 동행실무사(열람지도원) 채용 공고",
+    "org": "부산광역시립해운대도서관",
+    "end": "2026-12-22",
+    "url": "https://www.pen.go.kr/main/na/ntt/selectNttInfo.do?mi=30367&nttSn=1186922",
+    "attempts": 1,
+    "last": "2026-12-21",
+    "reasons": [
+      "빈칸 문구가 5칸: 추출이 덜 됐을 수 있음"
+    ]
+  },
+  {
+    "id": "cleaneye-2026-B000193-000045",
+    "title": "제2026-87호직원 채용 공고(간호사)",
+    "org": "목포시의료원",
+    "end": "2026-12-28",
+    "url": "https://modupum.kr/cleaneye-copy/cleaneye-2026-B000193-000045/",
+    "attempts": 1,
+    "last": "2026-12-21",
+    "reasons": [
+      "병행 공고: 장애인 분야를 보여 주는 근거 문장이 없음"
+    ]
+  },
+  {
+    "id": "gojobs-402616",
+    "title": "법무부 법무과 공무직 근로자 제1차(장애인 제한경쟁) 채용 공고",
+    "org": "법무부",
+    "end": "2026-12-30",
+    "url": "https://modupum.kr/gojobs/402616/",
+    "attempts": 1,
+    "last": "2026-12-21",
+    "reasons": [
+      "요약 생성 실패: Gemini API HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
+    ]
+  },
+  {
+    "id": "308229",
+    "title": "한국저작권보호원 2027년도 온라인 모니터링단(온라인 저작권 침해 재택근로자) 채용 공고 (장애인)",
+    "org": "한국저작권보호원",
+    "end": "2027-01-05",
+    "url": "https://job.alio.go.kr/recruitview.do?idx=308229",
+    "attempts": 1,
+    "last": "2026-12-21",
+    "reasons": [
+      "요약 생성 실패: Gemini API HTTP 429: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
     ]
   }
 ]

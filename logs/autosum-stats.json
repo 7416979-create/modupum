@@ -342,12 +342,17 @@
     ]
   },
   "2026-12-21": {
-    "runs": 3,
-    "ok": 11,
-    "fail": 2,
+    "runs": 4,
+    "ok": 17,
+    "fail": 9,
     "failIds": [
       "manual-koagi-2026-4",
-      "cleaneye-2026-B000300-000009"
+      "cleaneye-2026-B000300-000009",
+      "gojobs-402183",
+      "manual-pen-haeundae-2027",
+      "cleaneye-2026-B000193-000045",
+      "gojobs-402616",
+      "308229"
     ]
   }
 }
