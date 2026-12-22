@@ -1,30 +1,4 @@
 {
-  "updatedAt": "2026-12-22 17:58",
-  "items": [
-    {
-      "id": "308259",
-      "title": "[안산병원] 2026년도 하반기 청년(체험형)인턴 장애전형 채용 공고",
-      "org": "근로복지공단",
-      "region": "경기",
-      "hires": 9,
-      "start": "2026-12-22",
-      "end": "2026-12-29",
-      "url": "https://job.alio.go.kr/recruitview.do?idx=308259",
-      "disabledOnly": true,
-      "mixed": true,
-      "mixedEvidence": "| 장애인 전형",
-      "mixedSource": "첨부: 261222 [안산병원] 26년도 하반기 청년(체험형)인턴 장애전형 채용 공고문.hwp"
-    },
-    {
-      "id": "308278",
-      "title": "[한국수자원공사] 청주권지사 사회형평적 인재 단기계약근로자(사무관리_서무보조) 채용 공고(장애인 제한채용)",
-      "org": "한국수자원공사",
-      "region": "충북",
-      "hires": 1,
-      "start": "2026-12-22",
-      "end": "2026-12-29",
-      "url": "https://job.alio.go.kr/recruitview.do?idx=308278",
-      "disabledOnly": true
-    }
-  ]
+  "updatedAt": "2026-12-22 18:34",
+  "items": []
 }
