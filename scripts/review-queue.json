@@ -338,8 +338,19 @@
       "addedAt": "2026-12-22T05:31:12.792Z",
       "checkedOn": "2026-12-22",
       "verdict": "확인 필요"
+    },
+    {
+      "id": "kead-218478",
+      "title": "[서울북부지사] 서울양원숲초 미화직 1명 모집(~12.28.)",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218478&menuId=MENU2201",
+      "end": "2026-12-28",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-22T05:46:29.535Z",
+      "checkedOn": "2026-12-22",
+      "verdict": "확인 필요"
     }
   ],
-  "checkedAt": "2026-12-22T05:31:59.604Z",
-  "koreaAt": "2026-12-22T05:31:59.604Z"
+  "checkedAt": "2026-12-22T05:47:16.243Z"
 }
