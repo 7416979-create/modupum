@@ -4,6 +4,7 @@
 
 import { readFile, writeFile } from 'node:fs/promises'
 import { loadHideIds, filterHidden } from './ai-review-lib.mjs' // AI 재검토에서 숨긴 공고 id 는 다시 올리지 않는다
+import { applyHydrogenGate } from './hydrogen-gate.mjs'
 import { loadHolidays, jobCollectDecision, isForced } from './workday-lib.mjs'
 import { enqueueSave } from './review-lib.mjs'
 import { listUrl, viewUrl, parseList, bodyLines, viewTitle, buildJob, mergeKead, isKead, KEAD_SOURCE_LABEL } from './kead-lib.mjs'
@@ -111,9 +112,10 @@ async function main() {
   if (r.duplicates.length) console.log(`KEAD: 이미 있는 공고와 겹쳐 제외 ${r.duplicates.join(', ')}`)
   // keadCheckedAt: KEAD 목록을 실제로 읽어 합친 시각(성공했을 때만 바뀐다). 서버에서 KEAD 수집이 되는지 배포된 jobs.json 으로 확인하는 데 쓴다.
   const stamp = kstNow.toISOString().slice(0, 16).replace('T', ' ')
-  const out = { ...data, updatedAt: stamp, keadCheckedAt: stamp, items: filterHidden(r.items, await loadHideIds()) }
+  const gated = await applyHydrogenGate(filterHidden(r.items, await loadHideIds()), { today })
+  const out = { ...data, updatedAt: stamp, keadCheckedAt: stamp, items: gated.published }
   await writeFile(jobsUrl, `${JSON.stringify(out, null, 2)}\n`)
-  console.log(`KEAD(${KEAD_SOURCE_LABEL}): 새로 본문 읽음 ${detail}건, 저장 ${r.added}건 추가`)
+  console.log(`KEAD(${KEAD_SOURCE_LABEL}): 새로 본문 읽음 ${detail}건, 저장 ${r.added}건 (하이드로젠 대기 ${gated.newlyHeld}건)`)
 }
 
 const decision = jobCollectDecision(today, await loadHolidays(), { force: isForced() })

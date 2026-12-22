@@ -6,6 +6,7 @@
 
 import { readFile, writeFile } from 'node:fs/promises'
 import { loadHideIds, filterHidden } from './ai-review-lib.mjs'
+import { applyHydrogenGate } from './hydrogen-gate.mjs'
 import { loadHolidays, jobCollectDecision, isForced } from './workday-lib.mjs'
 import { writeCopy, cleanupCopies, copyUrl, COPY_DIR } from './cleaneye-copy-lib.mjs'
 import { enqueueSave } from './review-lib.mjs'
@@ -329,9 +330,10 @@ async function main() {
   }
 
   const stamp = kstNow.toISOString().slice(0, 16).replace('T', ' ')
-  const out = { ...data, updatedAt: stamp, cleaneyeCheckedAt: stamp, items: filterHidden(r.items, await loadHideIds()) }
+  const gated = await applyHydrogenGate(filterHidden(r.items, await loadHideIds()), { today })
+  const out = { ...data, updatedAt: stamp, cleaneyeCheckedAt: stamp, items: gated.published }
   await writeFile(jobsUrl, `${JSON.stringify(out, null, 2)}\n`)
-  console.log(`클린아이: 저장 완료(${r.added}건 추가)`)
+  console.log(`클린아이: 저장 완료(${r.added}건 중 즉시 반영, 하이드로젠 대기 ${gated.newlyHeld}건)`)
 }
 
 const decision = jobCollectDecision(today, await loadHolidays(), { force: isForced() })

@@ -7,6 +7,7 @@ import { readAttachment } from './attach-lib.mjs'
 import { BASE, bodyLines } from './kead-lib.mjs'
 import { isDisabledOnlyTitle } from './gojobs-lib.mjs'
 import { specificUrl } from './dedupe-lib.mjs'
+import { applyHydrogenGate } from './hydrogen-gate.mjs'
 import { KOREA, judgeAll, alreadyOnSite, isKoreaCandidate, parseKorea, koreaBody, siteTitle, JOBABA, isJobabaCandidate, parseJobaba } from './queue-check-lib.mjs'
 
 const UA = 'modupum-bot (+https://modupum.kr)'
@@ -104,10 +105,11 @@ export async function main() {
 
   const add = confirmedJobs(queue).filter((j) => j.end >= today && !alreadyOnSite(j, data.items))
   const next = [...data.items, ...add].sort((a, b) => (a.end < b.end ? -1 : a.end > b.end ? 1 : 0))
-  console.log(`[점검] 올림 ${add.length}건, 확인 필요 ${items.filter((q) => q.status === 'pending').length}건${dry ? ' (시험: 저장 안 함)' : ''}`)
+  const gated = await applyHydrogenGate(next, { today, dry })
+  console.log(`[점검] 올림 후보 ${add.length}건(하이드로젠 대기 ${gated.newlyHeld}건), 확인 필요 ${items.filter((q) => q.status === 'pending').length}건${dry ? ' (시험: 저장 안 함)' : ''}`)
   if (dry) return
   await writeQueue(queue)
-  if (add.length) await writeFile(jobsUrl, `${JSON.stringify({ ...data, items: next }, null, 2)}\n`)
+  if (add.length) await writeFile(jobsUrl, `${JSON.stringify({ ...data, items: gated.published }, null, 2)}\n`)
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

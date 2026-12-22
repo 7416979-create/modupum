@@ -4,6 +4,7 @@
 
 import { readFile, writeFile } from 'node:fs/promises'
 import { loadHideIds, filterHidden } from './ai-review-lib.mjs' // AI 재검토에서 숨긴 공고 id 는 다시 올리지 않는다
+import { applyHydrogenGate } from './hydrogen-gate.mjs'
 import { buildJobs, listUrl, detailUrl, rowsOf } from './jobs-lib.mjs'
 import { GOJOBS_LIST, parseList, buildGojobs, mergeJobs, toJob } from './gojobs-lib.mjs'
 import { makeCopies, readManifest } from './gojobs-copy.mjs'
@@ -149,6 +150,9 @@ async function collectJobs() {
   })
   items = [...items, ...keepKead, ...keepCleaneye, ...keepReviewed].sort((a, b) => (a.end < b.end ? -1 : a.end > b.end ? 1 : 0))
   items = filterHidden(items, await loadHideIds())
+  const gated = await applyHydrogenGate(items, { today })
+  items = gated.published
+  if (gated.newlyHeld) console.log(`하이드로젠 컨펌 대기: 새 공고 ${gated.newlyHeld}건 보류`)
   const out = { sample: false, updatedAt: kstNow.toISOString().slice(0, 16).replace('T', ' '), items }
   await writeFile(new URL('../public/data/jobs.json', import.meta.url), `${JSON.stringify(out, null, 2)}\n`)
   console.log(`일자리: 전체 ${all.length}건 중 ${items.length}건 저장`)

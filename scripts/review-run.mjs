@@ -3,6 +3,7 @@
 // 키: GEMINI_API_KEY 환경변수(GitHub Secret). 값은 출력·기록하지 않는다. 키가 없으면 호출 없이 건너뛴다.
 import { readFile, writeFile } from 'node:fs/promises'
 import { readQueue, writeQueue, isDue, batchOf, buildPrompt, parseVerdicts, applyVerdicts, confirmedJobs, INTERVAL_DAYS, MAX_BATCH } from './review-lib.mjs'
+import { applyHydrogenGate } from './hydrogen-gate.mjs'
 
 const UA = 'modupum-bot (+https://modupum.kr)'
 const MODEL = process.env.REVIEW_GEMINI_MODEL || 'gemini-2.5-flash'
@@ -53,11 +54,13 @@ const syncJobs = async (queue) => {
   const data = JSON.parse(await readFile(jobsUrl, 'utf8'))
   const items = Array.isArray(data.items) ? data.items : []
   const have = new Set(items.map((j) => j.id))
-  const add = confirmedJobs(queue).filter((j) => !have.has(j.id) && j.end >= new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10))
+  const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10)
+  const add = confirmedJobs(queue).filter((j) => !have.has(j.id) && j.end >= today)
   if (add.length === 0) return 0
   const next = [...items, ...add].sort((a, b) => (a.end < b.end ? -1 : a.end > b.end ? 1 : 0))
-  await writeFile(jobsUrl, `${JSON.stringify({ ...data, items: next }, null, 2)}\n`)
-  return add.length
+  const gated = await applyHydrogenGate(next, { today })
+  await writeFile(jobsUrl, `${JSON.stringify({ ...data, items: gated.published }, null, 2)}\n`)
+  return gated.published.length - items.length
 }
 
 const summary = (queue) => {
