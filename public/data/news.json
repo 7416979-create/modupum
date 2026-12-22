@@ -67,6 +67,14 @@
       "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72351"
     },
     {
+      "id": "seoul-welfare-585356",
+      "title": "(일정변경)(#서초구)'디에이치 반포124' 서울시 장애인 특별공급 기관추천 일정 3차 변경 안내",
+      "summary": "(일정변경)(#서초구)'디에이치 반포124' 서울시 장애인 특별공급 기관추천 일정 3차 변경 안내",
+      "source": "서울시 복지 소식",
+      "date": "2026-12-22",
+      "url": "https://news.seoul.go.kr/welfare/archives/585356"
+    },
+    {
       "id": "mohw-1493094",
       "title": "발달장애인 지원 10년의 여정, 함께 만든 권리가 보통의 삶 향한 변화로",
       "summary": "보건복지부(장관 정은경)와 한국장애인개발원(원장 김정열)은 12월 21일(월) 아르떼서울(서울특별시 양천구 소재)에서 「2026년 발달장애인 지원사업 10주년 성과 공유회(이하 '성과 공유회')」와 정책 세미나를 개최하였다.",
@@ -2636,19 +2644,6 @@
       "category": "주거·청약",
       "relevance": "핵심생활",
       "subTag": "특공 신청안내",
-      "briefCheckedAt": "2026-12-08"
-    },
-    {
-      "id": "seoul-welfare-584455",
-      "title": "(일정변경)(#중랑구)'중화역 라온프라이빗 센트로' 서울시 장애인 특별공급 기관추천 일정 3차 변경 안내",
-      "summary": "(일정변경)(#중랑구)'중화역 라온프라이빗 센트로' 서울시 장애인 특별공급 기관추천 일정 3차 변경 안내",
-      "source": "서울시 복지 소식",
-      "date": "2026-11-05",
-      "url": "https://news.seoul.go.kr/welfare/archives/584455",
-      "license": "KOGL_4_LINK_ONLY",
-      "category": "주거·청약",
-      "relevance": "핵심생활",
-      "subTag": "특공 일정변경",
       "briefCheckedAt": "2026-12-08"
     }
   ]
