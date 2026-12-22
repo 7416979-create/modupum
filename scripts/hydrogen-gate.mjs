@@ -76,8 +76,11 @@ export const applyHydrogenGate = async (
     today,
   })
   if (!dry) {
-    const stamp = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 16).replace('T', ' ')
-    await writeFile(pendingFile, `${JSON.stringify({ updatedAt: stamp, items: res.pending }, null, 2)}\n`)
+    const prevItems = Array.isArray(pendingData?.items) ? pendingData.items : []
+    if (JSON.stringify(res.pending) !== JSON.stringify(prevItems)) {
+      const stamp = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 16).replace('T', ' ')
+      await writeFile(pendingFile, `${JSON.stringify({ updatedAt: stamp, items: res.pending }, null, 2)}\n`)
+    }
   }
   return res
 }

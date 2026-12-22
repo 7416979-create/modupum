@@ -54,6 +54,8 @@ function Badges({ period, region, full, short }) {
 
 // NEW: 제목 텍스트 바로 뒤에 inline. 스크린리더는 '제목, 새 글' 순으로 읽는다.
 const NewMark = ({ on }) => on ? <><span className="st-badge st-new st-after" aria-hidden="true">NEW</span><span className="sr">, 새 글</span></> : null
+const MILD_ONLY_RE = /경증\s*(?:장애인)?\s*만\s*채용/
+const isMildOnly = (j) => j?.mildOnly === true || MILD_ONLY_RE.test([j?.title, j?.disabledEvidence, ...(j?.notes ?? [])].filter(Boolean).join(' '))
 
 const PAGE_SIZE = 10
 
@@ -855,7 +857,7 @@ function Jobs({ focusId = '' }) {
             <li key={i.id} className="item" data-job-id={String(i.id)}>
               <details onToggle={(e) => { if (e.currentTarget.open) { try { window.umami?.track('easy-open', { type: 'job' }) } catch { /* 무시 */ } } }}>
                 <summary>
-                  <h2><Badges period={periodOf(today(), { end: i.end })} region={needsRegion(i, 'jobs')} />{orgLabel(i.title, i.org)}<NewMark on={isNew(today(), i.start)} />{i.mixed && <span className="mixed-chip">장애인 구분모집</span>}{payShort(i.easy?.급여) && <span className="job-pay">급여 {payShort(i.easy.급여)}</span>}</h2>
+                  <h2><Badges period={periodOf(today(), { end: i.end })} region={needsRegion(i, 'jobs')} />{orgLabel(i.title, i.org)}<NewMark on={isNew(today(), i.start)} />{i.mixed && <span className="mixed-chip">장애인 구분모집</span>}{isMildOnly(i) && <span className="mild-chip">경증만 채용</span>}{payShort(i.easy?.급여) && <span className="job-pay">급여 {payShort(i.easy.급여)}</span>}</h2>
                   <span className={`sum-tag dday${soon ? ' soon' : ''}`}>{left === 0 ? '오늘 마감' : `마감 ${left}일 남음${i.end ? ` · ${String(i.end).slice(5).replace('-', '.')}` : ''}`}</span>
                 </summary>
                 <div className="detail">
@@ -881,6 +883,9 @@ function Jobs({ focusId = '' }) {
                   </dl>
                   {i.mixed && (
                     <p className="period-note"><strong>장애인 구분모집 공고예요.</strong> 해당 분야를 공고에서 꼭 확인하세요.{(i.mixedFields ?? []).length > 0 ? <><br />해당 분야: {i.mixedFields.join(' / ')}</> : null}{i.mixedEvidence ? <><br />공고에 적힌 글: {i.mixedEvidence}</> : null}</p>
+                  )}
+                  {isMildOnly(i) && (
+                    <p className="period-note mild-note"><strong>경증만 채용</strong> 공고예요. 지원 전 장애 정도 요건을 꼭 확인하세요.</p>
                   )}
                   {i.disabledEvidence ? <p className="period-note">전형 근거: {i.disabledEvidence}</p> : null}
                   {(i.notes ?? []).map((n) => (

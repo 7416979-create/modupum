@@ -15,6 +15,7 @@ import { confirmedJobs } from './review-lib.mjs'
 export const RESULT_FILE = process.env.HYDROGEN_RESULT_FILE || new URL('./hydrogen-result.json', import.meta.url)
 export const MIXED_CACHE_FILE = process.env.CLEANEYE_MIXED_CACHE_FILE || new URL('./cleaneye-mixed-cache.json', import.meta.url)
 const VERDICTS = new Set(['전용', '아님', '애매'])
+const MILD_ONLY_RE = /경증\s*(?:장애인)?\s*만\s*채용/
 const normLen = (s) => String(s ?? '').replace(/\s+/g, '').length
 const byEnd = (a, b) => String(a?.end ?? '').localeCompare(String(b?.end ?? ''))
 
@@ -71,8 +72,16 @@ export const applyHydrogenResults = (
     log[id] = { verdict, reason, quote, title: targetTitle, at: nowIso, by: 'hydrogen' }
 
     if (verdict === '전용') {
-      confirmed[id] = { at: today, verdict: '전용', quote, reason, org: targetOrg, title: targetTitle, end: targetEnd }
-      const itemToPublish = pendingItem || existingJob || queueConfirmedMap.get(id)
+      const isMild = raw.mildOnly === true || MILD_ONLY_RE.test(`${quote} ${reason} ${targetTitle}`)
+      confirmed[id] = { at: today, verdict: '전용', quote, reason, org: targetOrg, title: targetTitle, end: targetEnd, ...(isMild ? { mildOnly: true } : {}) }
+      let itemToPublish = pendingItem || existingJob || queueConfirmedMap.get(id)
+      if (itemToPublish) {
+        itemToPublish = {
+          ...itemToPublish,
+          ...(isMild ? { mildOnly: true } : {}),
+          ...(!itemToPublish.region && raw.region ? { region: String(raw.region).trim() } : {}),
+        }
+      }
       if (itemToPublish && (!itemToPublish.end || itemToPublish.end >= today)) {
         jobById.set(id, itemToPublish)
       }
