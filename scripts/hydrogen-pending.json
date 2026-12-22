@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22 10:23",
+  "updatedAt": "2026-12-22 10:32",
   "items": [
     {
       "id": "kead-218458",
@@ -19,6 +19,20 @@
         "evidenceUrl": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218458&menuId=MENU2201",
         "judgedAt": "2026-12-22T00:56:03.070Z"
       }
+    },
+    {
+      "id": "gojobs-402693",
+      "title": "[여수출입국·외국인사무소] 2026년도 제1회 공무직근로자(사무보조원) 장애인 제한경쟁 채용 재공고",
+      "org": "법무부 여수출입국.외국인사무소",
+      "region": "",
+      "hires": null,
+      "start": "2026-12-22",
+      "end": "2026-12-30",
+      "url": "https://modupum.kr/gojobs/402693/",
+      "disabledOnly": true,
+      "orgType": "국가기관",
+      "source": "나라일터",
+      "copiedAt": "2026-12-22 10:27"
     }
   ]
 }
