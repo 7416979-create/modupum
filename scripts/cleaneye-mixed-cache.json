@@ -1,873 +1,874 @@
 {
- "updatedAt": "2026-12-23",
- "items": {
-  "cleaneye-2026-B000897-000005": {
-   "state": "no",
-   "end": "2026-12-29",
-   "tries": 0,
-   "checkedAt": "2026-12-15"
-  },
-  "cleaneye-2026-B000553-000475": {
-   "state": "no",
-   "end": "2026-12-24",
-   "tries": 0,
-   "checkedAt": "2026-12-15"
-  },
-  "cleaneye-2026-B000551-000025": {
-   "state": "no",
-   "evidence": "② 장애인 제한경쟁의 경우, 장애인 증명서 1부",
-   "source": "첨부: (재)경기대진테크노파크_유기계약직_채용_공고.pdf",
-   "end": "2026-12-29",
-   "tries": 0,
-   "checkedAt": "2026-12-15",
-   "why": "제출서류 안내에만 나오고 채용은 1명 공개채용, 장애인은 가산점 3%(원문 확인 12-21)"
-  },
-  "cleaneye-2026-B000502-000116": {
-   "state": "no",
-   "end": "2026-12-24",
-   "tries": 0,
-   "checkedAt": "2026-12-15",
-   "why": "지원서 장애사항 칸 안내(장애인만 뽑는 공고 아님)"
-  },
-  "cleaneye-2026-B000502-000115": {
-   "state": "no",
-   "end": "2026-12-24",
-   "tries": 0,
-   "checkedAt": "2026-12-15",
-   "why": "지원서 장애사항 칸 안내(장애인만 뽑는 공고 아님)"
-  },
-  "cleaneye-2026-B000502-000114": {
-   "state": "no",
-   "end": "2026-12-24",
-   "tries": 0,
-   "checkedAt": "2026-12-15",
-   "why": "지원서 장애사항 칸 안내(장애인만 뽑는 공고 아님)"
-  },
-  "cleaneye-2026-B000502-000113": {
-   "state": "no",
-   "end": "2026-12-24",
-   "tries": 0,
-   "checkedAt": "2026-12-15",
-   "why": "지원서 장애사항 칸 안내(장애인만 뽑는 공고 아님)"
-  },
-  "cleaneye-2026-B000419-000009": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-15"
-  },
-  "cleaneye-2026-B000281-000036": {
-   "state": "noText",
-   "why": "첨부 없음",
-   "end": "2026-12-24",
-   "tries": 3,
-   "checkedAt": "2026-12-16"
-  },
-  "cleaneye-2026-B000281-000035": {
-   "state": "noText",
-   "why": "첨부 없음",
-   "end": "2026-12-24",
-   "tries": 3,
-   "checkedAt": "2026-12-16"
-  },
-  "cleaneye-2026-B000281-000034": {
-   "state": "noText",
-   "why": "첨부 없음",
-   "end": "2026-12-24",
-   "tries": 3,
-   "checkedAt": "2026-12-16"
-  },
-  "cleaneye-2026-B000267-000019": {
-   "state": "no",
-   "end": "2026-12-25",
-   "tries": 0,
-   "checkedAt": "2026-12-15"
-  },
-  "cleaneye-2026-B000156-000004": {
-   "state": "no",
-   "end": "2026-12-25",
-   "tries": 0,
-   "checkedAt": "2026-12-15"
-  },
-  "cleaneye-2026-B000869-000011": {
-   "state": "no",
-   "end": "2026-12-30",
-   "tries": 0,
-   "checkedAt": "2026-12-16"
-  },
-  "cleaneye-2026-B000866-000003": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-16"
-  },
-  "cleaneye-2026-B000760-000030": {
-   "state": "no",
-   "end": "2027-01-07",
-   "tries": 0,
-   "checkedAt": "2026-12-16"
-  },
-  "cleaneye-2026-B000629-000017": {
-   "state": "no",
-   "end": "2026-12-31",
-   "tries": 0,
-   "checkedAt": "2026-12-16"
-  },
-  "cleaneye-2026-B000617-000006": {
-   "state": "no",
-   "end": "2026-12-27",
-   "tries": 0,
-   "checkedAt": "2026-12-16"
-  },
-  "cleaneye-2026-B000431-000005": {
-   "state": "noText",
-   "why": "첨부 없음",
-   "end": "2026-12-24",
-   "tries": 3,
-   "checkedAt": "2026-12-16"
-  },
-  "cleaneye-2026-B000553-000476": {
-   "state": "no",
-   "end": "2026-12-29",
-   "tries": 0,
-   "checkedAt": "2026-12-16"
-  },
-  "cleaneye-2027-B000627-000008": {
-   "state": "noText",
-   "why": "첨부 없음",
-   "end": "2026-12-23",
-   "tries": 3,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-B000340-000011": {
-   "state": "no",
-   "end": "2026-12-31",
-   "tries": 0,
-   "checkedAt": "2026-12-16"
-  },
-  "cleaneye-2026-B000145-000022": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-16"
-  },
-  "cleaneye-2026-2007100381-000082": {
-   "state": "no",
-   "end": "2026-12-23",
-   "tries": 0,
-   "checkedAt": "2026-12-16"
-  },
-  "cleaneye-2026-B000127-000006": {
-   "state": "no",
-   "end": "2026-12-24",
-   "tries": 0,
-   "checkedAt": "2026-12-16"
-  },
-  "cleaneye-2026-2021000003-000024": {
-   "state": "yes",
-   "evidence": "고령 장애인 구분모집",
-   "source": "첨부: (2026-45)2027년 평창군시설관리공단 기간제근로자 공개경쟁채용 공고문.hwpx",
-   "end": "2026-12-23",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-B000762-000017": {
-   "state": "no",
-   "end": "2026-12-27",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-B000639-000022": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-17",
-   "why": "지원서 장애사항 칸 안내(장애인만 뽑는 공고 아님)"
-  },
-  "cleaneye-2026-B000138-000035": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-2021000003-000023": {
-   "state": "yes",
-   "evidence": "고령 장애인 구분모집",
-   "source": "첨부: (2026-45)2027년 평창군시설관리공단 기간제근로자 공개경쟁채용 공고문.hwpx",
-   "end": "2026-12-23",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-2021000003-000022": {
-   "state": "yes",
-   "evidence": "고령 장애인 구분모집",
-   "source": "첨부: (2026-45)2027년 평창군시설관리공단 기간제근로자 공개경쟁채용 공고문.hwpx",
-   "end": "2026-12-23",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-2021000003-000021": {
-   "state": "noText",
-   "why": "첨부 없음",
-   "end": "2026-12-23",
-   "tries": 2,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-2021000003-000020": {
-   "state": "yes",
-   "evidence": "고령 장애인 구분모집",
-   "source": "첨부: (2026-45)2027년 평창군시설관리공단 기간제근로자 공개경쟁채용 공고문.hwpx",
-   "end": "2026-12-23",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-2007100318-000164": {
-   "state": "no",
-   "end": "2026-12-23",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-2007100278-000031": {
-   "state": "no",
-   "end": "2026-12-27",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2027-B000627-000009": {
-   "state": "noText",
-   "why": "첨부 없음",
-   "end": "2026-12-24",
-   "tries": 2,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-2011000003-000063": {
-   "state": "no",
-   "end": "2026-12-30",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-2007100256-000015": {
-   "state": "no",
-   "end": "2027-01-04",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-2007100381-000084": {
-   "state": "no",
-   "end": "2026-12-23",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-2007100381-000083": {
-   "state": "no",
-   "end": "2026-12-23",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-2007100287-000094": {
-   "state": "no",
-   "end": "2026-12-31",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-B000813-000004": {
-   "state": "no",
-   "end": "2026-12-27",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-B000397-000115": {
-   "state": "no",
-   "end": "2026-12-27",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-B000397-000114": {
-   "state": "no",
-   "end": "2026-12-27",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-B000397-000112": {
-   "state": "noText",
-   "why": "첨부 없음",
-   "end": "2026-12-27",
-   "tries": 1,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-B000397-000111": {
-   "state": "no",
-   "end": "2026-12-27",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-B000397-000110": {
-   "state": "no",
-   "end": "2026-12-27",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-B000397-000109": {
-   "state": "no",
-   "end": "2026-12-27",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-B000397-000108": {
-   "state": "no",
-   "end": "2026-12-27",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-B000397-000107": {
-   "state": "no",
-   "end": "2026-12-27",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-B000397-000106": {
-   "state": "no",
-   "end": "2026-12-27",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-B000397-000105": {
-   "state": "no",
-   "end": "2026-12-27",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
-  "cleaneye-2026-B000995-000001": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-18"
-  },
-  "cleaneye-2026-B000931-000017": {
-   "state": "no",
-   "end": "2026-12-25",
-   "tries": 0,
-   "checkedAt": "2026-12-18"
-  },
-  "cleaneye-2026-B000453-000054": {
-   "state": "no",
-   "end": "2026-12-24",
-   "tries": 0,
-   "checkedAt": "2026-12-18"
-  },
-  "cleaneye-2026-B000453-000053": {
-   "state": "no",
-   "end": "2026-12-24",
-   "tries": 0,
-   "checkedAt": "2026-12-18"
-  },
-  "cleaneye-2026-B000416-000011": {
-   "state": "no",
-   "end": "2026-12-24",
-   "tries": 0,
-   "checkedAt": "2026-12-18"
-  },
-  "cleaneye-2026-B000371-000033": {
-   "state": "no",
-   "end": "2026-12-29",
-   "tries": 0,
-   "checkedAt": "2026-12-18"
-  },
-  "cleaneye-2026-B000357-000006": {
-   "state": "no",
-   "end": "2027-01-07",
-   "tries": 0,
-   "checkedAt": "2026-12-18"
-  },
-  "cleaneye-2026-B000553-000480": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-18"
-  },
-  "cleaneye-2026-B000553-000479": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-18"
-  },
-  "cleaneye-2026-B000553-000478": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-18"
-  },
-  "cleaneye-2026-B000553-000477": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-18"
-  },
-  "cleaneye-2026-B000493-000013": {
-   "state": "no",
-   "end": "2026-12-31",
-   "tries": 0,
-   "checkedAt": "2026-12-18"
-  },
-  "cleaneye-2026-B000493-000012": {
-   "state": "no",
-   "end": "2026-12-31",
-   "tries": 0,
-   "checkedAt": "2026-12-18"
-  },
-  "cleaneye-2026-B000427-000045": {
-   "state": "no",
-   "end": "2026-12-29",
-   "tries": 0,
-   "checkedAt": "2026-12-18"
-  },
-  "cleaneye-2026-B000352-000009": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-18"
-  },
-  "cleaneye-2027-B000620-000001": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-18"
-  },
-  "cleaneye-2026-B000836-000012": {
-   "state": "no",
-   "end": "2026-12-24",
-   "tries": 0,
-   "checkedAt": "2026-12-18"
-  },
-  "cleaneye-2026-B000623-000017": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-18"
-  },
-  "cleaneye-2026-B000566-000019": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-18"
-  },
-  "cleaneye-2026-B000553-000482": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-18"
-  },
-  "cleaneye-2026-B000553-000481": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-18"
-  },
-  "cleaneye-2026-B000539-000053": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-18"
-  },
-  "cleaneye-2026-B000286-000009": {
-   "state": "no",
-   "end": "2026-12-23",
-   "tries": 0,
-   "checkedAt": "2026-12-18"
-  },
-  "cleaneye-2027-B000827-000004": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-21"
-  },
-  "cleaneye-2027-B000448-000001": {
-   "state": "no",
-   "end": "2026-12-31",
-   "tries": 0,
-   "checkedAt": "2026-12-21"
-  },
-  "cleaneye-2026-B000981-000002": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-21"
-  },
-  "cleaneye-2026-B000981-000001": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-21"
-  },
-  "cleaneye-2026-B000931-000021": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-21"
-  },
-  "cleaneye-2026-B000931-000020": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-21"
-  },
-  "cleaneye-2026-B000931-000019": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-21"
-  },
-  "cleaneye-2026-B000931-000018": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-21"
-  },
-  "cleaneye-2026-B000852-000014": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-21"
-  },
-  "cleaneye-2026-B000987-000011": {
-   "state": "no",
-   "end": "2026-12-31",
-   "tries": 0,
-   "checkedAt": "2026-12-21"
-  },
-  "cleaneye-2026-B000489-000004": {
-   "state": "no",
-   "end": "2026-12-31",
-   "tries": 0,
-   "checkedAt": "2026-12-21"
-  },
-  "cleaneye-2026-B000446-000043": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-21"
-  },
-  "cleaneye-2026-B000413-000039": {
-   "state": "no",
-   "end": "2027-01-08",
-   "tries": 0,
-   "checkedAt": "2026-12-21"
-  },
-  "cleaneye-2026-B000396-000015": {
-   "state": "noText",
-   "why": "첨부 없음",
-   "end": "2026-12-31",
-   "tries": 3,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2026-B000300-000009": {
-   "state": "yes",
-   "evidence": "❍ 운영직 (장애인 제한경쟁채용 분야/ 기간제 근로자)",
-   "source": "첨부: 1. 채용공고문.hwp",
-   "end": "2027-01-04",
-   "tries": 0,
-   "checkedAt": "2026-12-21"
-  },
-  "cleaneye-2026-B000287-000002": {
-   "state": "no",
-   "end": "2026-12-29",
-   "tries": 0,
-   "checkedAt": "2026-12-21"
-  },
-  "cleaneye-2026-B000272-000018": {
-   "state": "no",
-   "end": "2026-12-31",
-   "tries": 0,
-   "checkedAt": "2026-12-21"
-  },
-  "cleaneye-2026-B000137-000073": {
-   "state": "no",
-   "end": "2026-12-31",
-   "tries": 0,
-   "checkedAt": "2026-12-21"
-  },
-  "cleaneye-2026-B000895-000003": {
-   "state": "no",
-   "end": "2026-12-31",
-   "tries": 0,
-   "checkedAt": "2026-12-21"
-  },
-  "cleaneye-2026-B000256-000015": {
-   "state": "no",
-   "end": "2026-12-31",
-   "tries": 0,
-   "checkedAt": "2026-12-21"
-  },
-  "cleaneye-2026-B000256-000014": {
-   "state": "no",
-   "end": "2026-12-31",
-   "tries": 0,
-   "checkedAt": "2026-12-21"
-  },
-  "cleaneye-2026-B000194-000008": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-21"
-  },
-  "cleaneye-2026-B000193-000045": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-21",
-   "why": "지원서 장애사항 칸 안내(장애인만 뽑는 공고 아님)"
-  },
-  "cleaneye-2026-B000137-000074": {
-   "state": "no",
-   "end": "2026-12-31",
-   "tries": 0,
-   "checkedAt": "2026-12-21"
-  },
-  "cleaneye-2026-2023000006-000008": {
-   "state": "no",
-   "end": "2026-12-27",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2027-B000827-000005": {
-   "state": "no",
-   "end": "2026-12-31",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2027-B000546-000004": {
-   "state": "no",
-   "end": "2027-01-11",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2027-B000546-000003": {
-   "state": "no",
-   "end": "2027-01-11",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2027-B000546-000002": {
-   "state": "no",
-   "end": "2027-01-11",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2027-B000546-000001": {
-   "state": "no",
-   "end": "2027-01-11",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2026-B000972-000012": {
-   "state": "no",
-   "end": "2026-12-30",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2026-B000553-000486": {
-   "state": "no",
-   "end": "2027-01-04",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2026-B000553-000485": {
-   "state": "no",
-   "end": "2027-01-04",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2026-B000511-000029": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2026-B000398-000045": {
-   "state": "no",
-   "end": "2027-01-02",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2027-2007100247-000001": {
-   "state": "no",
-   "end": "2027-01-04",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2026-B000686-000038": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2026-2008000009-000077": {
-   "state": "no",
-   "end": "2026-12-31",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2026-2007100318-000172": {
-   "state": "no",
-   "end": "2026-12-29",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2026-2007100284-000038": {
-   "state": "no",
-   "end": "2027-01-06",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2026-B000429-000006": {
-   "state": "no",
-   "end": "2027-01-02",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2026-B000193-000048": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2026-B000193-000047": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2026-B000841-000016": {
-   "state": "no",
-   "end": "2027-01-07",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2026-B000686-000039": {
-   "state": "no",
-   "end": "2027-01-05",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2026-2007100322-000046": {
-   "state": "no",
-   "end": "2026-12-29",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2026-2007100276-000012": {
-   "state": "no",
-   "end": "2027-01-04",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2026-B000193-000046": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2026-B000058-000027": {
-   "state": "no",
-   "end": "2026-12-31",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2026-2008000012-000024": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2026-2008000012-000023": {
-   "state": "no",
-   "end": "2026-12-28",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2026-2008000009-000074": {
-   "state": "no",
-   "end": "2026-12-30",
-   "tries": 0,
-   "checkedAt": "2026-12-22"
-  },
-  "cleaneye-2027-B000849-000001": {
-   "state": "no",
-   "end": "2026-12-31",
-   "tries": 0,
-   "checkedAt": "2026-12-23"
-  },
-  "cleaneye-2027-B000443-000002": {
-   "state": "no",
-   "end": "2027-01-05",
-   "tries": 0,
-   "checkedAt": "2026-12-23"
-  },
-  "cleaneye-2026-B000839-000007": {
-   "state": "review",
-   "evidence": "장애인 전형의 경우",
-   "source": "첨부: 1. 시흥시청소년청년재단 제6회 채용 공고문.pdf",
-   "title": "2026년 제6회 시흥시청소년청년재단 공개경쟁 직원채용(공무직,기간제) 시행 공고",
-   "why": "일일 하이드로젠 검토 대기",
-   "end": "2027-01-02",
-   "tries": 0,
-   "checkedAt": "2026-12-23"
-  },
-  "cleaneye-2026-B000684-000011": {
-   "state": "no",
-   "end": "2027-01-12",
-   "tries": 0,
-   "checkedAt": "2026-12-23"
-  },
-  "cleaneye-2026-B000480-000008": {
-   "state": "no",
-   "end": "2026-12-31",
-   "tries": 0,
-   "checkedAt": "2026-12-23"
-  },
-  "cleaneye-2026-B000370-000059": {
-   "state": "no",
-   "end": "2027-01-03",
-   "tries": 0,
-   "checkedAt": "2026-12-23"
-  },
-  "cleaneye-2026-B000148-000011": {
-   "state": "no",
-   "end": "2027-01-12",
-   "tries": 0,
-   "checkedAt": "2026-12-23"
-  },
-  "cleaneye-2026-B000131-000011": {
-   "state": "no",
-   "end": "2026-12-29",
-   "tries": 0,
-   "checkedAt": "2026-12-23"
-  },
-  "cleaneye-2026-2022000003-000018": {
-   "state": "noText",
-   "why": "첨부 없음",
-   "end": "2027-01-06",
-   "tries": 1,
-   "checkedAt": "2026-12-23"
-  },
-  "cleaneye-2026-2022000003-000017": {
-   "state": "no",
-   "end": "2027-01-06",
-   "tries": 0,
-   "checkedAt": "2026-12-23"
-  },
-  "cleaneye-2026-2007100290-000042": {
-   "state": "no",
-   "end": "2026-12-27",
-   "tries": 0,
-   "checkedAt": "2026-12-23"
-  },
-  "cleaneye-2026-2007100250-000007": {
-   "state": "noText",
-   "why": "첨부 없음",
-   "end": "2026-12-30",
-   "tries": 1,
-   "checkedAt": "2026-12-23"
+  "updatedAt": "2026-12-23",
+  "items": {
+    "cleaneye-2026-B000897-000005": {
+      "state": "no",
+      "end": "2026-12-29",
+      "tries": 0,
+      "checkedAt": "2026-12-15"
+    },
+    "cleaneye-2026-B000553-000475": {
+      "state": "no",
+      "end": "2026-12-24",
+      "tries": 0,
+      "checkedAt": "2026-12-15"
+    },
+    "cleaneye-2026-B000551-000025": {
+      "state": "no",
+      "evidence": "② 장애인 제한경쟁의 경우, 장애인 증명서 1부",
+      "source": "첨부: (재)경기대진테크노파크_유기계약직_채용_공고.pdf",
+      "end": "2026-12-29",
+      "tries": 0,
+      "checkedAt": "2026-12-15",
+      "why": "제출서류 안내에만 나오고 채용은 1명 공개채용, 장애인은 가산점 3%(원문 확인 12-21)"
+    },
+    "cleaneye-2026-B000502-000116": {
+      "state": "no",
+      "end": "2026-12-24",
+      "tries": 0,
+      "checkedAt": "2026-12-15",
+      "why": "지원서 장애사항 칸 안내(장애인만 뽑는 공고 아님)"
+    },
+    "cleaneye-2026-B000502-000115": {
+      "state": "no",
+      "end": "2026-12-24",
+      "tries": 0,
+      "checkedAt": "2026-12-15",
+      "why": "지원서 장애사항 칸 안내(장애인만 뽑는 공고 아님)"
+    },
+    "cleaneye-2026-B000502-000114": {
+      "state": "no",
+      "end": "2026-12-24",
+      "tries": 0,
+      "checkedAt": "2026-12-15",
+      "why": "지원서 장애사항 칸 안내(장애인만 뽑는 공고 아님)"
+    },
+    "cleaneye-2026-B000502-000113": {
+      "state": "no",
+      "end": "2026-12-24",
+      "tries": 0,
+      "checkedAt": "2026-12-15",
+      "why": "지원서 장애사항 칸 안내(장애인만 뽑는 공고 아님)"
+    },
+    "cleaneye-2026-B000419-000009": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-15"
+    },
+    "cleaneye-2026-B000281-000036": {
+      "state": "noText",
+      "why": "첨부 없음",
+      "end": "2026-12-24",
+      "tries": 3,
+      "checkedAt": "2026-12-16"
+    },
+    "cleaneye-2026-B000281-000035": {
+      "state": "noText",
+      "why": "첨부 없음",
+      "end": "2026-12-24",
+      "tries": 3,
+      "checkedAt": "2026-12-16"
+    },
+    "cleaneye-2026-B000281-000034": {
+      "state": "noText",
+      "why": "첨부 없음",
+      "end": "2026-12-24",
+      "tries": 3,
+      "checkedAt": "2026-12-16"
+    },
+    "cleaneye-2026-B000267-000019": {
+      "state": "no",
+      "end": "2026-12-25",
+      "tries": 0,
+      "checkedAt": "2026-12-15"
+    },
+    "cleaneye-2026-B000156-000004": {
+      "state": "no",
+      "end": "2026-12-25",
+      "tries": 0,
+      "checkedAt": "2026-12-15"
+    },
+    "cleaneye-2026-B000869-000011": {
+      "state": "no",
+      "end": "2026-12-30",
+      "tries": 0,
+      "checkedAt": "2026-12-16"
+    },
+    "cleaneye-2026-B000866-000003": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-16"
+    },
+    "cleaneye-2026-B000760-000030": {
+      "state": "no",
+      "end": "2027-01-07",
+      "tries": 0,
+      "checkedAt": "2026-12-16"
+    },
+    "cleaneye-2026-B000629-000017": {
+      "state": "no",
+      "end": "2026-12-31",
+      "tries": 0,
+      "checkedAt": "2026-12-16"
+    },
+    "cleaneye-2026-B000617-000006": {
+      "state": "no",
+      "end": "2026-12-27",
+      "tries": 0,
+      "checkedAt": "2026-12-16"
+    },
+    "cleaneye-2026-B000431-000005": {
+      "state": "noText",
+      "why": "첨부 없음",
+      "end": "2026-12-24",
+      "tries": 3,
+      "checkedAt": "2026-12-16"
+    },
+    "cleaneye-2026-B000553-000476": {
+      "state": "no",
+      "end": "2026-12-29",
+      "tries": 0,
+      "checkedAt": "2026-12-16"
+    },
+    "cleaneye-2027-B000627-000008": {
+      "state": "noText",
+      "why": "첨부 없음",
+      "end": "2026-12-23",
+      "tries": 3,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-B000340-000011": {
+      "state": "no",
+      "end": "2026-12-31",
+      "tries": 0,
+      "checkedAt": "2026-12-16"
+    },
+    "cleaneye-2026-B000145-000022": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-16"
+    },
+    "cleaneye-2026-2007100381-000082": {
+      "state": "no",
+      "end": "2026-12-23",
+      "tries": 0,
+      "checkedAt": "2026-12-16"
+    },
+    "cleaneye-2026-B000127-000006": {
+      "state": "no",
+      "end": "2026-12-24",
+      "tries": 0,
+      "checkedAt": "2026-12-16"
+    },
+    "cleaneye-2026-2021000003-000024": {
+      "state": "yes",
+      "evidence": "고령 장애인 구분모집",
+      "source": "첨부: (2026-45)2027년 평창군시설관리공단 기간제근로자 공개경쟁채용 공고문.hwpx",
+      "end": "2026-12-23",
+      "tries": 0,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-B000762-000017": {
+      "state": "no",
+      "end": "2026-12-27",
+      "tries": 0,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-B000639-000022": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-17",
+      "why": "지원서 장애사항 칸 안내(장애인만 뽑는 공고 아님)"
+    },
+    "cleaneye-2026-B000138-000035": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-2021000003-000023": {
+      "state": "yes",
+      "evidence": "고령 장애인 구분모집",
+      "source": "첨부: (2026-45)2027년 평창군시설관리공단 기간제근로자 공개경쟁채용 공고문.hwpx",
+      "end": "2026-12-23",
+      "tries": 0,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-2021000003-000022": {
+      "state": "yes",
+      "evidence": "고령 장애인 구분모집",
+      "source": "첨부: (2026-45)2027년 평창군시설관리공단 기간제근로자 공개경쟁채용 공고문.hwpx",
+      "end": "2026-12-23",
+      "tries": 0,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-2021000003-000021": {
+      "state": "noText",
+      "why": "첨부 없음",
+      "end": "2026-12-23",
+      "tries": 2,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-2021000003-000020": {
+      "state": "yes",
+      "evidence": "고령 장애인 구분모집",
+      "source": "첨부: (2026-45)2027년 평창군시설관리공단 기간제근로자 공개경쟁채용 공고문.hwpx",
+      "end": "2026-12-23",
+      "tries": 0,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-2007100318-000164": {
+      "state": "no",
+      "end": "2026-12-23",
+      "tries": 0,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-2007100278-000031": {
+      "state": "no",
+      "end": "2026-12-27",
+      "tries": 0,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2027-B000627-000009": {
+      "state": "noText",
+      "why": "첨부 없음",
+      "end": "2026-12-24",
+      "tries": 2,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-2011000003-000063": {
+      "state": "no",
+      "end": "2026-12-30",
+      "tries": 0,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-2007100256-000015": {
+      "state": "no",
+      "end": "2027-01-04",
+      "tries": 0,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-2007100381-000084": {
+      "state": "no",
+      "end": "2026-12-23",
+      "tries": 0,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-2007100381-000083": {
+      "state": "no",
+      "end": "2026-12-23",
+      "tries": 0,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-2007100287-000094": {
+      "state": "no",
+      "end": "2026-12-31",
+      "tries": 0,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-B000813-000004": {
+      "state": "no",
+      "end": "2026-12-27",
+      "tries": 0,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-B000397-000115": {
+      "state": "no",
+      "end": "2026-12-27",
+      "tries": 0,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-B000397-000114": {
+      "state": "no",
+      "end": "2026-12-27",
+      "tries": 0,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-B000397-000112": {
+      "state": "noText",
+      "why": "첨부 없음",
+      "end": "2026-12-27",
+      "tries": 1,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-B000397-000111": {
+      "state": "no",
+      "end": "2026-12-27",
+      "tries": 0,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-B000397-000110": {
+      "state": "no",
+      "end": "2026-12-27",
+      "tries": 0,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-B000397-000109": {
+      "state": "no",
+      "end": "2026-12-27",
+      "tries": 0,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-B000397-000108": {
+      "state": "no",
+      "end": "2026-12-27",
+      "tries": 0,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-B000397-000107": {
+      "state": "no",
+      "end": "2026-12-27",
+      "tries": 0,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-B000397-000106": {
+      "state": "no",
+      "end": "2026-12-27",
+      "tries": 0,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-B000397-000105": {
+      "state": "no",
+      "end": "2026-12-27",
+      "tries": 0,
+      "checkedAt": "2026-12-17"
+    },
+    "cleaneye-2026-B000995-000001": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-18"
+    },
+    "cleaneye-2026-B000931-000017": {
+      "state": "no",
+      "end": "2026-12-25",
+      "tries": 0,
+      "checkedAt": "2026-12-18"
+    },
+    "cleaneye-2026-B000453-000054": {
+      "state": "no",
+      "end": "2026-12-24",
+      "tries": 0,
+      "checkedAt": "2026-12-18"
+    },
+    "cleaneye-2026-B000453-000053": {
+      "state": "no",
+      "end": "2026-12-24",
+      "tries": 0,
+      "checkedAt": "2026-12-18"
+    },
+    "cleaneye-2026-B000416-000011": {
+      "state": "no",
+      "end": "2026-12-24",
+      "tries": 0,
+      "checkedAt": "2026-12-18"
+    },
+    "cleaneye-2026-B000371-000033": {
+      "state": "no",
+      "end": "2026-12-29",
+      "tries": 0,
+      "checkedAt": "2026-12-18"
+    },
+    "cleaneye-2026-B000357-000006": {
+      "state": "no",
+      "end": "2027-01-07",
+      "tries": 0,
+      "checkedAt": "2026-12-18"
+    },
+    "cleaneye-2026-B000553-000480": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-18"
+    },
+    "cleaneye-2026-B000553-000479": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-18"
+    },
+    "cleaneye-2026-B000553-000478": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-18"
+    },
+    "cleaneye-2026-B000553-000477": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-18"
+    },
+    "cleaneye-2026-B000493-000013": {
+      "state": "no",
+      "end": "2026-12-31",
+      "tries": 0,
+      "checkedAt": "2026-12-18"
+    },
+    "cleaneye-2026-B000493-000012": {
+      "state": "no",
+      "end": "2026-12-31",
+      "tries": 0,
+      "checkedAt": "2026-12-18"
+    },
+    "cleaneye-2026-B000427-000045": {
+      "state": "no",
+      "end": "2026-12-29",
+      "tries": 0,
+      "checkedAt": "2026-12-18"
+    },
+    "cleaneye-2026-B000352-000009": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-18"
+    },
+    "cleaneye-2027-B000620-000001": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-18"
+    },
+    "cleaneye-2026-B000836-000012": {
+      "state": "no",
+      "end": "2026-12-24",
+      "tries": 0,
+      "checkedAt": "2026-12-18"
+    },
+    "cleaneye-2026-B000623-000017": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-18"
+    },
+    "cleaneye-2026-B000566-000019": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-18"
+    },
+    "cleaneye-2026-B000553-000482": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-18"
+    },
+    "cleaneye-2026-B000553-000481": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-18"
+    },
+    "cleaneye-2026-B000539-000053": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-18"
+    },
+    "cleaneye-2026-B000286-000009": {
+      "state": "no",
+      "end": "2026-12-23",
+      "tries": 0,
+      "checkedAt": "2026-12-18"
+    },
+    "cleaneye-2027-B000827-000004": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-21"
+    },
+    "cleaneye-2027-B000448-000001": {
+      "state": "no",
+      "end": "2026-12-31",
+      "tries": 0,
+      "checkedAt": "2026-12-21"
+    },
+    "cleaneye-2026-B000981-000002": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-21"
+    },
+    "cleaneye-2026-B000981-000001": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-21"
+    },
+    "cleaneye-2026-B000931-000021": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-21"
+    },
+    "cleaneye-2026-B000931-000020": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-21"
+    },
+    "cleaneye-2026-B000931-000019": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-21"
+    },
+    "cleaneye-2026-B000931-000018": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-21"
+    },
+    "cleaneye-2026-B000852-000014": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-21"
+    },
+    "cleaneye-2026-B000987-000011": {
+      "state": "no",
+      "end": "2026-12-31",
+      "tries": 0,
+      "checkedAt": "2026-12-21"
+    },
+    "cleaneye-2026-B000489-000004": {
+      "state": "no",
+      "end": "2026-12-31",
+      "tries": 0,
+      "checkedAt": "2026-12-21"
+    },
+    "cleaneye-2026-B000446-000043": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-21"
+    },
+    "cleaneye-2026-B000413-000039": {
+      "state": "no",
+      "end": "2027-01-08",
+      "tries": 0,
+      "checkedAt": "2026-12-21"
+    },
+    "cleaneye-2026-B000396-000015": {
+      "state": "noText",
+      "why": "첨부 없음",
+      "end": "2026-12-31",
+      "tries": 3,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2026-B000300-000009": {
+      "state": "yes",
+      "evidence": "❍ 운영직 (장애인 제한경쟁채용 분야/ 기간제 근로자)",
+      "source": "첨부: 1. 채용공고문.hwp",
+      "end": "2027-01-04",
+      "tries": 0,
+      "checkedAt": "2026-12-21"
+    },
+    "cleaneye-2026-B000287-000002": {
+      "state": "no",
+      "end": "2026-12-29",
+      "tries": 0,
+      "checkedAt": "2026-12-21"
+    },
+    "cleaneye-2026-B000272-000018": {
+      "state": "no",
+      "end": "2026-12-31",
+      "tries": 0,
+      "checkedAt": "2026-12-21"
+    },
+    "cleaneye-2026-B000137-000073": {
+      "state": "no",
+      "end": "2026-12-31",
+      "tries": 0,
+      "checkedAt": "2026-12-21"
+    },
+    "cleaneye-2026-B000895-000003": {
+      "state": "no",
+      "end": "2026-12-31",
+      "tries": 0,
+      "checkedAt": "2026-12-21"
+    },
+    "cleaneye-2026-B000256-000015": {
+      "state": "no",
+      "end": "2026-12-31",
+      "tries": 0,
+      "checkedAt": "2026-12-21"
+    },
+    "cleaneye-2026-B000256-000014": {
+      "state": "no",
+      "end": "2026-12-31",
+      "tries": 0,
+      "checkedAt": "2026-12-21"
+    },
+    "cleaneye-2026-B000194-000008": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-21"
+    },
+    "cleaneye-2026-B000193-000045": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-21",
+      "why": "지원서 장애사항 칸 안내(장애인만 뽑는 공고 아님)"
+    },
+    "cleaneye-2026-B000137-000074": {
+      "state": "no",
+      "end": "2026-12-31",
+      "tries": 0,
+      "checkedAt": "2026-12-21"
+    },
+    "cleaneye-2026-2023000006-000008": {
+      "state": "no",
+      "end": "2026-12-27",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2027-B000827-000005": {
+      "state": "no",
+      "end": "2026-12-31",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2027-B000546-000004": {
+      "state": "no",
+      "end": "2027-01-11",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2027-B000546-000003": {
+      "state": "no",
+      "end": "2027-01-11",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2027-B000546-000002": {
+      "state": "no",
+      "end": "2027-01-11",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2027-B000546-000001": {
+      "state": "no",
+      "end": "2027-01-11",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2026-B000972-000012": {
+      "state": "no",
+      "end": "2026-12-30",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2026-B000553-000486": {
+      "state": "no",
+      "end": "2027-01-04",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2026-B000553-000485": {
+      "state": "no",
+      "end": "2027-01-04",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2026-B000511-000029": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2026-B000398-000045": {
+      "state": "no",
+      "end": "2027-01-02",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2027-2007100247-000001": {
+      "state": "no",
+      "end": "2027-01-04",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2026-B000686-000038": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2026-2008000009-000077": {
+      "state": "no",
+      "end": "2026-12-31",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2026-2007100318-000172": {
+      "state": "no",
+      "end": "2026-12-29",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2026-2007100284-000038": {
+      "state": "no",
+      "end": "2027-01-06",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2026-B000429-000006": {
+      "state": "no",
+      "end": "2027-01-02",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2026-B000193-000048": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2026-B000193-000047": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2026-B000841-000016": {
+      "state": "no",
+      "end": "2027-01-07",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2026-B000686-000039": {
+      "state": "no",
+      "end": "2027-01-05",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2026-2007100322-000046": {
+      "state": "no",
+      "end": "2026-12-29",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2026-2007100276-000012": {
+      "state": "no",
+      "end": "2027-01-04",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2026-B000193-000046": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2026-B000058-000027": {
+      "state": "no",
+      "end": "2026-12-31",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2026-2008000012-000024": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2026-2008000012-000023": {
+      "state": "no",
+      "end": "2026-12-28",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2026-2008000009-000074": {
+      "state": "no",
+      "end": "2026-12-30",
+      "tries": 0,
+      "checkedAt": "2026-12-22"
+    },
+    "cleaneye-2027-B000849-000001": {
+      "state": "no",
+      "end": "2026-12-31",
+      "tries": 0,
+      "checkedAt": "2026-12-23"
+    },
+    "cleaneye-2027-B000443-000002": {
+      "state": "no",
+      "end": "2027-01-05",
+      "tries": 0,
+      "checkedAt": "2026-12-23"
+    },
+    "cleaneye-2026-B000839-000007": {
+      "state": "no",
+      "evidence": "장애인 전형의 경우",
+      "source": "첨부: 1. 시흥시청소년청년재단 제6회 채용 공고문.pdf",
+      "title": "2026년 제6회 시흥시청소년청년재단 공개경쟁 직원채용(공무직,기간제) 시행 공고",
+      "why": "공개경쟁 공고로 장애인 별도 모집분야 없이 가산점 5% 우대만 명시",
+      "end": "2027-01-02",
+      "tries": 0,
+      "checkedAt": "2026-12-23",
+      "hydrogen": "아님"
+    },
+    "cleaneye-2026-B000684-000011": {
+      "state": "no",
+      "end": "2027-01-12",
+      "tries": 0,
+      "checkedAt": "2026-12-23"
+    },
+    "cleaneye-2026-B000480-000008": {
+      "state": "no",
+      "end": "2026-12-31",
+      "tries": 0,
+      "checkedAt": "2026-12-23"
+    },
+    "cleaneye-2026-B000370-000059": {
+      "state": "no",
+      "end": "2027-01-03",
+      "tries": 0,
+      "checkedAt": "2026-12-23"
+    },
+    "cleaneye-2026-B000148-000011": {
+      "state": "no",
+      "end": "2027-01-12",
+      "tries": 0,
+      "checkedAt": "2026-12-23"
+    },
+    "cleaneye-2026-B000131-000011": {
+      "state": "no",
+      "end": "2026-12-29",
+      "tries": 0,
+      "checkedAt": "2026-12-23"
+    },
+    "cleaneye-2026-2022000003-000018": {
+      "state": "noText",
+      "why": "첨부 없음",
+      "end": "2027-01-06",
+      "tries": 1,
+      "checkedAt": "2026-12-23"
+    },
+    "cleaneye-2026-2022000003-000017": {
+      "state": "no",
+      "end": "2027-01-06",
+      "tries": 0,
+      "checkedAt": "2026-12-23"
+    },
+    "cleaneye-2026-2007100290-000042": {
+      "state": "no",
+      "end": "2026-12-27",
+      "tries": 0,
+      "checkedAt": "2026-12-23"
+    },
+    "cleaneye-2026-2007100250-000007": {
+      "state": "noText",
+      "why": "첨부 없음",
+      "end": "2026-12-30",
+      "tries": 1,
+      "checkedAt": "2026-12-23"
+    }
   }
- }
 }
