@@ -1,4 +1,31 @@
 {
-  "updatedAt": "2026-12-23 10:35",
-  "items": []
+  "updatedAt": "2026-12-23 14:31",
+  "items": [
+    {
+      "id": "kead-218504",
+      "title": "서울지방노동청 서울관악지처 기간제 통계조사관 채용 공고[장애인 제한경쟁 전형]",
+      "org": "한국장애인고용공단",
+      "region": "서울특별시 관악구",
+      "hires": null,
+      "start": "2026-12-23",
+      "end": "2026-12-23",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218504&menuId=MENU2201",
+      "disabledOnly": true,
+      "disabledEvidence": "서울지방노동청 서울관악지처 기간제 통계조사관 채용 공고[장애인 제한경쟁 전형]",
+      "orgType": "공공기관",
+      "source": "KEAD",
+      "sourceLabel": "한국장애인고용공단(KEAD)",
+      "summary": {
+        "채용인원": "확인 안 됨",
+        "고용형태": "본문에 계약직·기간제 표현이 있음",
+        "접수방법": "확인 안 됨",
+        "장애인관련": [
+          "확인 안 됨"
+        ]
+      },
+      "notes": [
+        "본문에서 접수 마감일을 확인하지 못해 목록의 마감일을 표시했습니다. 원문에서 확인하세요."
+      ]
+    }
+  ]
 }
