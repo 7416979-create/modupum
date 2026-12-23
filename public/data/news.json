@@ -8,7 +8,12 @@
       "summary": "(추천명단)(#양주)'지웰 엘리움 양주 덕계역' 서울시 장애인 특별공급 기관추천 명단",
       "source": "서울시 복지 소식",
       "date": "2026-12-23",
-      "url": "https://news.seoul.go.kr/welfare/archives/585379"
+      "url": "https://news.seoul.go.kr/welfare/archives/585379",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-23"
     },
     {
       "id": "seoul-welfare-585371",
@@ -16,7 +21,12 @@
       "summary": "(추천명단)(#인천)'영종에테르자이르네' 서울시 장애인 특별공급 기관추천 명단",
       "source": "서울시 복지 소식",
       "date": "2026-12-23",
-      "url": "https://news.seoul.go.kr/welfare/archives/585371"
+      "url": "https://news.seoul.go.kr/welfare/archives/585371",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-23"
     },
     {
       "id": "seoul-welfare-585375",
@@ -24,7 +34,12 @@
       "summary": "(추천명단)(#수원)'수원당수 B-3블록' 서울시 장애인 특별공급 기관추천 명단",
       "source": "서울시 복지 소식",
       "date": "2026-12-23",
-      "url": "https://news.seoul.go.kr/welfare/archives/585375"
+      "url": "https://news.seoul.go.kr/welfare/archives/585375",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-23"
     },
     {
       "id": "seoul-welfare-585368",
@@ -32,7 +47,12 @@
       "summary": "(추천명단)(#인천)'검단 서해그랑블 라비에' 서울시 장애인 특별공급 기관추천 명단",
       "source": "서울시 복지 소식",
       "date": "2026-12-23",
-      "url": "https://news.seoul.go.kr/welfare/archives/585368"
+      "url": "https://news.seoul.go.kr/welfare/archives/585368",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-23"
     },
     {
       "id": "seoul-welfare-585316",
@@ -2714,5 +2734,6 @@
       "briefCheckedAt": "2026-12-09",
       "excludeReason": "대한민국 나눔국민대상 시상식 개최 및 수상자 공적을 알리는 보도자료로, 장애인·가족이 직접 이용하거나 신청할 수 있는 혜택 정보가 없습니다."
     }
-  ]
+  ],
+  "briefUpdatedAt": "2026-12-23"
 }
