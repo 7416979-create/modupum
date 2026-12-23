@@ -1,4 +1,27 @@
 {
-  "updatedAt": "2026-12-22 18:34",
-  "items": []
+  "updatedAt": "2026-12-23 10:13",
+  "items": [
+    {
+      "id": "308300",
+      "title": "2026년 제18차 청년인턴(장애인 제한경쟁-업무지원/감염관리실, 총무인사팀) 채용 공고",
+      "org": "경북대학교치과병원",
+      "region": "대구",
+      "hires": 2,
+      "start": "2026-12-23",
+      "end": "2027-01-03",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=308300",
+      "disabledOnly": true
+    },
+    {
+      "id": "308298",
+      "title": "부산혈액원 헌혈의집 동래센터 비정규직 헌혈권장원(장애인 제한경쟁) 채용 공고",
+      "org": "대한적십자사",
+      "region": "부산",
+      "hires": 1,
+      "start": "2026-12-23",
+      "end": "2027-01-08",
+      "url": "https://www.bloodinfo.net/knrcbs/na/ntt/selectNttInfo.do?mi=1088&nttSn=562223&bbsId=1044",
+      "disabledOnly": true
+    }
+  ]
 }
