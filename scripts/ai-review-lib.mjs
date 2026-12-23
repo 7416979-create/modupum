@@ -37,7 +37,12 @@ export const loadManualIds = async (file = MANUAL_FILE) => {
   return new Set((Array.isArray(m.items) ? m.items : []).map((x) => x && x.id).filter(Boolean))
 }
 
-export const filterHidden = (items, hideIds) => (hideIds && hideIds.size ? items.filter((j) => !hideIds.has(j.id)) : items)
+// 연주단·합창단 같은 단원 모집은 싣지 않는다(대표님 12-23). 그 단체의 사무·행정 자리는 그대로 둔다. 체육선수는 빼지 않는다.
+const ART_TITLE = /연주단|연주자|합창단|예술단(?!지)|공연단(?![체지])|오케스트라/
+const OFFICE_TITLE = /사무|행정(?!복지)|미화|경비|안내(원|직|데스크)|운전|조리|시설(직|물)/
+export const isArtMember = (title) => ART_TITLE.test(String(title ?? '')) && !OFFICE_TITLE.test(String(title ?? ''))
+
+export const filterHidden = (items, hideIds) => items.filter((j) => !hideIds?.has(j.id) && !isArtMember(j.title))
 
 // 아직 판정 기록(log)이 없는 공고만, 최대 max 건.
 export const selectNew = (jobs, log, max = MAX_ITEMS) =>

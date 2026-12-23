@@ -103,3 +103,8 @@ test('숨김 목록: jobs 에서 제외, 수집 필터에서도 제외', () => {
   assert.deepEqual(filterHidden(jobs, hide).map((j) => j.id), ['b', 'c'])
   assert.equal(filterHidden(jobs, new Set()).length, 3)
 })
+
+test('연주단·합창단 단원 모집은 싣지 않고, 그 단체의 사무직과 체육선수는 둔다', () => {
+  const T = ['[대전] 충남대학교병원 2026년 11월 공무직 장애인연주단 악기연주자(단원) 상시 채용공고', '○○시설관리공단 장애인 합창단원 채용 안내', '시립합창단 사무보조(장애인 제한경쟁) 채용', '[세종] 2026년 12월 계약직(장애인체육선수) 채용공고', '문화예술단지 관리원(장애인) 채용']
+  assert.deepEqual(filterHidden(T.map((title, i) => ({ id: String(i), title })), new Set()).map((j) => j.id), ['2', '3', '4'])
+})
