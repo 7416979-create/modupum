@@ -413,8 +413,20 @@
       "addedAt": "2026-12-24T05:52:02.369Z",
       "checkedOn": "2026-12-24",
       "verdict": "확인 필요"
+    },
+    {
+      "id": "kead-218522",
+      "title": "[서울북부지사] 한국건강관리협회 서울특별시동부지부 기능직 직원 1명 모집(~12.29. 23시)",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218522&menuId=MENU2201",
+      "end": "2026-12-29",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-24T06:50:48.769Z",
+      "checkedOn": "2026-12-24",
+      "verdict": "확인 필요"
     }
   ],
-  "checkedAt": "2026-12-24T05:52:02.369Z",
-  "koreaAt": "2026-12-24T05:52:02.369Z"
+  "checkedAt": "2026-12-24T06:51:35.557Z",
+  "koreaAt": "2026-12-24T06:51:35.557Z"
 }

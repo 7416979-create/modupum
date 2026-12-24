@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24 14:52",
+  "updatedAt": "2026-12-24 15:48",
   "items": [
     {
       "id": "gojobs-402999",
@@ -13,7 +13,7 @@
       "disabledOnly": true,
       "orgType": "교육청",
       "source": "나라일터",
-      "copiedAt": "2026-12-24 14:48"
+      "copiedAt": "2026-12-24 15:47"
     },
     {
       "id": "korea-402870",
@@ -33,6 +33,20 @@
         "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=402870",
         "judgedAt": "2026-12-24T05:52:02.369Z"
       }
+    },
+    {
+      "id": "308352",
+      "title": "2027년도 상반기 체험형 인턴 채용공고",
+      "org": "한국주택금융공사",
+      "region": "서울,부산,대구,인천,대전,울산,세종,경기,강원,충북,충남,전북,전남광주,경북,경남,제주",
+      "hires": 185,
+      "start": "2026-12-24",
+      "end": "2027-01-08",
+      "url": "https://corp.hf.go.kr/ko/sub01/KO1_0703_01S.do",
+      "disabledOnly": true,
+      "mixed": true,
+      "mixedEvidence": "부산 소재 본·지사(장애인특별전형)",
+      "mixedSource": "공고 정보"
     }
   ]
 }
