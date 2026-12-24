@@ -1,6 +1,50 @@
 {
-  "updatedAt": "2026-12-24 15:48",
+  "updatedAt": "2026-12-24 16:37",
   "items": [
+    {
+      "id": "308367",
+      "title": "[한국수자원공사] 정읍권지사 사회형평적 인재 단기계약근로자(국유지 관리) 채용 공고(장애인 제한채용)",
+      "org": "한국수자원공사",
+      "region": "전북",
+      "hires": 1,
+      "start": "2026-12-24",
+      "end": "2026-12-31",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=308367",
+      "disabledOnly": true
+    },
+    {
+      "id": "308366",
+      "title": "[한국수자원공사] 용담댐지사 사회형평적 인재 단기계약근로자(사무관리_서무보조) 채용 공고(장애인 제한채용)",
+      "org": "한국수자원공사",
+      "region": "전북",
+      "hires": 1,
+      "start": "2026-12-24",
+      "end": "2026-12-31",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=308366",
+      "disabledOnly": true
+    },
+    {
+      "id": "308365",
+      "title": "[한국수자원공사] 부안권지사 사회형평적 인재 단기계약근로자(사무관리_서무보조) 채용 공고(장애인 제한채용)",
+      "org": "한국수자원공사",
+      "region": "전북",
+      "hires": 1,
+      "start": "2026-12-24",
+      "end": "2026-12-31",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=308365",
+      "disabledOnly": true
+    },
+    {
+      "id": "308364",
+      "title": "[한국수자원공사] 금강북부사업단 사회형평적 인재 단기계약근로자(사무관리_서무보조) 채용 공고(장애인 제한채용)",
+      "org": "한국수자원공사",
+      "region": "충남",
+      "hires": 1,
+      "start": "2026-12-24",
+      "end": "2026-12-31",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=308364",
+      "disabledOnly": true
+    },
     {
       "id": "gojobs-402999",
       "title": "수원서광학교 기숙사 간호조무사 장애인 제한경쟁 2차 채용 공고",
@@ -13,7 +57,7 @@
       "disabledOnly": true,
       "orgType": "교육청",
       "source": "나라일터",
-      "copiedAt": "2026-12-24 15:47"
+      "copiedAt": "2026-12-24 16:37"
     },
     {
       "id": "korea-402870",
