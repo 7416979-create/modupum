@@ -372,8 +372,19 @@
       "judgedAt": "2026-12-24T05:31:03.766Z",
       "evidence": "복지일자리(참여형): 18세 이상 장애인복지법상 등록된 미취업 장애인",
       "evidenceUrl": "https://www.osan.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=53696&mId=0302040000"
+    },
+    {
+      "id": "kead-218521",
+      "title": "[광주지역본부]광주고등법원 공무직 장애인근로자 채용공고(환경관리원-장애인만채용)",
+      "org": "광주고등법원",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218521&menuId=MENU2201",
+      "end": "2027-01-13",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-24T05:38:46.081Z",
+      "checkedOn": "2026-12-24",
+      "verdict": "확인 필요"
     }
   ],
-  "checkedAt": "2026-12-24T01:41:20.967Z",
-  "koreaAt": "2026-12-24T01:41:20.967Z"
+  "checkedAt": "2026-12-24T05:39:32.818Z"
 }
