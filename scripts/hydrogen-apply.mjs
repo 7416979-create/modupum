@@ -15,7 +15,7 @@ import { confirmedJobs } from './review-lib.mjs'
 export const RESULT_FILE = process.env.HYDROGEN_RESULT_FILE || new URL('./hydrogen-result.json', import.meta.url)
 export const MIXED_CACHE_FILE = process.env.CLEANEYE_MIXED_CACHE_FILE || new URL('./cleaneye-mixed-cache.json', import.meta.url)
 const VERDICTS = new Set(['전용', '아님', '애매'])
-const MILD_ONLY_RE = /경증\s*(?:장애인)?\s*만\s*채용/
+const MILD_ONLY_RE = /경증\s*(?:장애인)?\s*(?:만\s*(?:채용|지원|응시|모집|선발|가능)|(?:으로|에)\s*한정|한정|제한\s*채용)/
 const normLen = (s) => String(s ?? '').replace(/\s+/g, '').length
 const byEnd = (a, b) => String(a?.end ?? '').localeCompare(String(b?.end ?? ''))
 

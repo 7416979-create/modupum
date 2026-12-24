@@ -67,5 +67,9 @@ if (dry) {
 await save(LOG_FILE, plan.log)
 await save(HIDE_FILE, plan.hide)
 await save(QUEUE_FILE, plan.queue)
-if (cut && cut.removed > 0) await save(JOBS_FILE, cut.data)
+// 전용이면서 경증만 채용이라고 판정한 공고는 표시를 남긴다.
+const mild = new Set(results.filter((r) => r.verdict === '전용' && r.mildOnly).map((r) => r.id))
+let marked = 0
+const items = (cut ? cut.data.items : []).map((j) => (mild.has(j.id) && j.mildOnly !== true ? (marked += 1, { ...j, mildOnly: true }) : j))
+if (cut && (cut.removed > 0 || marked > 0)) await save(JOBS_FILE, { ...cut.data, items })
 console.log('적용 완료')

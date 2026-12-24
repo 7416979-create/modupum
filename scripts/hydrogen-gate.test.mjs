@@ -54,3 +54,36 @@ test('applyHydrogenResults: 인용문 있는 전용만 jobs.json 에 올리고 �
   assert.deepEqual(out.pendingData.items.map((x) => x.id), ['p-2'])
   assert.deepEqual(out.hideData.items.map((x) => x.id), ['p-3'])
 })
+
+test('gateItems & applyHydrogenResults: 경증 한정 표현을 유지하고 단순 경증 포함 안내는 제외한다', () => {
+  const gated = gateItems(
+    [{ id: 'm-1', title: '사무행정', end: '2026-12-30' }],
+    { confirmedIds: new Set(['m-1']), mildIds: new Set(['m-1']), today: '2026-12-23' },
+  )
+  assert.equal(gated.published[0].mildOnly, true)
+
+  const out = applyHydrogenResults(
+    [
+      { id: 'm-2', verdict: '전용', quote: '이번 모집은 경증장애인으로 한정합니다', reason: '경증 한정' },
+      { id: 'm-3', verdict: '전용', quote: '중증장애인확인서(경증장애인도 포함) 제출', reason: '장애인 전용' },
+    ],
+    {
+      jobsData: { items: [] },
+      confirmedData: { items: {} },
+      pendingData: {
+        items: [
+          { id: 'm-2', title: '공고2', org: '기관2', end: '2026-12-30' },
+          { id: 'm-3', title: '공고3', org: '기관3', end: '2026-12-30' },
+        ],
+      },
+      hideData: { items: [] },
+      logData: {},
+      queueData: { items: [] },
+      mixedCacheData: { items: {} },
+      today: '2026-12-23',
+      nowIso: '2026-12-23T01:44:00.000Z',
+    },
+  )
+  assert.equal(out.jobsData.items.find((x) => x.id === 'm-2').mildOnly, true)
+  assert.equal(out.jobsData.items.find((x) => x.id === 'm-3').mildOnly, undefined)
+})

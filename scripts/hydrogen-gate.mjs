@@ -7,17 +7,21 @@ export const CONFIRMED_FILE = process.env.HYDROGEN_CONFIRMED_FILE || new URL('./
 export const PENDING_FILE = process.env.HYDROGEN_PENDING_FILE || new URL('./hydrogen-pending.json', import.meta.url)
 export const JOBS_FILE = process.env.HYDROGEN_JOBS_FILE || new URL('../public/data/jobs.json', import.meta.url)
 
-export const loadConfirmedIds = async (file = CONFIRMED_FILE) => {
+export const loadConfirmedMeta = async (file = CONFIRMED_FILE) => {
   const c = await readJsonOr(file, { items: {} })
   const items = c && typeof c.items === 'object' && !Array.isArray(c.items) ? c.items : {}
-  return new Set(Object.keys(items))
+  const confirmedIds = new Set(Object.keys(items))
+  const mildIds = new Set(Object.entries(items).filter(([, v]) => v?.mildOnly === true).map(([k]) => k))
+  return { confirmedIds, mildIds }
 }
+
+export const loadConfirmedIds = async (file = CONFIRMED_FILE) => (await loadConfirmedMeta(file)).confirmedIds
 
 const byEnd = (a, b) => String(a?.end ?? '').localeCompare(String(b?.end ?? ''))
 
 export const gateItems = (
   candidateItems,
-  { confirmedIds = new Set(), manualIds = new Set(), hideIds = new Set(), extraConfirmedIds = new Set(), existingPending = [], today = '' } = {},
+  { confirmedIds = new Set(), mildIds = new Set(), manualIds = new Set(), hideIds = new Set(), extraConfirmedIds = new Set(), existingPending = [], today = '' } = {},
 ) => {
   const published = []
   const pendingMap = new Map()
@@ -33,7 +37,7 @@ export const gateItems = (
   for (const j of Array.isArray(candidateItems) ? candidateItems : []) {
     if (!j?.id || hideIds.has(j.id)) continue
     if (confirmedIds.has(j.id) || manualIds.has(j.id) || extraConfirmedIds.has(j.id)) {
-      published.push(j)
+      published.push(mildIds.has(j.id) && j.mildOnly !== true ? { ...j, mildOnly: true } : j)
     } else if (!today || !j.end || j.end >= today) {
       if (!pendingMap.has(j.id)) newlyHeld += 1
       pendingMap.set(j.id, j)
@@ -57,8 +61,8 @@ export const applyHydrogenGate = async (
     hideIds: hideOverride,
   } = {},
 ) => {
-  const [confirmedIds, manualIds, hideIds, pendingData, curJobs] = await Promise.all([
-    loadConfirmedIds(confirmedFile),
+  const [{ confirmedIds, mildIds }, manualIds, hideIds, pendingData, curJobs] = await Promise.all([
+    loadConfirmedMeta(confirmedFile),
     manualOverride ?? loadManualIds(),
     hideOverride ?? loadHideIds(),
     readJsonOr(pendingFile, { items: [] }),
@@ -69,6 +73,7 @@ export const applyHydrogenGate = async (
   )
   const res = gateItems(candidateItems, {
     confirmedIds,
+    mildIds,
     manualIds,
     hideIds,
     extraConfirmedIds,

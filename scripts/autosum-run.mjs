@@ -10,6 +10,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { HOME, extractJob } from './autosum-extract.mjs'
 import { askHaiku, isQuotaError, isTransientModelError } from './autosum-ai.mjs'
+import { notifyHeld } from './evidence-notify.mjs'
 import { needsSummary, verifyEasy, applyResults, updateReview, buildPending, MAX_ATTEMPTS, isAuthError } from './autosum-lib.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -49,6 +50,8 @@ const unlock = () => rm(lock, { force: true })
 try {
   if (!dry) {
     git('pull', '--rebase', '--autostash', 'origin', 'main')
+    // 근거 없어 보류된 공고는 폰으로 알린다(알림 실패는 요약 작업에 영향 없음).
+    await notifyHeld(HOME).catch((e) => console.log(`보류 알림 실패: ${String(e.message).slice(0, 100)}`))
   }
   const jobsFile = await readJson(P.jobs, { items: [] })
   const review = await readJson(P.review, [])

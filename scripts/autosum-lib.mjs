@@ -1,6 +1,8 @@
 // 요약 자동 채우기(autosum) 공통 함수. 순수 함수 위주로 두어 테스트한다.
 // 원칙: 이미 채워진 공고의 easy 는 절대 덮어쓰지 않고, 공고를 지우지 않는다. 검증에 통과한 것만 반영한다.
 
+import { isPreferenceOnlyBody } from './kead-lib.mjs'
+
 export const NO_INFO = '공고에 안 나와 있어요'
 export const REQUIRED = ['언제까지', '무슨일고용', '어디서', '누가', '몇명', '무슨일', '일하는시간', '급여', '접수', '문의']
 export const OPTIONAL = ['연장']
@@ -50,6 +52,7 @@ export const carryVerified = (fresh, prev) => {
     verified: true,
     easy: prev.easy,
     ...(prev.auto ? { auto: prev.auto } : {}),
+    ...(prev.mildOnly === true ? { mildOnly: true } : {}),
     ...(prev.urlFixed ? { url: prev.url, urlFixed: true } : {}),
   }
 }
@@ -114,8 +117,44 @@ export const verifyEasy = (easyIn, evidence, sourceText, job = null) => {
     if (k === '누가' ? !Array.isArray(v) || !v.length || v.some((t) => typeof t !== 'string' || !t.trim()) : typeof v !== 'string' || !v.trim()) reasons.push(`칸 비어 있음: ${k}`)
   }
   const keys = Object.keys(easy).filter((k) => !(k === '연장' && /안 나와 있어요|없어요/.test(asText(easy[k])))) // 연장 칸은 원문에 있을 때만 쓴다
-  for (const k of keys) if (![...REQUIRED, ...OPTIONAL].includes(k)) reasons.push(`알 수 없는 칸: ${k}`)
+  // 정해지지 않은 칸(evidence_note 등)은 화면에 안 쓰므로 버린다.
+  for (const k of keys) if (![...REQUIRED, ...OPTIONAL].includes(k)) { easy = { ...easy }; delete easy[k] }
   if (reasons.length) return { ok: false, reasons }
+
+  // 원문에 단독 모집·고용24 경고가 있는데 요약에서 빠졌으면 보류하지 않고 정해진 문장을 넣는다. 원문과 어긋날 때만 보류한다(12-25).
+  const compact = (s) => asText(s).normalize('NFKC').replace(/\s/g, '')
+  // 게시판의 '이전/다음 게시물' 제목은 다른 공고의 글이라 빼고 본다(12-25, 이웃 제목의 '장애인만채용'을 읽은 오류).
+  const own = String(sourceText).replace(/(?:이전|다음)\s*게시물\s*-\s*[^\n]*/g, ' ')
+  const full = compact(own)
+  if (/장애인만(?:채용|지원가능|응시가능)|등록장애인으로한정/.test(full) && !job?.mixed) {
+    const who = easy.누가.map(compact)
+    const claims = who.some((s) => /장애인만(?:지원|응시|채용|뽑)/.test(s))
+    if (isPreferenceOnlyBody(own.split('\n'))) {
+      if (claims) reasons.push('누가: 원문은 장애인을 우대로만 적고 있어 "장애인만"이라고 쓸 수 없음')
+    } else if (who.some((s) => /국가유공자|보훈|비장애인/.test(s) && !/우대|가점|가산/.test(s))) {
+      reasons.push('누가: 원문의 단독 모집 표시와 다른 대상(유공자·보훈 등)이 함께 있어 확인 필요')
+    } else if (!claims) easy = { ...easy, 누가: ['장애인만 지원할 수 있어요.', ...easy.누가] }
+  }
+  // '지원 취소 방법'처럼 안내일 뿐인 문장에는 반응하지 않게, 결과를 말하는 표현만 본다.
+  const cancelled = /고용24(?:입사지원|지원하기|로지원|에서지원|를통해지원)[^.!?]{0,30}?(?:지원|접수)(?:이|가)?(?:취소|무효)(?!되지)(?:되|됨|됩|처리|임|입니)/
+  const blocked = /고용24(?:입사지원|지원하기|로지원|에서지원)(?:(?!취소)[^.!?]){0,16}?(?<=지원|접수|확인)(?:은|는|이|가)?(?:불가|불인정)/
+  const isCancel = cancelled.test(full)
+  const hit = isCancel ? null : full.match(blocked)
+  if (isCancel || hit) {
+    // 요약이 고용24를 '되는 방법'으로 적었거나 경고를 뒤집었으면 원문과 어긋난다.
+    const lines = compact(easy.접수).replace(/\([^)]*\)/g, '').split(/[.!?]/).filter((s) => s.includes('고용24'))
+    const negative = /취소|무효|불가|불인정|안돼|안되|안받|수없|않아|말고|마세요/
+    if (lines.some((s) => !negative.test(s) || /(?:취소|무효)(?:되지않|되지도않|가아니|아님)/.test(s))) {
+      reasons.push('접수: 고용24 안내가 원문의 경고와 어긋남. 고용24로는 지원하지 말라고 쓰세요')
+    } else {
+      const noticed = /고용24[^.!?]{0,24}별도안내없이(?:지원|접수)(?:이|가)?취소/.test(full)
+      const said = isCancel ? lines.some((s) => /취소|무효/.test(s) && (!noticed || s.includes('별도안내없이'))) : lines.length > 0
+      const fixed = isCancel
+        ? `고용24로 지원하면 ${noticed ? '별도 안내 없이 ' : ''}지원이 취소돼요.`
+        : hit[0].includes('확인') ? '고용24로 지원하면 접수 확인이 안 돼요.' : '고용24로는 지원할 수 없어요.'
+      if (!said) easy = { ...easy, 접수: `${fixed} ${easy.접수}` }
+    }
+  }
 
   // 접수 마감일에 별도 시각 제한("접수마감일 16:00까지 접수에 한함")이 있으면 '언제까지' 칸의 첫 시각이 그 시각이어야 한다.
   const lim = deadlineLimitHours(sourceText)

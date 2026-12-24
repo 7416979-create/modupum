@@ -16,6 +16,32 @@ const ev = {
   몇명: ['모집인원 장애 전형 5명'], 무슨일: ['공고 내용을 자세히 읽어야 합니다'], 일하는시간: [], 급여: ['월 2,160,000원 세전'], 접수: [], 문의: ['문의 042-620-6239'],
 }
 
+test('단독 모집·고용24 경고가 빠지면 정해진 문장을 넣고, 어긋날 때만 보류한다', () => {
+  const tag = '[장애인만 채용]'
+  const warning = '고용24 지원하기로 지원시 별도 안내 없이 지원 취소되오니'
+  const text = [tag, warning, src].join('\n')
+  const out = verifyEasy(easy, ev, text)
+  assert.ok(out.ok)
+  assert.equal(out.easy.누가[0], '장애인만 지원할 수 있어요.')
+  assert.ok(out.easy.접수.startsWith('고용24로 지원하면 별도 안내 없이 지원이 취소돼요.'))
+  assert.deepEqual(verifyEasy(out.easy, ev, text).easy, out.easy) // 두 번 넣지 않는다
+  assert.ok(!verifyEasy({ ...easy, 접수: '고용24로 접수해요.' }, ev, text).ok)
+  assert.ok(!verifyEasy({ ...easy, 누가: ['장애인이거나 국가유공자예요.'] }, ev, text).ok)
+  assert.ok(verifyEasy({ ...easy, 누가: ['국가유공자는 우대해요.'] }, ev, text).ok)
+  const nav = verifyEasy(easy, ev, src + '\n이전 게시물 -\n  [광주] 채용공고(장애인만채용)\n다음 게시물 - [전남] 장애인만 채용')
+  assert.deepEqual(nav.easy.누가, easy.누가)
+  // 원문이 우대뿐이면 태그가 있어도 "장애인만"을 넣지도, 허용하지도 않는다
+  const pref = [tag, '우대사항: 장애인 우대', src.replace(/제한경쟁/g, '')].join('\n')
+  assert.ok(!(verifyEasy(easy, ev, pref).easy?.누가 ?? []).includes('장애인만 지원할 수 있어요.'))
+  // 접수 확인 불가와 지원 불가는 다른 말로 쓴다
+  const check = verifyEasy(easy, ev, src + '\n고용24 지원하기로 지원 시 접수확인 불가')
+  assert.ok(check.easy.접수.startsWith('고용24로 지원하면 접수 확인이 안 돼요.'))
+  const said = { ...easy, 접수: '고용24에서는 접수할 수 없어요.' }
+  assert.equal(verifyEasy(said, ev, src + '\n고용24 입사지원 불가').easy.접수, said.접수)
+  // 방법 안내일 뿐인 문장에는 아무것도 넣지 않는다
+  for (const line of ['고용24 지원하기 후 지원 취소는 마감 전까지 가능', '고용24 입사지원 취소 불가']) assert.equal(verifyEasy(easy, ev, src + '\n' + line).easy.접수, easy.접수)
+})
+
 test('요약 필요 판정', () => {
   assert.ok(needsSummary({ end: '2026-10-30' }, today))
   assert.ok(!needsSummary({ end: '2026-10-30', verified: true, easy: {} }, today))
@@ -93,10 +119,11 @@ test('대기 목록은 처음 들어온 날을 이어 둔다', () => {
 })
 
 test('수집 때 검증된 요약과 자동 표시가 사라지지 않는다', () => {
-  const prev = { id: '1', verified: true, easy, auto: { at: today }, url: 'fixed', urlFixed: true }
+  const prev = { id: '1', verified: true, easy, auto: { at: today }, mildOnly: true, url: 'fixed', urlFixed: true }
   const out = carryVerified({ id: '1', url: 'cut' }, prev)
   assert.equal(out.easy, easy)
   assert.equal(out.auto.at, today)
+  assert.equal(out.mildOnly, true)
   assert.equal(out.url, 'fixed')
   assert.deepEqual(carryVerified({ id: '2' }, undefined), { id: '2' })
 })

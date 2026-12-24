@@ -62,6 +62,7 @@ export const bundleItem = (j) => ({
   end: j.end || '',
   url: j.url || '',
   verified: j.verified === true,
+  auto: Boolean(j.auto),
   mixedEvidence: j.mixedEvidence || '',
   disabledEvidence: evidenceOf(j),
   bodyText: typeof j.bodyText === 'string' ? j.bodyText.slice(0, 4000) : '',
@@ -91,6 +92,7 @@ export const parseResult = (text, validIds) => {
       verdict: r.verdict,
       reason: String(r.reason || '').slice(0, 200),
       quote: String(r.quote || '').slice(0, 80),
+      ...(r.mildOnly === true ? { mildOnly: true } : {}),
     })
   }
   return out
@@ -101,7 +103,7 @@ export const parseResult = (text, validIds) => {
 export const decide = (r, bundle = {}, manualIds = new Set(), rules = null) => {
   if (r.verdict === '전용') return { action: 'keep', note: '전용' }
   if (r.verdict === '애매') return { action: 'queue', note: '애매는 대기열' }
-  if (manualIds.has(r.id) || bundle.verified === true) return { action: 'keep', note: '수동 확정 공고는 숨기지 않음' }
+  if (manualIds.has(r.id) || (bundle.verified === true && !bundle.auto)) return { action: 'keep', note: '수동 확정 공고는 숨기지 않음' }
   const title = bundle.title || ''
   if (DEDICATED_RE.test(title) || (rules && isDisabledTitle(title, rules))) return { action: 'keep', note: '제목에 전용 표현 있음' }
   // 아님: 인용문에 제한 표현이 있으면 판정 모순 -> 대기열

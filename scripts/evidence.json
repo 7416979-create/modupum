@@ -1,0 +1,42 @@
+{
+  "note": "근거 장부. by: page(원문 지원 페이지에서 확인) · code(원문 대조) · user(대표님 승인). quote 는 원문 글자 그대로.",
+  "items": {
+    "kead-218522": {
+      "quote": "서울동부지부 기능직(장애인/4h) 채용 공고",
+      "url": "https://kahp.applyin.co.kr/jobs/24082",
+      "by": "page",
+      "at": "2026-12-25"
+    },
+    "manual-koagi-2026-4": {
+      "quote": "❍ 제한경쟁(장애인)의 경우 장애인 고용촉진 및 직업재활법 시행령 제3조의 장애인으로, 장애인 증명서(또는 장애인 복지카드 사본)를 제출해야 함.",
+      "url": "https://www.koagi.or.kr/www/user/bbs/BD_selectBbs.do?q_bbsSn=1009&q_bbsDocNo=20261211143007517",
+      "by": "code",
+      "at": "2026-12-25"
+    },
+    "kead-218208": {
+      "quote": "기간제 교육공무직 당직전담(경비)원 [장애인] 채용",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218208&menuId=MENU2201",
+      "by": "code",
+      "at": "2026-12-25"
+    },
+    "kead-217845": {
+      "quote": "[경증장애인만 채용] ★이메일만 접수(yey92@kead.or.kr)★",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=217845&menuId=MENU2201",
+      "by": "code",
+      "at": "2026-12-25"
+    },
+    "manual-guriyouth-2026-149": {
+      "quote": "- 제한경쟁: 환경미화(장애인) 총 2명, 주차관리(보훈) 총 1명",
+      "url": "https://www.guri.go.kr/www/selectBbsNttView.do?key=389&bbsNo=41&nttNo=150980",
+      "by": "code",
+      "at": "2026-12-25"
+    },
+    "manual-gunpocf-2026-155": {
+      "quote": "기간제(장애인 제한) 일반행정 지원 1명",
+      "url": "https://www.gunpocf.or.kr/cf/ntt/nttView/BBS007?bbsId=BBS007&nttNo=4941",
+      "by": "user",
+      "at": "2026-12-25",
+      "note": "첨부 공고문 PDF 1쪽, 대표님 화면 확인"
+    }
+  }
+}

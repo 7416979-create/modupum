@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/seo-pages.mjs",
+    "build": "vite build && node scripts/evidence-gate.mjs dist && node scripts/seo-pages.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -54,8 +54,22 @@ function Badges({ period, region, full, short }) {
 
 // NEW: 제목 텍스트 바로 뒤에 inline. 스크린리더는 '제목, 새 글' 순으로 읽는다.
 const NewMark = ({ on }) => on ? <><span className="st-badge st-new st-after" aria-hidden="true">NEW</span><span className="sr">, 새 글</span></> : null
-const MILD_ONLY_RE = /경증\s*(?:장애인)?\s*만\s*채용/
-const isMildOnly = (j) => j?.mildOnly === true || MILD_ONLY_RE.test([j?.title, j?.disabledEvidence, ...(j?.notes ?? [])].filter(Boolean).join(' '))
+const MILD_ONLY_RE = /경증\s*(?:장애인)?\s*(?:만\s*(?:채용|지원|응시|모집|선발|가능)|(?:으로|에)\s*한정|한정|제한\s*채용)/
+const isMildOnly = (j) => {
+  if (j?.mildOnly === true) return true
+  const easyWho = Array.isArray(j?.easy?.누가) ? j.easy.누가 : [j?.easy?.누가]
+  const text = [
+    j?.title,
+    j?.disabledEvidence,
+    ...(j?.notes ?? []),
+    ...(Array.isArray(j?.summary?.장애인관련) ? j.summary.장애인관련 : [j?.summary?.장애인관련]),
+    j?.summary?.고용형태,
+    j?.easy?.무슨일고용,
+    ...easyWho,
+    j?.easy?.접수,
+  ].filter(Boolean).join(' ')
+  return MILD_ONLY_RE.test(text)
+}
 
 const PAGE_SIZE = 10
 

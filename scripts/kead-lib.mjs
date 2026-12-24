@@ -160,7 +160,7 @@ export const isKeadDisabledTitle = (title) => {
 // 원문이 장애인을 '우대'로만 적고 제한·전용 표현이 없으면 true(장애인 전용이 아님).
 // 고용공단이 본문 맨 앞에 자동으로 붙이는 '[장애인만 채용]' 표시는 기관이 쓴 응시자격이 아니므로 본문 판정에서 지운다(11-21 검단구 사례).
 const KEAD_TAG = /\[\s*장애인\s*만?\s*채용\s*\]/g
-export const MILD_ONLY_RE = /경증\s*(?:장애인)?\s*만\s*채용/
+export const MILD_ONLY_RE = /경증\s*(?:장애인)?\s*(?:만\s*(?:채용|지원|응시|모집|선발|가능)|(?:으로|에)\s*한정|한정|제한\s*채용)/
 const bodyText = (lines) => lines.join(' ').replace(KEAD_TAG, ' ').replace(/\s+/g, ' ')
 const RESTRICT_IN_BODY = /제한\s*경쟁|장애인\s*제한\s*(채용|경쟁|모집)|장애인만\s*(응시|지원|채용)|장애인\s*전용|장애인에게만|장애인으로\s*(응시\s*)?(자격을?\s*)?한정|장애인으로만|장애인\s*대상으로\s*한정/
 export const hasRestrictInBody = (lines) => RESTRICT_IN_BODY.test(bodyText(lines))

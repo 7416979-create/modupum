@@ -4,11 +4,15 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { validateJobs, validateWelfare } from './validate-lib.mjs'
+import { runGate } from './evidence-gate.mjs'
 
 const fix = process.argv.includes('--fix')
 const rules = JSON.parse(await readFile(new URL('./keywords.json', import.meta.url), 'utf8'))
 const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10)
 let bad = false
+
+// 근거 검문이 먼저다: 근거 없는 공고는 저장 데이터에서 빼 보류함에 둔다(--fix 없으면 알리기만).
+await runGate('public', { dry: !fix })
 
 for (const [name, fn] of [
   ['jobs', (items) => validateJobs(items, { today, rules, copyExists: (sn) => /^\d+$/.test(sn) && existsSync(fileURLToPath(new URL(`../public/gojobs/${sn}/index.html`, import.meta.url))) })],
