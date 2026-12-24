@@ -1,4 +1,38 @@
 {
-  "updatedAt": "2026-12-24 14:31",
-  "items": []
+  "updatedAt": "2026-12-24 14:52",
+  "items": [
+    {
+      "id": "gojobs-402999",
+      "title": "수원서광학교 기숙사 간호조무사 장애인 제한경쟁 2차 채용 공고",
+      "org": "경기도교육청 수원서광학교",
+      "region": "",
+      "hires": null,
+      "start": "2026-12-24",
+      "end": "2027-01-04",
+      "url": "https://modupum.kr/gojobs/402999/",
+      "disabledOnly": true,
+      "orgType": "교육청",
+      "source": "나라일터",
+      "copiedAt": "2026-12-24 14:48"
+    },
+    {
+      "id": "korea-402870",
+      "title": "수원서광학교 기숙사 간호조무사 장애인 제한경쟁 2차 채용 공고",
+      "org": "경기도교육청 수원서광학교",
+      "region": "",
+      "hires": null,
+      "start": "",
+      "end": "2027-01-04",
+      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=402870",
+      "disabledOnly": true,
+      "source": "정책브리핑",
+      "reviewed": {
+        "verdict": "확실",
+        "judge": "rule",
+        "evidence": "수원서광학교 기숙사 간호조무사 장애인 제한경쟁 2차 채용 공고",
+        "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=402870",
+        "judgedAt": "2026-12-24T05:52:02.369Z"
+      }
+    }
+  ]
 }
