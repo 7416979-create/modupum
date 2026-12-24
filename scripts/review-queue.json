@@ -435,8 +435,21 @@
       "judgedAt": "2026-12-24T09:32:11.464Z",
       "evidence": "- 장애인 증빙 서류 제출(필수)",
       "evidenceUrl": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218522&menuId=MENU2201"
+    },
+    {
+      "id": "kead-218529",
+      "title": "[서울동부지사] 해양환경공단 장애인 청년인턴 채용",
+      "org": "해양환경공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218529&menuId=MENU2201",
+      "end": "2026-12-30",
+      "source": "KEAD",
+      "status": "hidden",
+      "addedAt": "2026-12-24T09:40:17.757Z",
+      "judge": "rule",
+      "judgedAt": "2026-12-24T09:41:04.477Z",
+      "verdict": "이미 있음(308132)"
     }
   ],
-  "checkedAt": "2026-12-24T07:40:41.937Z",
-  "koreaAt": "2026-12-24T07:40:41.937Z"
+  "checkedAt": "2026-12-24T09:41:04.477Z",
+  "koreaAt": "2026-12-24T09:41:04.477Z"
 }
