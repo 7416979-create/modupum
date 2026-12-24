@@ -8,7 +8,12 @@
       "summary": "(추천명단)(#시흥)'시흥거모 A-10BL' 서울시 장애인 특별공급 기관추천 명단",
       "source": "서울시 복지 소식",
       "date": "2026-12-24",
-      "url": "https://news.seoul.go.kr/welfare/archives/585394"
+      "url": "https://news.seoul.go.kr/welfare/archives/585394",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-24"
     },
     {
       "id": "seoul-welfare-585388",
@@ -16,7 +21,12 @@
       "summary": "(일정변경)(#서초구)'디에이치 반포124' 서울시 장애인 특별공급 기관추천 일정 4차 변경 안내",
       "source": "서울시 복지 소식",
       "date": "2026-12-24",
-      "url": "https://news.seoul.go.kr/welfare/archives/585388"
+      "url": "https://news.seoul.go.kr/welfare/archives/585388",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 일정변경",
+      "briefCheckedAt": "2026-12-24"
     },
     {
       "id": "seoul-welfare-585399",
@@ -24,7 +34,12 @@
       "summary": "(공지)(알리미)'장애인 주택 특별공급 알리미' 2026년 서비스 종료 및 2027년 연장신청 재안내(~ 12월 31일)",
       "source": "서울시 복지 소식",
       "date": "2026-12-24",
-      "url": "https://news.seoul.go.kr/welfare/archives/585399"
+      "url": "https://news.seoul.go.kr/welfare/archives/585399",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 신청안내",
+      "briefCheckedAt": "2026-12-24"
     },
     {
       "id": "gg-bodo-72387",
@@ -32,7 +47,12 @@
       "summary": "하종목 경기도 행정1부지사, 연말 맞아 장애인거주시설 위문",
       "source": "경기도 보도자료",
       "date": "2026-12-24",
-      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72387"
+      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72387",
+      "license": "KOGL_1_VERIFIED",
+      "category": "정책·권익",
+      "relevance": "제외",
+      "briefCheckedAt": "2026-12-24",
+      "excludeReason": "단순 기관장의 장애인거주시설 방문 및 위문금 전달 소식으로 개인 신청이나 일상 혜택과 직접적인 관련이 없습니다."
     },
     {
       "id": "seoul-welfare-585379",
@@ -110,7 +130,8 @@
       "category": "주거·청약",
       "relevance": "핵심생활",
       "subTag": "특공 신청안내",
-      "briefCheckedAt": "2026-12-22"
+      "briefCheckedAt": "2026-12-22",
+      "duplicateOf": "seoul-welfare-585399"
     },
     {
       "id": "seoul-welfare-585346",
@@ -186,8 +207,10 @@
       "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72351",
       "license": "KOGL_1_VERIFIED",
       "category": "정책·권익",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "relevance": "제외",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-24",
+      "excludeReason": "시각장애인 자서전 출판기념회 개최에 관한 단순 행사 보도자료입니다."
     },
     {
       "id": "seoul-welfare-585356",
@@ -210,9 +233,11 @@
       "date": "2026-12-21",
       "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493094",
       "license": "KOGL_1_VERIFIED",
-      "category": "돌봄·활동지원",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "category": "정책·권익",
+      "relevance": "제외",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-24",
+      "excludeReason": "발달장애인 지원사업 10주년 성과 공유회 및 정책 세미나 개최에 관한 단순 행사·시상식 보도자료입니다."
     },
     {
       "id": "koddi-press-7431245",
@@ -329,8 +354,16 @@
       "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978400",
       "license": "KOGL_1_VERIFIED",
       "category": "의료·재활",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "relevance": "핵심생활",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-24",
+      "brief": {
+        "easyTitle": "12월 24일부터 비대면진료 본격 시행, 장애인은 약 수령 예외 인정돼요",
+        "who": "등록장애인, 희귀질환자, 제1형 당뇨병 환자, 만성질환자 등이 대상이에요. 장애인은 질환 특성을 고려해 지역 및 의료기관 제한 예외를 적용받고 약국 외 약 수령도 가능해요.",
+        "what": "집에서도 진료받을 수 있는 비대면진료 제도가 본격 시행돼요. 6개월 내 같은 의료기관에서 동일 증상으로 진료받은 적이 있다면 지역이나 처방일수 제한 없이 비대면진료를 이용할 수 있어요.",
+        "when": "12월 24일부터 본격 시행되며 초기 6개월은 계도기간으로 운영돼요. 자세한 문의는 보건복지부 의료정보정책과(044-202-2613)로 연락하면 돼요."
+      },
+      "briefVerified": true
     },
     {
       "id": "korea-press-156794643",
@@ -364,7 +397,19 @@
       "summary": "보건복지부(장관 정은경)와 한국장애인개발원(원장 김정열)은 12월 18일(금) 서울시 마포구 소재 청년문화공간 JU에서 제4차 청년 장애인정책 포럼‘이음’을 개최했다고 밝혔다.",
       "source": "보건복지부 보도자료",
       "date": "2026-12-18",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493003"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493003",
+      "license": "KOGL_1_VERIFIED",
+      "category": "정책·권익",
+      "relevance": "정책동향",
+      "briefCheckedAt": "2026-12-24",
+      "excludeReason": "청년 장애인정책 포럼 개최 및 정책제안 전달 등 정책 동향을 다룬 보도자료예요.",
+      "brief": {
+        "easyTitle": "청년 장애인정책 포럼에서 정책제안이 전달되었어요",
+        "who": "원문에 별도 이용 대상이 안 나와 있어요.",
+        "what": "청년 장애인들이 한 해 동안 추진한 활동 성과를 공유하고 직접 발굴한 정책제안을 정부에 전달했어요.",
+        "when": "원문에 별도 신청·시행 일정이 안 나와 있어요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-1493000",
@@ -387,8 +432,16 @@
       "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978305",
       "license": "KOGL_1_VERIFIED",
       "category": "의료·재활",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "relevance": "핵심생활",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-24",
+      "brief": {
+        "easyTitle": "산불 피해자 의료비·간병비·보조기기 지원이 확대돼요",
+        "who": "지난해 3월 산불 당시 대피하거나 복구하는 과정에서 부상이나 질병을 입어 치료와 재활이 필요한 피해자가 대상이에요.",
+        "what": "기존 건강보험 급여 항목에 더해 비급여 진료비와 원외 처방 약제비, 보조기기 구입비, 간병비까지 추가로 지원해요.",
+        "when": "내년 1월 28일까지 주소지 관할 시·군·구(읍·면·동)에 서류를 준비해 신청하면 돼요. 궁금한 점은 행정안전부(044-205-5803)로 문의하세요."
+      },
+      "briefVerified": true
     },
     {
       "id": "korea-press-156794443",
@@ -917,7 +970,18 @@
       "summary": "의료비 지원 희귀질환 1489개로 확대…부양의무자 기준 단계적 폐지",
       "source": "정책브리핑 기사(질병관리청)",
       "date": "2026-12-10",
-      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977678"
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977678",
+      "license": "KOGL_1_VERIFIED",
+      "category": "의료·재활",
+      "relevance": "핵심생활",
+      "briefCheckedAt": "2026-12-24",
+      "brief": {
+        "easyTitle": "희귀질환 의료비 지원 대상이 1489개로 늘어나요",
+        "who": "희귀질환 산정특례 등록자 중 소득·재산 기준을 충족하는 저소득 건강보험 가입자가 지원받을 수 있어요.",
+        "what": "의료비 지원 희귀질환이 1489개로 확대되고 부양의무자 소득·재산 기준이 단계적으로 폐지돼요.",
+        "when": "자세한 내용은 질병관리청 희귀질환관리과(043-719-8778)나 희귀질환 헬프라인 누리집에서 확인할 수 있어요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-1492844",
@@ -2696,5 +2760,6 @@
       "subTag": "특공 일정변경",
       "briefCheckedAt": "2026-12-08"
     }
-  ]
+  ],
+  "briefUpdatedAt": "2026-12-24"
 }
