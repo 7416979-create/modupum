@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-24T01:32:17.958Z",
+  "lastRunAt": "2026-12-24T05:31:03.766Z",
   "items": [
     {
       "id": "kead-217230",
@@ -364,10 +364,14 @@
       "end": "2027-01-01",
       "url": "https://www.osan.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=53696&mId=0302040000",
       "source": "경기도 잡아바",
-      "status": "pending",
+      "status": "confirmed",
       "addedAt": "2026-12-24T01:41:20.967Z",
       "checkedOn": "2026-12-24",
-      "verdict": "확인 필요"
+      "verdict": "확실",
+      "judge": "hydrogen",
+      "judgedAt": "2026-12-24T05:31:03.766Z",
+      "evidence": "복지일자리(참여형): 18세 이상 장애인복지법상 등록된 미취업 장애인",
+      "evidenceUrl": "https://www.osan.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=53696&mId=0302040000"
     }
   ],
   "checkedAt": "2026-12-24T01:41:20.967Z",
