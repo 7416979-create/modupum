@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-24 18:20",
+  "updatedAt": "2026-12-24 18:32",
   "items": [
     {
       "id": "308160",
@@ -1302,6 +1302,23 @@
       }
     },
     {
+      "id": "kead-218522",
+      "title": "[서울북부지사] 한국건강관리협회 서울특별시동부지부 기능직 직원 1명 모집(~12.29. 23시)",
+      "org": "한국장애인고용공단",
+      "region": "",
+      "hires": null,
+      "start": "",
+      "end": "2026-12-29",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218522&menuId=MENU2201",
+      "disabledOnly": true,
+      "source": "KEAD",
+      "reviewed": {
+        "verdict": "확인 필요",
+        "evidence": "- 장애인 증빙 서류 제출(필수)",
+        "evidenceUrl": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218522&menuId=MENU2201"
+      }
+    },
+    {
       "id": "308335",
       "title": "[한국수자원공사] 청주산업용수관리단 사회형평적 인재 단기계약근로자(사무관리_서무보조) 채용 공고(장애인 제한채용)",
       "org": "한국수자원공사",
@@ -1858,6 +1875,50 @@
       }
     },
     {
+      "id": "308367",
+      "title": "[한국수자원공사] 정읍권지사 사회형평적 인재 단기계약근로자(국유지 관리) 채용 공고(장애인 제한채용)",
+      "org": "한국수자원공사",
+      "region": "전북",
+      "hires": 1,
+      "start": "2026-12-24",
+      "end": "2026-12-31",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=308367",
+      "disabledOnly": true
+    },
+    {
+      "id": "308366",
+      "title": "[한국수자원공사] 용담댐지사 사회형평적 인재 단기계약근로자(사무관리_서무보조) 채용 공고(장애인 제한채용)",
+      "org": "한국수자원공사",
+      "region": "전북",
+      "hires": 1,
+      "start": "2026-12-24",
+      "end": "2026-12-31",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=308366",
+      "disabledOnly": true
+    },
+    {
+      "id": "308365",
+      "title": "[한국수자원공사] 부안권지사 사회형평적 인재 단기계약근로자(사무관리_서무보조) 채용 공고(장애인 제한채용)",
+      "org": "한국수자원공사",
+      "region": "전북",
+      "hires": 1,
+      "start": "2026-12-24",
+      "end": "2026-12-31",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=308365",
+      "disabledOnly": true
+    },
+    {
+      "id": "308364",
+      "title": "[한국수자원공사] 금강북부사업단 사회형평적 인재 단기계약근로자(사무관리_서무보조) 채용 공고(장애인 제한채용)",
+      "org": "한국수자원공사",
+      "region": "충남",
+      "hires": 1,
+      "start": "2026-12-24",
+      "end": "2026-12-31",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=308364",
+      "disabledOnly": true
+    },
+    {
       "id": "jobaba-93942",
       "title": "(사)한국지체장애인협회 경기도협회 오산시지회 장애인일자리 참여자 모집공고(2차)",
       "org": "(사)한국지체장애인협회 경기도협회 오산시지회",
@@ -2169,6 +2230,20 @@
       }
     },
     {
+      "id": "gojobs-402999",
+      "title": "수원서광학교 기숙사 간호조무사 장애인 제한경쟁 2차 채용 공고",
+      "org": "경기도교육청 수원서광학교",
+      "region": "",
+      "hires": null,
+      "start": "2026-12-24",
+      "end": "2027-01-04",
+      "url": "https://modupum.kr/gojobs/402999/",
+      "disabledOnly": true,
+      "orgType": "교육청",
+      "source": "나라일터",
+      "copiedAt": "2026-12-24 16:37"
+    },
+    {
       "id": "308229",
       "title": "한국저작권보호원 2027년도 온라인 모니터링단(온라인 저작권 침해 재택근로자) 채용 공고 (장애인)",
       "org": "한국저작권보호원",
@@ -2380,6 +2455,20 @@
       }
     },
     {
+      "id": "308352",
+      "title": "2027년도 상반기 체험형 인턴 채용공고",
+      "org": "한국주택금융공사",
+      "region": "서울,부산,대구,인천,대전,울산,세종,경기,강원,충북,충남,전북,전남광주,경북,경남,제주",
+      "hires": 185,
+      "start": "2026-12-24",
+      "end": "2027-01-08",
+      "url": "https://corp.hf.go.kr/ko/sub01/KO1_0703_01S.do",
+      "disabledOnly": true,
+      "mixed": true,
+      "mixedEvidence": "부산 소재 본·지사(장애인특별전형)",
+      "mixedSource": "공고 정보"
+    },
+    {
       "id": "cleaneye-2027-2024000008-000001",
       "title": "2027년 문경관광공사 기간제근로자(1차) 채용 공고",
       "org": "문경관광공사",
@@ -2400,6 +2489,23 @@
       "mixedEvidence": "(장애인전형)",
       "mixedSource": "첨부: 1. 2027년 문경관광공사 기간제근로자 1차 채용 공고.pdf",
       "originalUrl": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2027&ypEntId=2024000008&entSeq=000001"
+    },
+    {
+      "id": "kead-218521",
+      "title": "[광주지역본부]광주고등법원 공무직 장애인근로자 채용공고(환경관리원-장애인만채용)",
+      "org": "광주고등법원",
+      "region": "",
+      "hires": null,
+      "start": "",
+      "end": "2027-01-13",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218521&menuId=MENU2201",
+      "disabledOnly": true,
+      "source": "KEAD",
+      "reviewed": {
+        "verdict": "확인 필요",
+        "evidence": "『장애인복지법』제2조 및 『장애인복지법 시행령』 제2조에 따른 장애인",
+        "evidenceUrl": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218521&menuId=MENU2201"
+      }
     },
     {
       "id": "kead-217230",
