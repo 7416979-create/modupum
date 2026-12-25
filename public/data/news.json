@@ -421,7 +421,9 @@
       "license": "KOGL_1_VERIFIED",
       "category": "돌봄·활동지원",
       "relevance": "제외",
-      "subTag": "행사·해외사업"
+      "subTag": "행사·해외사업",
+      "briefCheckedAt": "2026-12-25",
+      "excludeReason": "장애아동·가족 지원 사업 성과공유회 개최 및 유공자 표창 등 행사 관련 내용이에요."
     },
     {
       "id": "korea-news-148978305",
@@ -1170,7 +1172,11 @@
       "summary": "내년 복지예산 153조 원 규모…출산·양육 부담↓ 취약계층 지원 확대",
       "source": "정책브리핑 기사(보건복지부)",
       "date": "2026-12-04",
-      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977274"
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977274",
+      "license": "KOGL_1_VERIFIED",
+      "category": "수당·생활지원",
+      "relevance": "참고소식",
+      "subTag": "기관소식"
     },
     {
       "id": "mohw-1492779",
@@ -2761,5 +2767,5 @@
       "briefCheckedAt": "2026-12-08"
     }
   ],
-  "briefUpdatedAt": "2026-12-24"
+  "briefUpdatedAt": "2026-12-25"
 }
