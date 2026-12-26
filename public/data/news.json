@@ -1174,9 +1174,11 @@
       "date": "2026-12-04",
       "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977274",
       "license": "KOGL_1_VERIFIED",
-      "category": "수당·생활지원",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "category": "돌봄·활동지원",
+      "relevance": "핵심생활",
+      "subTag": "기관소식",
+      "briefVerified": false,
+      "briefCheckedAt": "2026-12-26"
     },
     {
       "id": "mohw-1492779",
@@ -2767,5 +2769,5 @@
       "briefCheckedAt": "2026-12-08"
     }
   ],
-  "briefUpdatedAt": "2026-12-25"
+  "briefUpdatedAt": "2026-12-26"
 }
