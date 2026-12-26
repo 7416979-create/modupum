@@ -191,6 +191,7 @@ function Home({ go }) {
       <img className="hero-mark" src="./brand/modupum-mark.svg" alt="" width="72" height="64" />
       <h1>모두를 품는<br />정보.</h1>
       <p className="lead">복지 제도와 장애인 채용 공고를 한곳에서.</p>
+      <p className="sub" style={{ wordBreak: 'keep-all' }}>장애인 채용 근거가 확인된 공고만 올립니다.</p>
       <div className="cards">
         <button className="card" onClick={() => go('welfare')}>
           <span className="card-t">복지</span>
@@ -851,9 +852,10 @@ function Jobs({ focusId = '' }) {
           </div>
         )}
         {data?.updatedAt && <p className="sub">마지막 갱신 {data.updatedAt} · 접수 중 {all.length}건</p>}
+        <p className="sub" style={{ wordBreak: 'keep-all' }}>장애인 채용 근거가 확인된 공고만 올립니다.</p>
         <details className="jobs-help">
           <summary>안내 보기</summary>
-          <p className="sub">공공기관·국가기관·지자체의 채용 공고 가운데 제목에 장애인 대상이 명시된 공고를 싣습니다(예: 장애인 제한경쟁·장애인 구분모집). 제목에 없어도 공고문에 장애인 제한경쟁 모집분야가 있으면 '일부 모집분야만 장애인 대상'이라고 표시해 싣습니다. 장애인 대상이 드러나지 않은 일반 공개채용은 싣지 않습니다.</p>
+          <p className="sub">공공기관·국가기관·지자체의 채용 공고 가운데 제목에 장애인 대상이 명시된 공고를 싣습니다(예: 장애인 제한경쟁·장애인 구분모집). 제목에 없어도 공고문에 장애인 제한경쟁 모집분야가 있으면 '일부 모집분야만 장애인 대상'이라고 표시해 싣습니다. 장애인 대상이 드러나지 않은 일반 공개채용과 장애인 우대·가점만 있는 공고는 싣지 않습니다. 공고를 열면 장애인 채용 근거를 볼 수 있습니다. 청소·미화 공고는 2026년 12월 25일부터 새로 싣지 않습니다.</p>
         </details>
       </div>
       <div className="seg-wrap">
@@ -896,12 +898,12 @@ function Jobs({ focusId = '' }) {
                     <div><dt>어디서</dt><dd>{i.easy ? (i.easy.어디서 ?? NO_INFO) : ([i.org, i.region].filter(Boolean).join(' · ') || NO_INFO)}</dd></div>
                   </dl>
                   {i.mixed && (
-                    <p className="period-note"><strong>장애인 구분모집 공고예요.</strong> 해당 분야를 공고에서 꼭 확인하세요.{(i.mixedFields ?? []).length > 0 ? <><br />해당 분야: {i.mixedFields.join(' / ')}</> : null}{i.mixedEvidence ? <><br />공고에 적힌 글: {i.mixedEvidence}</> : null}</p>
+                    <p className="period-note"><strong>장애인 구분모집 공고예요.</strong> 해당 분야를 공고에서 꼭 확인하세요.{(i.mixedFields ?? []).length > 0 ? <><br />해당 분야: {i.mixedFields.join(' / ')}</> : null}{i.mixedEvidence && !i.basis ? <><br />공고에 적힌 글: {i.mixedEvidence}</> : null}</p>
                   )}
                   {isMildOnly(i) && (
                     <p className="period-note mild-note"><strong>경증만 채용</strong> 공고예요. 지원 전 장애 정도 요건을 꼭 확인하세요.</p>
                   )}
-                  {i.disabledEvidence ? <p className="period-note">전형 근거: {i.disabledEvidence}</p> : null}
+                  {i.basis || i.disabledEvidence ? <p className="period-note"><strong>장애인 채용 근거</strong> {i.basis || i.disabledEvidence}</p> : null}
                   {(i.notes ?? []).map((n) => (
                     <p key={n} className="period-note"><strong>참고</strong> {n}</p>
                   ))}

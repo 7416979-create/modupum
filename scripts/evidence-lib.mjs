@@ -56,6 +56,15 @@ export const evidenceFor = (job, ledger = {}) => {
   return null
 }
 
+// 화면에 보여 줄 근거 한 줄. 확인한 날짜는 기록이 없는 공고가 많아 쓰지 않는다.
+export const basisText = (job, ledger = {}) => {
+  const e = evidenceFor(job, ledger)
+  if (!e) return ''
+  if (e.from === '제목') return '공고 제목에 장애인 대상이라고 적혀 있어요.'
+  const quote = String(e.quote).replace(/[\w.+-]+@[\w.-]+/g, '').replace(/★[^★]*★/g, '').replace(/^[\s\-·•※○❍▸]+/, '').replace(/\s+/g, ' ').trim()
+  return quote ? `공고에 적힌 글: "${quote}"` : ''
+}
+
 // 청소·미화 직종은 올리지 않는다(대표님 결정 12-25). 직무 이름을 적는 칸만 보고, 다른 직무가 함께 있으면 남긴다.
 const CLEANING = /청소(?!년)|미화|환경\s*정비|환경\s*관리원|환경\s*공무(?:관|직)/
 const OTHER_WORK = /사무|행정|안내|경비|당직|조리|급식|운전|상담|도서|체육|전산|포장|배송/

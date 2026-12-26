@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { textEvidence, titleEvidence, evidenceFor, gateByEvidence, isCleaningJob } from './evidence-lib.mjs'
+import { basisText, textEvidence, titleEvidence, evidenceFor, gateByEvidence, isCleaningJob } from './evidence-lib.mjs'
 
 test('분명한 전용 표현만 근거로 인정한다', () => {
   for (const s of ['장애인 제한경쟁', '장애인특별전형', '[경증장애인만 채용] 이 아닌 본문: 장애인만 지원 가능', '「법」에 따른 장애인인 자', '기능직(장애인/4h) 채용', '환경정비 1명 장애인 제한경쟁', '행정(공통)(계약직_장애인제한)', '기간제(장애인 제한) 1명']) assert.ok(textEvidence(s), s)
@@ -34,4 +34,11 @@ test('청소·미화만 뽑는 공고는 빼고, 청소년·병행 직무는 남
 test('이미 올라가 있던 청소·미화 6건은 예외', () => {
   assert.ok(!isCleaningJob({ id: 'gojobs-402468', title: '환경미화 장애인 특별전형' }))
   assert.ok(isCleaningJob({ id: 'gojobs-999999', title: '환경미화 장애인 특별전형' }))
+})
+
+test('화면용 근거 문장: 제목 근거는 안내 문장, 원문 근거는 인용(메일 주소·별표 문구 제거), 근거 없으면 빈 값', () => {
+  assert.equal(basisText({ id: 'a', title: '사무보조 채용(장애인 제한경쟁)' }), '공고 제목에 장애인 대상이라고 적혀 있어요.')
+  const j = { id: 'b', title: '사무행정 채용' }
+  assert.equal(basisText(j, { b: { by: 'user', quote: '- [경증장애인만 채용] ★이메일만 접수(a@b.kr)★' } }), '공고에 적힌 글: "[경증장애인만 채용]"')
+  assert.equal(basisText(j), '')
 })
