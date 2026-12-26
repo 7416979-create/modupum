@@ -608,7 +608,7 @@ ${renderTable(['마감일', '기관명', '공고명', '지역', '인원', '구�
           '정확한 장애유형·정도 자격, 제출 서류, 전형 일정은 반드시 아래 원문 공고에서 최종 확인하세요.',
         ],
         bodyHtml: `<h1>${esc(j.title)}</h1>
-<p class="sub"><span class="d">${esc(md(j.end))} 마감</span> · ${esc(j.org)}${j.region ? ` · ${esc(j.region)}` : ''}${j.mixed ? ' · 일부 모집 분야만 장애인 대상' : ''}</p>
+<p class="sub"><span class="d">${esc(md(j.end))} 마감</span> · ${esc(j.org)}${j.region ? ` · ${esc(j.region)}` : ''}${j.mixed ? ' · 일부 모집 분야만 장애인 대상' : ''}</p>${j.mixed ? '\n<p><strong>꼭 장애인 전형(장애인 모집분야)으로 지원하세요.</strong> 일반 분야로 내면 장애인 전형으로 심사받지 못할 수 있어요.</p>' : ''}
 <h2>핵심 채용 조건 정리</h2>
 ${renderTable(['항목', '내용 (원문 기준)'], condRows)}
 ${linkHtml}
