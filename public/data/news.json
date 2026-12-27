@@ -1,7 +1,15 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-27",
   "items": [
+    {
+      "id": "mohw-1493327",
+      "title": "보건복지부 제1차관, 장흥 화재 빈소 방문하여 조문",
+      "summary": "보건복지부 제1차관, 장흥 화재 빈소 방문하여 조문",
+      "source": "보건복지부 보도자료",
+      "date": "2026-12-27",
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493327"
+    },
     {
       "id": "seoul-welfare-585394",
       "title": "(추천명단)(#시흥)'시흥거모 A-10BL' 서울시 장애인 특별공급 기관추천 명단",
@@ -2754,20 +2762,6 @@
       "relevance": "참고소식",
       "subTag": "특공 명단발표",
       "briefCheckedAt": "2026-12-08"
-    },
-    {
-      "id": "seoul-welfare-584519",
-      "title": "(일정변경)(#종로구)'경희궁 에피트' 서울시 장애인 특별공급 기관추천 일정 2차 변경 안내",
-      "summary": "(일정변경)(#종로구)'경희궁 에피트' 서울시 장애인 특별공급 기관추천 일정 2차 변경 안내",
-      "source": "서울시 복지 소식",
-      "date": "2026-11-09",
-      "url": "https://news.seoul.go.kr/welfare/archives/584519",
-      "license": "KOGL_4_LINK_ONLY",
-      "category": "주거·청약",
-      "relevance": "핵심생활",
-      "subTag": "특공 일정변경",
-      "briefCheckedAt": "2026-12-08"
     }
-  ],
-  "briefUpdatedAt": "2026-12-26"
+  ]
 }
