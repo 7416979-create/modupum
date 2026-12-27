@@ -47,19 +47,6 @@
       "evidenceUrl": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=217845&menuId=MENU2201"
     },
     {
-      "id": "kead-218131",
-      "title": "[경기북부지사] 2026년 구리시청소년재단 제5회 직원(기간제근로자)채용 공고",
-      "org": "한국장애인고용공단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218131&menuId=MENU2201",
-      "end": "2026-12-27",
-      "source": "KEAD",
-      "status": "hidden",
-      "addedAt": "2026-12-09T10:31:27.814Z",
-      "judge": "rule",
-      "judgedAt": "2026-12-21T06:48:24.458Z",
-      "verdict": "이미 있음(manual-guriyouth-2026-149)"
-    },
-    {
       "id": "kead-218208",
       "title": "[경기지역본부] 삼일고등학교 당직전담(경비)원 채용 공고(채용 시 마감)",
       "org": "삼일고등학교",
@@ -89,19 +76,6 @@
       "verdict": "이미 있음(308017)"
     },
     {
-      "id": "kead-218234",
-      "title": "[서울지역본부] 서울신용보증재단 기간제근로자 채용(~12.24. 11시)",
-      "org": "한국장애인고용공단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218234&menuId=MENU2201",
-      "end": "2026-12-24",
-      "source": "KEAD",
-      "status": "hidden",
-      "addedAt": "2026-12-14T05:46:19.068Z",
-      "judge": "rule",
-      "judgedAt": "2026-12-21T06:48:24.458Z",
-      "verdict": "이미 있음(cleaneye-2026-B000256-000011)"
-    },
-    {
       "id": "kead-218258",
       "title": "[서울동부지사] 한국형사법무정책연구원 체험형 장애인 청년인턴 채용 (~12.28)",
       "org": "한국장애인고용공단",
@@ -113,45 +87,6 @@
       "judge": "rule",
       "judgedAt": "2026-12-21T06:48:24.458Z",
       "verdict": "이미 있음(manual-kicj-218258)"
-    },
-    {
-      "id": "kead-218255",
-      "title": "[서울남부지사]27년 서울대학교 장애인 근로자 채용 공고(~12.27)",
-      "org": "한국장애인고용공단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218255&menuId=MENU2201",
-      "end": "2026-12-27",
-      "source": "KEAD",
-      "status": "hidden",
-      "addedAt": "2026-12-14T10:32:14.083Z",
-      "judge": "rule",
-      "judgedAt": "2026-12-21T06:48:24.458Z",
-      "verdict": "이미 있음(manual-snu-180986)"
-    },
-    {
-      "id": "kead-218256",
-      "title": "[서울지역본부] 종로문화재단 환경미화(고령친화직) 1명 채용(~12.24.18:00)",
-      "org": "한국장애인고용공단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218256&menuId=MENU2201",
-      "end": "2026-12-24",
-      "source": "KEAD",
-      "status": "hidden",
-      "addedAt": "2026-12-15T01:50:38.000Z",
-      "judge": "rule",
-      "judgedAt": "2026-12-21T06:48:24.458Z",
-      "verdict": "이미 있음(kead-218256)"
-    },
-    {
-      "id": "kead-218254",
-      "title": "[서울지역본부] 종로문화재단 문화예술행정(문헌정보관리) 1명 채용(~12.24. 18:00)",
-      "org": "한국장애인고용공단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218254&menuId=MENU2201",
-      "end": "2026-12-24",
-      "source": "KEAD",
-      "status": "hidden",
-      "addedAt": "2026-12-15T01:50:38.000Z",
-      "judge": "rule",
-      "judgedAt": "2026-12-21T06:51:20.763Z",
-      "verdict": "이미 있음(kead-218254)"
     },
     {
       "id": "kead-218303",
@@ -167,19 +102,6 @@
       "verdict": "일반 채용(장애인 우대·가점만)"
     },
     {
-      "id": "kead-218415",
-      "title": "[경기지역본부] 서광학교 기숙사 간호조무사 채용(교육공무직원)",
-      "org": "한국장애인고용공단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218415&menuId=MENU2201",
-      "end": "2026-12-24",
-      "source": "KEAD",
-      "status": "hidden",
-      "addedAt": "2026-12-21T05:35:04.147Z",
-      "judge": "manual",
-      "judgedAt": "2026-12-21T07:00:00.000Z",
-      "verdict": "이미 있음(gojobs-402488)"
-    },
-    {
       "id": "kead-218409",
       "title": "[서울남부지사] 한국어촌어항공단[사무지원(장애)] 제한경쟁 공개채용(~서류접수 2027.1.4.(월) 13:00)",
       "org": "한국장애인고용공단",
@@ -191,20 +113,6 @@
       "judge": "rule",
       "judgedAt": "2026-12-21T06:48:24.458Z",
       "verdict": "이미 있음(308182)"
-    },
-    {
-      "id": "kead-218442",
-      "title": "[경기서부지사] 군포문화재단 장애인 행정지원 6개월 계약직 채용",
-      "org": "군포문화재단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218442&menuId=MENU2201",
-      "end": "2026-12-27",
-      "source": "KEAD",
-      "status": "hidden",
-      "addedAt": "2026-12-21T06:47:37.704Z",
-      "checkedOn": "2026-12-21",
-      "verdict": "이미 있음(manual-gunpocf-2026-155)",
-      "judge": "rule",
-      "judgedAt": "2026-12-21T06:52:14.731Z"
     },
     {
       "id": "korea-402368",
@@ -450,6 +358,6 @@
       "verdict": "이미 있음(308132)"
     }
   ],
-  "checkedAt": "2026-12-27T11:27:26.863Z",
-  "koreaAt": "2026-12-27T11:27:26.863Z"
+  "checkedAt": "2026-12-27T15:49:32.206Z",
+  "koreaAt": "2026-12-27T15:49:32.206Z"
 }
