@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-28 18:20",
+  "updatedAt": "2026-12-28 18:31",
   "items": [
     {
       "id": "308188",
@@ -1861,6 +1861,39 @@
       }
     },
     {
+      "id": "gojobs-403141",
+      "title": "2026년 제32차 충남사회서비스원 본부 기간제(사무보조)직원 공개채용 재공고_장애인 전형",
+      "org": "충남사회서비스원",
+      "region": "",
+      "hires": null,
+      "start": "2026-12-28",
+      "end": "2027-01-07",
+      "url": "https://modupum.kr/gojobs/403141/",
+      "disabledOnly": true,
+      "orgType": "공공기관",
+      "source": "나라일터",
+      "copiedAt": "2026-12-28 16:30"
+    },
+    {
+      "id": "cleaneye-2026-B000553-000497",
+      "title": "경기도의료원 이천병원 공무직 병원보조원(장애인)_비정규직 신규채용 공고",
+      "org": "경기도의료원",
+      "region": "경기도",
+      "hires": 1,
+      "start": "2026-12-28",
+      "end": "2027-01-07",
+      "url": "https://modupum.kr/cleaneye-copy/cleaneye-2026-B000553-000497/",
+      "disabledOnly": true,
+      "disabledEvidence": "경기도의료원 이천병원 공무직 병원보조원(장애인)_비정규직 신규채용 공고",
+      "orgType": "공공기관",
+      "source": "클린아이",
+      "sourceLabel": "클린아이(공공기관 채용정보)",
+      "pay": "3400만원 이상",
+      "employType": "신입+경력",
+      "notes": [],
+      "originalUrl": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=B000553&entSeq=000497"
+    },
+    {
       "id": "308298",
       "title": "부산혈액원 헌혈의집 동래센터 비정규직 헌혈권장원(장애인 제한경쟁) 채용 공고",
       "org": "대한적십자사",
@@ -1936,6 +1969,17 @@
       }
     },
     {
+      "id": "308412",
+      "title": "한국농촌경제연구원 2026년 제12차 청년인턴(장애인 제한경쟁) 채용 공고",
+      "org": "한국농촌경제연구원",
+      "region": "전남광주",
+      "hires": 3,
+      "start": "2026-12-28",
+      "end": "2027-01-11",
+      "url": "https://www.krei.re.kr/krei/page/69?cmd=view&pst=506075&pageIndex=1",
+      "disabledOnly": true
+    },
+    {
       "id": "cleaneye-2027-2024000008-000001",
       "title": "2027년 문경관광공사 기간제근로자(1차) 채용 공고",
       "org": "문경관광공사",
@@ -1980,6 +2024,20 @@
         "trialUntil": "2026-11-12",
         "mixed": true
       }
+    },
+    {
+      "id": "308399",
+      "title": "제2026-3호 청소년매체환경보호센터 직원(청소년유해매체 점검단) 모집",
+      "org": "한국청소년상담복지개발원",
+      "region": "서울,부산,대구,인천,대전,울산,세종,경기,강원,충북,충남,전북,전남광주,경북,경남,제주",
+      "hires": 100,
+      "start": "2026-12-28",
+      "end": "2027-01-12",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=308399",
+      "disabledOnly": true,
+      "mixed": true,
+      "mixedEvidence": "○ 장애인 제한채용",
+      "mixedSource": "공고 정보"
     },
     {
       "id": "kead-218521",
