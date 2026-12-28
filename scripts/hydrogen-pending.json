@@ -1,4 +1,30 @@
 {
-  "updatedAt": "2026-12-28 18:31",
-  "items": []
+  "updatedAt": "2026-12-29 04:29",
+  "items": [
+    {
+      "id": "gojobs-403238",
+      "title": "국립창원대학교 기간제근로자(장애인 제한경쟁채용) 공고",
+      "org": "창원대학교",
+      "region": "",
+      "hires": null,
+      "start": "2026-12-28",
+      "end": "2027-01-07",
+      "url": "https://modupum.kr/gojobs/403238/",
+      "disabledOnly": true,
+      "orgType": "국가기관",
+      "source": "나라일터",
+      "copiedAt": "2026-12-29 04:29"
+    },
+    {
+      "id": "308398",
+      "title": "[제2026-129호] 2026년도 제8차 경상북도장애아동·발달장애인지원센터 장애아동지원팀 육아휴직 대체인력,  체험형 청년인턴(장애인 제한경쟁) 채용 공고",
+      "org": "한국장애인개발원",
+      "region": "경북",
+      "hires": 2,
+      "start": "2026-12-29",
+      "end": "2027-01-12",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=308398",
+      "disabledOnly": true
+    }
+  ]
 }

@@ -63,32 +63,6 @@
       "evidenceUrl": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218208&menuId=MENU2201"
     },
     {
-      "id": "kead-218232",
-      "title": "[서울지역본부] 한국장기조직기증원 계약직(행정) 1명 모집(~12/28, 18시)",
-      "org": "한국장애인고용공단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218232&menuId=MENU2201",
-      "end": "2026-12-28",
-      "source": "KEAD",
-      "status": "hidden",
-      "addedAt": "2026-12-14T01:45:04.379Z",
-      "judge": "rule",
-      "judgedAt": "2026-12-21T06:48:24.458Z",
-      "verdict": "이미 있음(308017)"
-    },
-    {
-      "id": "kead-218258",
-      "title": "[서울동부지사] 한국형사법무정책연구원 체험형 장애인 청년인턴 채용 (~12.28)",
-      "org": "한국장애인고용공단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218258&menuId=MENU2201",
-      "end": "2026-12-28",
-      "source": "KEAD",
-      "status": "hidden",
-      "addedAt": "2026-12-14T10:32:14.083Z",
-      "judge": "rule",
-      "judgedAt": "2026-12-21T06:48:24.458Z",
-      "verdict": "이미 있음(manual-kicj-218258)"
-    },
-    {
       "id": "kead-218303",
       "title": "[서울지역본부] 국립한글박물관_공무직근로자 2명채용",
       "org": "국립한글박물관",
@@ -145,21 +119,6 @@
       "judgedAt": "2026-12-22T01:35:36.753Z",
       "evidence": "- 복지일자리(참여형): 18세 이상 장애인복지법상 등록된 미취업장애인",
       "evidenceUrl": "https://nyj.go.kr/www/selectBbsNttView.do?key=2497&bbsNo=67&nttNo=552883&pageUnit=10&pageIndex=2&searchCnd=all"
-    },
-    {
-      "id": "jobaba-93218",
-      "title": "계약직 단시간근로자-장애인(진단검사의학과) 채용 재공고",
-      "org": "국립중앙의료원",
-      "start": "2026-12-17",
-      "end": "2026-12-28",
-      "url": "https://nmc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275618",
-      "source": "경기도 잡아바",
-      "status": "hidden",
-      "addedAt": "2026-12-21T07:07:04.992Z",
-      "checkedOn": "2026-12-21",
-      "verdict": "이미 있음(manual-nmc-2026-490)",
-      "judge": "rule",
-      "judgedAt": "2026-12-21T09:32:28.802Z"
     },
     {
       "id": "jobaba-92808",
@@ -233,20 +192,6 @@
       "addedAt": "2026-12-22T05:31:12.792Z",
       "checkedOn": "2026-12-23",
       "verdict": "공단 알선(@kead.or.kr) 접수만으로 본문·첨부에 장애인 전용 근거 없음(사립대)",
-      "judge": "hydrogen",
-      "judgedAt": "2026-12-23T09:35:00.097Z"
-    },
-    {
-      "id": "kead-218478",
-      "title": "[서울북부지사] 서울양원숲초 미화직 1명 모집(~12.28.)",
-      "org": "한국장애인고용공단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218478&menuId=MENU2201",
-      "end": "2026-12-28",
-      "source": "KEAD",
-      "status": "hidden",
-      "addedAt": "2026-12-22T05:46:29.535Z",
-      "checkedOn": "2026-12-23",
-      "verdict": "공단 알선(@kead.or.kr) 접수만으로 본문·첨부에 장애인 전용 근거 없음",
       "judge": "hydrogen",
       "judgedAt": "2026-12-23T09:35:00.097Z"
     },
@@ -415,5 +360,6 @@
       "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403382"
     }
   ],
-  "checkedAt": "2026-12-28T13:48:44.767Z"
+  "checkedAt": "2026-12-28T19:32:00.067Z",
+  "koreaAt": "2026-12-28T19:32:00.067Z"
 }
