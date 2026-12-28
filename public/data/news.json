@@ -1,7 +1,15 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "items": [
+    {
+      "id": "koddi-press-7431312",
+      "title": "한국장애인개발원, 직장 내 괴롭힘 예방·대응 우수사례 선정",
+      "summary": "한국장애인개발원, 직장 내 괴롭힘 예방·대응 우수사례 선정",
+      "source": "한국장애인개발원 보도자료",
+      "date": "2026-12-28",
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431312&brdType=PRESS"
+    },
     {
       "id": "mohw-1493327",
       "title": "보건복지부 제1차관, 장흥 화재 빈소 방문하여 조문",
@@ -2748,19 +2756,6 @@
       "category": "주거·청약",
       "relevance": "핵심생활",
       "subTag": "특공 일정변경",
-      "briefCheckedAt": "2026-12-08"
-    },
-    {
-      "id": "seoul-welfare-584515",
-      "title": "(추천명단)(#종로구)'종로써밋39아레나' 서울시 장애인 특별공급 기관추천 명단",
-      "summary": "(추천명단)(#종로구)'종로써밋39아레나' 서울시 장애인 특별공급 기관추천 명단",
-      "source": "서울시 복지 소식",
-      "date": "2026-11-09",
-      "url": "https://news.seoul.go.kr/welfare/archives/584515",
-      "license": "KOGL_4_LINK_ONLY",
-      "category": "주거·청약",
-      "relevance": "참고소식",
-      "subTag": "특공 명단발표",
       "briefCheckedAt": "2026-12-08"
     }
   ]

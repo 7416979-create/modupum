@@ -356,8 +356,45 @@
       "judge": "rule",
       "judgedAt": "2026-12-24T09:41:04.477Z",
       "verdict": "이미 있음(308132)"
+    },
+    {
+      "id": "kead-218533",
+      "title": "[경기서부지사] 근로복지공단 안산병원 장애인 체험형 청년인턴 9명 채용(~12/29 17:00까지)",
+      "org": "근로복지공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218533&menuId=MENU2201",
+      "end": "2026-12-29",
+      "source": "KEAD",
+      "status": "hidden",
+      "addedAt": "2026-12-28T01:29:50.638Z",
+      "judge": "rule",
+      "judgedAt": "2026-12-28T01:30:37.455Z",
+      "verdict": "이미 있음(308259)"
+    },
+    {
+      "id": "kead-218532",
+      "title": "[서울북부지사] 서울특별시북부병원 의무보조원 계약직 1명 모집(~12.30 14시)",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218532&menuId=MENU2201",
+      "end": "2026-12-30",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-28T01:29:50.638Z",
+      "checkedOn": "2026-12-28",
+      "verdict": "확인 필요"
+    },
+    {
+      "id": "kead-218415",
+      "title": "[경기지역본부] 서광학교 기숙사 간호조무사 채용(교육공무직원)",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218415&menuId=MENU2201",
+      "end": "2027-01-04",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-28T01:29:50.638Z",
+      "checkedOn": "2026-12-28",
+      "verdict": "확인 필요"
     }
   ],
-  "checkedAt": "2026-12-27T15:49:32.206Z",
-  "koreaAt": "2026-12-27T15:49:32.206Z"
+  "checkedAt": "2026-12-28T01:30:37.455Z",
+  "koreaAt": "2026-12-28T01:30:37.455Z"
 }
