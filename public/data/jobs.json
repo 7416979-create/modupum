@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-28 10:28",
+  "updatedAt": "2026-12-28 10:35",
   "items": [
     {
       "id": "308188",
@@ -1934,6 +1934,25 @@
         "trialUntil": "2026-11-12",
         "mixed": true
       }
+    },
+    {
+      "id": "cleaneye-2026-B000543-000021",
+      "title": "2026년 제13차 경기테크노파크 직원 채용 공고(장애인제한경쟁)",
+      "org": "경기테크노파크",
+      "region": "경기도",
+      "hires": 1,
+      "start": "2026-12-28",
+      "end": "2027-01-08",
+      "url": "https://modupum.kr/cleaneye-copy/cleaneye-2026-B000543-000021/",
+      "disabledOnly": true,
+      "disabledEvidence": "2026년 제13차 경기테크노파크 직원 채용 공고(장애인제한경쟁)",
+      "orgType": "공공기관",
+      "source": "클린아이",
+      "sourceLabel": "클린아이(공공기관 채용정보)",
+      "pay": "2200만원 이상",
+      "employType": "신입+경력",
+      "notes": [],
+      "originalUrl": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=B000543&entSeq=000021"
     },
     {
       "id": "cleaneye-2027-2024000008-000001",

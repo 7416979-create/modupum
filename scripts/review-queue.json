@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-24T09:32:11.464Z",
+  "lastRunAt": "2026-12-28T01:35:13.901Z",
   "items": [
     {
       "id": "kead-217230",
@@ -377,10 +377,14 @@
       "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218532&menuId=MENU2201",
       "end": "2026-12-30",
       "source": "KEAD",
-      "status": "pending",
+      "status": "confirmed",
       "addedAt": "2026-12-28T01:29:50.638Z",
       "checkedOn": "2026-12-28",
-      "verdict": "확인 필요"
+      "verdict": "확실",
+      "judge": "hydrogen",
+      "judgedAt": "2026-12-28T01:35:13.901Z",
+      "evidence": "『장애인복지법』에 의한 장애인",
+      "evidenceUrl": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218532&menuId=MENU2201"
     },
     {
       "id": "kead-218415",
@@ -389,10 +393,12 @@
       "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218415&menuId=MENU2201",
       "end": "2027-01-04",
       "source": "KEAD",
-      "status": "pending",
+      "status": "hidden",
       "addedAt": "2026-12-28T01:29:50.638Z",
       "checkedOn": "2026-12-28",
-      "verdict": "확인 필요"
+      "verdict": "이미 있음(gojobs-402999)",
+      "judge": "hydrogen",
+      "judgedAt": "2026-12-28T01:35:13.901Z"
     }
   ],
   "checkedAt": "2026-12-28T01:30:37.455Z",
