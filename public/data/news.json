@@ -8,7 +8,12 @@
       "summary": "한국장애인개발원, 직장 내 괴롭힘 예방·대응 우수사례 선정",
       "source": "한국장애인개발원 보도자료",
       "date": "2026-12-28",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431312&brdType=PRESS"
+      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7431312&brdType=PRESS",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "정책·권익",
+      "relevance": "참고소식",
+      "subTag": "개발원 소식",
+      "briefCheckedAt": "2026-12-28"
     },
     {
       "id": "seoul-welfare-585426",
@@ -16,7 +21,12 @@
       "summary": "(추천명단)(#동대문구)'장안 솔렌시아 아파트' 서울시 장애인 특별공급 기관추천 명단",
       "source": "서울시 복지 소식",
       "date": "2026-12-28",
-      "url": "https://news.seoul.go.kr/welfare/archives/585426"
+      "url": "https://news.seoul.go.kr/welfare/archives/585426",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-28"
     },
     {
       "id": "korea-news-148978844",
@@ -24,7 +34,18 @@
       "summary": "비대면진료 본격 시행…거주지 내 의원서 초진·최대 7일분 약 처방",
       "source": "정책브리핑 기사(보건복지부)",
       "date": "2026-12-28",
-      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978844"
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978844",
+      "license": "KOGL_1_VERIFIED",
+      "category": "의료·재활",
+      "relevance": "핵심생활",
+      "briefCheckedAt": "2026-12-28",
+      "brief": {
+        "easyTitle": "등록장애인도 지역 제한 없이 비대면진료 받고 약 배송받아요",
+        "who": "등록장애인, 희귀질환자, 장기요양수급자 등 대면진료 이력이 없어도 비대면진료를 이용할 수 있는 환자가 대상이에요.",
+        "what": "비대면진료가 본격 시행되어 전화나 앱으로 진료받고 약을 처방받거나 등록장애인 등은 집 등에서 약을 수령할 수 있어요.",
+        "when": "24일부터 본격 시행되었으며, 심평원·건보공단 누리집이나 앱에서 대상 의료기관을 확인하고 문의는 보건복지부 의료정보정책과(044-202-2613)로 해요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-1493327",
@@ -32,7 +53,12 @@
       "summary": "보건복지부 제1차관, 장흥 화재 빈소 방문하여 조문",
       "source": "보건복지부 보도자료",
       "date": "2026-12-27",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493327"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493327",
+      "license": "KOGL_1_VERIFIED",
+      "category": "정책·권익",
+      "relevance": "제외",
+      "briefCheckedAt": "2026-12-28",
+      "excludeReason": "차관의 단순 화재 빈소 방문 및 조문 관련 보도자료로 장애인·가족의 일상 혜택이나 제도 변경과 직접적인 관련이 없어요."
     },
     {
       "id": "seoul-welfare-585394",
@@ -2740,5 +2766,6 @@
       "subTag": "개발원 안내",
       "briefCheckedAt": "2026-12-08"
     }
-  ]
+  ],
+  "briefUpdatedAt": "2026-12-28"
 }
