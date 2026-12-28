@@ -397,8 +397,24 @@
       "verdict": "대표님 지시로 삭제 및 숨김 등록(12-28) 건 재유입 제외",
       "judge": "hydrogen",
       "judgedAt": "2026-12-28T05:30:29.006Z"
+    },
+    {
+      "id": "korea-403382",
+      "title": "2026년 제32차 충남사회서비스원 본부 기간제(사무보조)직원 공개채용 재공고_장애인 전형",
+      "org": "충남사회서비스원",
+      "start": "2026-12-28",
+      "end": "2027-01-07",
+      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403382",
+      "source": "정책브리핑",
+      "status": "confirmed",
+      "addedAt": "2026-12-28T05:39:09.494Z",
+      "judge": "rule",
+      "judgedAt": "2026-12-28T05:39:09.494Z",
+      "verdict": "확실",
+      "evidence": "2026년 제32차 충남사회서비스원 본부 기간제(사무보조)직원 공개채용 재공고_장애인 전형",
+      "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403382"
     }
   ],
-  "checkedAt": "2026-12-28T02:51:36.588Z",
-  "koreaAt": "2026-12-28T02:51:36.588Z"
+  "checkedAt": "2026-12-28T05:39:09.494Z",
+  "koreaAt": "2026-12-28T05:39:09.494Z"
 }

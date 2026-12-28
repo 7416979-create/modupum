@@ -1,4 +1,52 @@
 {
-  "updatedAt": "2026-12-28 14:30",
-  "items": []
+  "updatedAt": "2026-12-28 14:39",
+  "items": [
+    {
+      "id": "gojobs-403141",
+      "title": "2026년 제32차 충남사회서비스원 본부 기간제(사무보조)직원 공개채용 재공고_장애인 전형",
+      "org": "충남사회서비스원",
+      "region": "",
+      "hires": null,
+      "start": "2026-12-28",
+      "end": "2027-01-07",
+      "url": "https://modupum.kr/gojobs/403141/",
+      "disabledOnly": true,
+      "orgType": "공공기관",
+      "source": "나라일터",
+      "copiedAt": "2026-12-28 14:35"
+    },
+    {
+      "id": "korea-403382",
+      "title": "2026년 제32차 충남사회서비스원 본부 기간제(사무보조)직원 공개채용 재공고_장애인 전형",
+      "org": "충남사회서비스원",
+      "region": "",
+      "hires": null,
+      "start": "",
+      "end": "2027-01-07",
+      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403382",
+      "disabledOnly": true,
+      "source": "정책브리핑",
+      "reviewed": {
+        "verdict": "확실",
+        "judge": "rule",
+        "evidence": "2026년 제32차 충남사회서비스원 본부 기간제(사무보조)직원 공개채용 재공고_장애인 전형",
+        "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403382",
+        "judgedAt": "2026-12-28T05:39:09.494Z"
+      }
+    },
+    {
+      "id": "308399",
+      "title": "제2026-3호 청소년매체환경보호센터 직원(청소년유해매체 점검단) 모집",
+      "org": "한국청소년상담복지개발원",
+      "region": "서울,부산,대구,인천,대전,울산,세종,경기,강원,충북,충남,전북,전남광주,경북,경남,제주",
+      "hires": 100,
+      "start": "2026-12-28",
+      "end": "2027-01-12",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=308399",
+      "disabledOnly": true,
+      "mixed": true,
+      "mixedEvidence": "○ 장애인 제한채용",
+      "mixedSource": "공고 정보"
+    }
+  ]
 }
