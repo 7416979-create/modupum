@@ -969,6 +969,48 @@
    "end": "2027-01-07",
    "tries": 0,
    "checkedAt": "2026-12-28"
+  },
+  "cleaneye-2027-2023000006-000001": {
+   "state": "no",
+   "end": "2027-01-08",
+   "tries": 0,
+   "checkedAt": "2026-12-28"
+  },
+  "cleaneye-2026-B000553-000498": {
+   "state": "no",
+   "end": "2027-01-07",
+   "tries": 0,
+   "checkedAt": "2026-12-28"
+  },
+  "cleaneye-2027-B000061-000004": {
+   "state": "no",
+   "end": "2027-01-07",
+   "tries": 0,
+   "checkedAt": "2026-12-28"
+  },
+  "cleaneye-2027-B000061-000003": {
+   "state": "no",
+   "end": "2027-01-18",
+   "tries": 0,
+   "checkedAt": "2026-12-28"
+  },
+  "cleaneye-2027-B000061-000002": {
+   "state": "no",
+   "end": "2027-01-18",
+   "tries": 0,
+   "checkedAt": "2026-12-28"
+  },
+  "cleaneye-2026-B000882-000092": {
+   "state": "no",
+   "end": "2027-01-11",
+   "tries": 0,
+   "checkedAt": "2026-12-28"
+  },
+  "cleaneye-2026-B000366-000008": {
+   "state": "no",
+   "end": "2027-01-05",
+   "tries": 0,
+   "checkedAt": "2026-12-28"
   }
  }
 }

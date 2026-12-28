@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28 16:30",
+  "updatedAt": "2026-12-28 18:23",
   "items": [
     {
       "id": "gojobs-403141",
@@ -33,6 +33,25 @@
         "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403382",
         "judgedAt": "2026-12-28T05:39:09.494Z"
       }
+    },
+    {
+      "id": "cleaneye-2026-B000553-000497",
+      "title": "경기도의료원 이천병원 공무직 병원보조원(장애인)_비정규직 신규채용 공고",
+      "org": "경기도의료원",
+      "region": "경기도",
+      "hires": 1,
+      "start": "2026-12-28",
+      "end": "2027-01-07",
+      "url": "https://modupum.kr/cleaneye-copy/cleaneye-2026-B000553-000497/",
+      "disabledOnly": true,
+      "disabledEvidence": "경기도의료원 이천병원 공무직 병원보조원(장애인)_비정규직 신규채용 공고",
+      "orgType": "공공기관",
+      "source": "클린아이",
+      "sourceLabel": "클린아이(공공기관 채용정보)",
+      "pay": "3400만원 이상",
+      "employType": "신입+경력",
+      "notes": [],
+      "originalUrl": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=B000553&entSeq=000497"
     },
     {
       "id": "308412",
