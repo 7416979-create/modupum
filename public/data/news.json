@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "items": [
     {
       "id": "koddi-press-7431312",
@@ -46,6 +46,30 @@
         "when": "24일부터 본격 시행되었으며, 심평원·건보공단 누리집이나 앱에서 대상 의료기관을 확인하고 문의는 보건복지부 의료정보정책과(044-202-2613)로 해요."
       },
       "briefVerified": true
+    },
+    {
+      "id": "gg-bodo-72399",
+      "title": "다문화·외국인 가정도 영유아발달지원서비스 쉽게 이용…경기도, 다국어 홍보영상 제작",
+      "summary": "다문화·외국인 가정도 영유아발달지원서비스 쉽게 이용…경기도, 다국어 홍보영상 제작",
+      "source": "경기도 보도자료",
+      "date": "2026-12-28",
+      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72399"
+    },
+    {
+      "id": "gg-bodo-72398",
+      "title": "경기도, 내년부터 31개 시군에 방문 운동·맞춤형 식사 배달 서비스",
+      "summary": "경기도, 내년부터 31개 시군에 방문 운동·맞춤형 식사 배달 서비스",
+      "source": "경기도 보도자료",
+      "date": "2026-12-28",
+      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72398"
+    },
+    {
+      "id": "gg-bodo-72396",
+      "title": "경기도, 152곳 찾아 문화예술교육…영상제 수상·해외 전시까지",
+      "summary": "경기도, 152곳 찾아 문화예술교육…영상제 수상·해외 전시까지",
+      "source": "경기도 보도자료",
+      "date": "2026-12-28",
+      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72396"
     },
     {
       "id": "mohw-1493327",
@@ -2726,46 +2750,6 @@
       "relevance": "핵심생활",
       "subTag": "개발원 안내",
       "briefCheckedAt": "2026-12-08"
-    },
-    {
-      "id": "koddi-press-7430825",
-      "title": "개발원 부산센터-메드윌병원, 장애위험 영유아·장애아동 맞춤형 지원 협력",
-      "summary": "개발원 부산센터-메드윌병원, 장애위험 영유아·장애아동 맞춤형 지원 협력",
-      "source": "한국장애인개발원 보도자료",
-      "date": "2026-11-10",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430825&brdType=PRESS",
-      "license": "KOGL_4_LINK_ONLY",
-      "category": "의료·재활",
-      "relevance": "참고소식",
-      "subTag": "개발원 소식",
-      "briefCheckedAt": "2026-12-08"
-    },
-    {
-      "id": "koddi-press-7430823",
-      "title": "개발원 대전센터, 개소 10주년 맞아 발달장애인 지원 성과와 발전 방향 나눈다",
-      "summary": "개발원 대전센터, 개소 10주년 맞아 발달장애인 지원 성과와 발전 방향 나눈다",
-      "source": "한국장애인개발원 보도자료",
-      "date": "2026-11-10",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430823&brdType=PRESS",
-      "license": "KOGL_4_LINK_ONLY",
-      "category": "돌봄·활동지원",
-      "relevance": "핵심생활",
-      "subTag": "개발원 안내",
-      "briefCheckedAt": "2026-12-08"
-    },
-    {
-      "id": "koddi-press-7430821",
-      "title": "개발원 경북센터, ‘2026 배리어프리 樂(낙) 페스타’서 장애아동·발달장애인 복지서비스 안내",
-      "summary": "개발원 경북센터, ‘2026 배리어프리 樂(낙) 페스타’서 장애아동·발달장애인 복지서비스 안내",
-      "source": "한국장애인개발원 보도자료",
-      "date": "2026-11-10",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430821&brdType=PRESS",
-      "license": "KOGL_4_LINK_ONLY",
-      "category": "돌봄·활동지원",
-      "relevance": "핵심생활",
-      "subTag": "개발원 안내",
-      "briefCheckedAt": "2026-12-08"
     }
-  ],
-  "briefUpdatedAt": "2026-12-28"
+  ]
 }
