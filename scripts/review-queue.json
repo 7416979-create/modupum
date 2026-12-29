@@ -358,8 +358,24 @@
       "verdict": "확실",
       "evidence": "○ 모집분야 : 사무보조(장애인 전형)",
       "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403382"
+    },
+    {
+      "id": "korea-403570",
+      "title": "은평경찰서 공무직 근로자[무기직‧환경미화분야] 장애인 특별전형 채용 재공고",
+      "org": "경찰청 서울특별시경찰청 서울은평경찰서",
+      "start": "2026-12-29",
+      "end": "2027-01-08",
+      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403570",
+      "source": "정책브리핑",
+      "status": "confirmed",
+      "addedAt": "2026-12-29T05:28:53.830Z",
+      "judge": "rule",
+      "judgedAt": "2026-12-29T05:28:53.830Z",
+      "verdict": "확실",
+      "evidence": "은평경찰서 공무직 근로자[무기직‧환경미화분야] 장애인 특별전형 채용 재공고",
+      "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403570"
     }
   ],
-  "checkedAt": "2026-12-29T02:22:15.017Z",
-  "koreaAt": "2026-12-29T02:22:15.017Z"
+  "checkedAt": "2026-12-29T05:28:53.830Z",
+  "koreaAt": "2026-12-29T05:28:53.830Z"
 }
