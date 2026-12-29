@@ -121,21 +121,6 @@
       "evidenceUrl": "https://nyj.go.kr/www/selectBbsNttView.do?key=2497&bbsNo=67&nttNo=552883&pageUnit=10&pageIndex=2&searchCnd=all"
     },
     {
-      "id": "jobaba-92808",
-      "title": "계약직 단시간 근로자-장애인(중앙응급의료센터) 채용 공고",
-      "org": "국립중앙의료원",
-      "start": "2026-12-14",
-      "end": "2026-12-29",
-      "url": "https://nmc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275321",
-      "source": "경기도 잡아바",
-      "status": "hidden",
-      "addedAt": "2026-12-21T07:07:04.992Z",
-      "checkedOn": "2026-12-21",
-      "verdict": "이미 있음(manual-nmc-2026-489)",
-      "judge": "rule",
-      "judgedAt": "2026-12-21T09:32:28.802Z"
-    },
-    {
       "id": "jobaba-93384",
       "title": "2026-52(중증 장애인 청년인턴) 채용공고",
       "org": "강원대학교병원",
@@ -303,19 +288,6 @@
       "verdict": "이미 있음(308132)"
     },
     {
-      "id": "kead-218533",
-      "title": "[경기서부지사] 근로복지공단 안산병원 장애인 체험형 청년인턴 9명 채용(~12/29 17:00까지)",
-      "org": "근로복지공단",
-      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218533&menuId=MENU2201",
-      "end": "2026-12-29",
-      "source": "KEAD",
-      "status": "hidden",
-      "addedAt": "2026-12-28T01:29:50.638Z",
-      "judge": "rule",
-      "judgedAt": "2026-12-28T01:30:37.455Z",
-      "verdict": "이미 있음(308259)"
-    },
-    {
       "id": "kead-218415",
       "title": "[경기지역본부] 서광학교 기숙사 간호조무사 채용(교육공무직원)",
       "org": "한국장애인고용공단",
@@ -376,6 +348,6 @@
       "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403570"
     }
   ],
-  "checkedAt": "2026-12-29T13:09:06.237Z",
-  "koreaAt": "2026-12-29T13:09:06.237Z"
+  "checkedAt": "2026-12-29T16:54:19.013Z",
+  "koreaAt": "2026-12-29T16:54:19.013Z"
 }
