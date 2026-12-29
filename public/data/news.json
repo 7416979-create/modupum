@@ -11,6 +11,22 @@
       "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493370"
     },
     {
+      "id": "seoul-welfare-585432",
+      "title": "(추천명단)(#서초구)'디에이치 반포124' 서울시 장애인 특별공급 기관추천 명단",
+      "summary": "(추천명단)(#서초구)'디에이치 반포124' 서울시 장애인 특별공급 기관추천 명단",
+      "source": "서울시 복지 소식",
+      "date": "2026-12-29",
+      "url": "https://news.seoul.go.kr/welfare/archives/585432"
+    },
+    {
+      "id": "korea-news-148978941",
+      "title": "살던 곳에서 의료·요양·돌봄 함께…2030년까지 113만 명 지원",
+      "summary": "살던 곳에서 의료·요양·돌봄 함께…2030년까지 113만 명 지원",
+      "source": "정책브리핑 기사(보건복지부)",
+      "date": "2026-12-29",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978941"
+    },
+    {
       "id": "koddi-press-7431312",
       "title": "한국장애인개발원, 직장 내 괴롭힘 예방·대응 우수사례 선정",
       "summary": "한국장애인개발원, 직장 내 괴롭힘 예방·대응 우수사례 선정",
@@ -2714,32 +2730,6 @@
       "source": "한국장애인개발원 보도자료",
       "date": "2026-11-10",
       "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430833&brdType=PRESS",
-      "license": "KOGL_4_LINK_ONLY",
-      "category": "돌봄·활동지원",
-      "relevance": "참고소식",
-      "subTag": "개발원 소식",
-      "briefCheckedAt": "2026-12-08"
-    },
-    {
-      "id": "koddi-press-7430831",
-      "title": "개발원 충북센터, 발달장애인 공공후견인 후보자 확보 방안 논의",
-      "summary": "개발원 충북센터, 발달장애인 공공후견인 후보자 확보 방안 논의",
-      "source": "한국장애인개발원 보도자료",
-      "date": "2026-11-10",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430831&brdType=PRESS",
-      "license": "KOGL_4_LINK_ONLY",
-      "category": "돌봄·활동지원",
-      "relevance": "참고소식",
-      "subTag": "개발원 소식",
-      "briefCheckedAt": "2026-12-08"
-    },
-    {
-      "id": "koddi-press-7430829",
-      "title": "개발원 제주센터-제주영유아발달지원센터, 발달지연 영유아·장애아동 맞춤형 지원 협력",
-      "summary": "개발원 제주센터-제주영유아발달지원센터, 발달지연 영유아·장애아동 맞춤형 지원 협력",
-      "source": "한국장애인개발원 보도자료",
-      "date": "2026-11-10",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430829&brdType=PRESS",
       "license": "KOGL_4_LINK_ONLY",
       "category": "돌봄·활동지원",
       "relevance": "참고소식",
