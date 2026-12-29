@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-29 10:37",
+  "updatedAt": "2026-12-29 10:45",
   "items": [
     {
       "id": "308278",
@@ -125,7 +125,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-29 10:36",
+      "copiedAt": "2026-12-29 10:44",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 29일(화) 18:00까지 (등기우편 접수는 마감일 18:00 이전 도착분에 한해요)",
@@ -499,7 +499,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-29 10:36",
+      "copiedAt": "2026-12-29 10:44",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 30일 18시까지 (방문 및 등기우편 접수 마감일 18시까지 도착에 한하여 유효해요)",
@@ -539,7 +539,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-29 10:36",
+      "copiedAt": "2026-12-29 10:44",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 30일(수) 18:00까지",
@@ -1126,7 +1126,7 @@
       "disabledOnly": true,
       "orgType": "교육청",
       "source": "나라일터",
-      "copiedAt": "2026-12-29 10:36",
+      "copiedAt": "2026-12-29 10:44",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 4일(월) 오전 9시 30분까지 접수해요.",
@@ -1332,7 +1332,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-29 10:36",
+      "copiedAt": "2026-12-29 10:44",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 6일까지 접수해요.",
@@ -1407,7 +1407,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-29 10:36",
+      "copiedAt": "2026-12-29 10:44",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 7일(목)까지예요.",
@@ -1444,7 +1444,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-29 10:36",
+      "copiedAt": "2026-12-29 10:44",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 7일(목) 18:00까지",
@@ -1835,5 +1835,5 @@
       }
     }
   ],
-  "keadCheckedAt": "2026-12-29 10:37"
+  "keadCheckedAt": "2026-12-29 10:45"
 }
