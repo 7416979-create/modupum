@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-29T01:29:53.405Z",
+  "lastRunAt": "2026-12-29T09:29:20.291Z",
   "items": [
     {
       "id": "kead-217230",
@@ -369,10 +369,10 @@
       "source": "정책브리핑",
       "status": "confirmed",
       "addedAt": "2026-12-29T05:28:53.830Z",
-      "judge": "rule",
-      "judgedAt": "2026-12-29T05:28:53.830Z",
+      "judge": "hydrogen",
+      "judgedAt": "2026-12-29T09:29:20.291Z",
       "verdict": "확실",
-      "evidence": "은평경찰서 공무직 근로자[무기직‧환경미화분야] 장애인 특별전형 채용 재공고",
+      "evidence": "채용분야 : 환경미화 분야(장애인 특별전형) / 모집인원 : 1명(장애인)",
       "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403570"
     }
   ],
