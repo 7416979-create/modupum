@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30 18:57",
+  "updatedAt": "2026-12-30 20:11",
   "items": [
     {
       "id": "jobaba-94295",
@@ -38,6 +38,31 @@
         "evidenceUrl": "https://www.gg.go.kr/bbs/boardView.do?bsIdx=475&bIdx=284600825&menuId=1563",
         "judgedAt": "2026-12-30T09:56:41.605Z"
       }
+    },
+    {
+      "id": "308512",
+      "title": "[수원보훈요양원] 체험형 청년인턴(장애인) 채용 공고",
+      "org": "한국보훈복지의료공단",
+      "region": "경기",
+      "hires": 5,
+      "start": "2026-12-30",
+      "end": "2027-01-13",
+      "url": "https://www.bohun.or.kr/suwon/na/ntt/selectNttInfo.do?mi=37037&bbsId=1768&bbsSysId=suwon&nttSn=192923",
+      "disabledOnly": true
+    },
+    {
+      "id": "308527",
+      "title": "한국국방연구원 2027년도 정기 1차 채용공고",
+      "org": "한국국방연구원",
+      "region": "서울,충남",
+      "hires": 23,
+      "start": "2026-12-30",
+      "end": "2027-01-15",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=308527",
+      "disabledOnly": true,
+      "mixed": true,
+      "mixedEvidence": "★ 청년인턴(체험형) - 장애인 제한경쟁",
+      "mixedSource": "공고 정보"
     }
   ]
 }

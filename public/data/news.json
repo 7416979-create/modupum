@@ -42,6 +42,22 @@
       "briefCheckedAt": "2026-12-30"
     },
     {
+      "id": "mohw-1493423",
+      "title": "종합병원·의원 심층진료, 중환자실 재활치료 등 환자에게 필요한 의료서비스 강화 추진",
+      "summary": "보건복지부(장관 정은경)는 12월 30일(수) 오전 10시 2026년 제23차 건강보험정책심의위원회(이하 ‘건정심’, 위원장 : 이형훈 제2차관)를 개최해 ？의료질평가지원금 개편 방안 ？전달체계 시범사업 성과지원 방안 ？신포괄지불제도 시범사업 개선방…",
+      "source": "보건복지부 보도자료",
+      "date": "2026-12-30",
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493423"
+    },
+    {
+      "id": "moel-notice-20261201828",
+      "title": "2027년 장애인고용개선장려금 사업 공고",
+      "summary": "2027년 장애인고용개선장려금 사업 공고",
+      "source": "고용노동부 공지",
+      "date": "2026-12-30",
+      "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261201828"
+    },
+    {
       "id": "mohw-1493370",
       "title": "어디 살든 충분한 의료·요양·돌봄 보장",
       "summary": "보건복지부(장관 정은경)는 인구전략위원회 심의·의결(서면)을 거쳐 12월 29일(화) 「제1차 지역 돌봄 통합지원 기본계획(2026~2030)」을 발표하였다.",
@@ -2776,33 +2792,6 @@
       "relevance": "참고소식",
       "subTag": "개발원 소식",
       "briefCheckedAt": "2026-12-08"
-    },
-    {
-      "id": "koddi-press-7430843",
-      "title": "개발원 충남센터-금산군장애인복지관, 장애아동·발달장애인 복지서비스 연계 협력",
-      "summary": "개발원 충남센터-금산군장애인복지관, 장애아동·발달장애인 복지서비스 연계 협력",
-      "source": "한국장애인개발원 보도자료",
-      "date": "2026-11-10",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430843&brdType=PRESS",
-      "license": "KOGL_4_LINK_ONLY",
-      "category": "돌봄·활동지원",
-      "relevance": "핵심생활",
-      "subTag": "개발원 안내",
-      "briefCheckedAt": "2026-12-08"
-    },
-    {
-      "id": "koddi-press-7430839",
-      "title": "개발원 서울센터, 관악구발달장애인평생교육센터와 발달장애인·가족 복지서비스 연계 협력",
-      "summary": "개발원 서울센터, 관악구발달장애인평생교육센터와 발달장애인·가족 복지서비스 연계 협력",
-      "source": "한국장애인개발원 보도자료",
-      "date": "2026-11-10",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430839&brdType=PRESS",
-      "license": "KOGL_4_LINK_ONLY",
-      "category": "돌봄·활동지원",
-      "relevance": "핵심생활",
-      "subTag": "개발원 안내",
-      "briefCheckedAt": "2026-12-08"
     }
-  ],
-  "briefUpdatedAt": "2026-12-30"
+  ]
 }
