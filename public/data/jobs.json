@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-30 16:16",
+  "updatedAt": "2026-12-30 18:20",
   "items": [
     {
       "id": "308335",
@@ -1798,7 +1798,30 @@
         "reviewedBy": "gemini-4-hydrogen-medium",
         "reviewedAt": "2026-12-30 16:12"
       }
+    },
+    {
+      "id": "cleaneye-2026-B000014-000004",
+      "title": "(재)충남콘텐츠진흥원 2026년 제3차 계약직 직원채용 공고",
+      "org": "재단법인 충남콘텐츠진흥원",
+      "region": "충청남도",
+      "hires": 9,
+      "start": "2026-12-30",
+      "end": "2027-01-13",
+      "url": "https://modupum.kr/cleaneye-copy/cleaneye-2026-B000014-000004/",
+      "disabledOnly": true,
+      "disabledEvidence": "장애인제한경쟁 (기간제) ‣ 충청권AI라운지 운영지원",
+      "orgType": "공공기관",
+      "source": "클린아이",
+      "sourceLabel": "클린아이(공공기관 채용정보)",
+      "pay": "3200만원 이상",
+      "employType": "신입",
+      "notes": [],
+      "mixed": true,
+      "mixedEvidence": "장애인제한경쟁 (기간제) ‣ 충청권AI라운지 운영지원",
+      "mixedSource": "첨부: 붙임1.2026년 제3차 계약직 직원채용 공고문.pdf",
+      "originalUrl": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=B000014&entSeq=000004"
     }
   ],
-  "keadCheckedAt": "2026-12-30 16:16"
+  "keadCheckedAt": "2026-12-30 16:16",
+  "cleaneyeCheckedAt": "2026-12-30 18:20"
 }
