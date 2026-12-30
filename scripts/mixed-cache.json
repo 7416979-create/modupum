@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30",
+ "updatedAt": "2026-12-31",
  "ruleVer": 2,
  "items": {
   "201471": {
@@ -1028,29 +1028,11 @@
    "tries": 0,
    "checkedAt": "2026-12-08"
   },
-  "308002": {
-   "state": "no",
-   "end": "2026-12-30",
-   "tries": 0,
-   "checkedAt": "2026-12-15"
-  },
-  "308003": {
-   "state": "no",
-   "end": "2026-12-30",
-   "tries": 0,
-   "checkedAt": "2026-12-15"
-  },
   "308034": {
    "state": "no",
    "end": "2026-12-31",
    "tries": 0,
    "checkedAt": "2026-12-14"
-  },
-  "308042": {
-   "state": "no",
-   "end": "2026-12-30",
-   "tries": 0,
-   "checkedAt": "2026-12-16"
   },
   "308059": {
    "state": "no",
@@ -1064,57 +1046,9 @@
    "tries": 0,
    "checkedAt": "2026-12-15"
   },
-  "308079": {
-   "state": "no",
-   "end": "2026-12-30",
-   "tries": 0,
-   "checkedAt": "2026-12-15"
-  },
-  "308082": {
-   "state": "no",
-   "end": "2026-12-30",
-   "tries": 0,
-   "checkedAt": "2026-12-15"
-  },
-  "308084": {
-   "state": "no",
-   "end": "2026-12-30",
-   "tries": 0,
-   "checkedAt": "2026-12-15"
-  },
-  "308085": {
-   "state": "no",
-   "end": "2026-12-30",
-   "tries": 0,
-   "checkedAt": "2026-12-15"
-  },
-  "308089": {
-   "state": "no",
-   "end": "2026-12-30",
-   "tries": 0,
-   "checkedAt": "2026-12-15"
-  },
-  "308090": {
-   "state": "no",
-   "end": "2026-12-30",
-   "tries": 0,
-   "checkedAt": "2026-12-15"
-  },
-  "308092": {
-   "state": "no",
-   "end": "2026-12-30",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
   "308094": {
    "state": "no",
    "end": "2026-12-31",
-   "tries": 0,
-   "checkedAt": "2026-12-15"
-  },
-  "308097": {
-   "state": "no",
-   "end": "2026-12-30",
    "tries": 0,
    "checkedAt": "2026-12-15"
   },
@@ -1129,12 +1063,6 @@
    "end": "2027-01-04",
    "tries": 0,
    "checkedAt": "2026-12-21"
-  },
-  "308103": {
-   "state": "no",
-   "end": "2026-12-30",
-   "tries": 0,
-   "checkedAt": "2026-12-15"
   },
   "308108": {
    "state": "no",
@@ -1172,12 +1100,6 @@
    "tries": 0,
    "checkedAt": "2026-12-16"
   },
-  "308122": {
-   "state": "no",
-   "end": "2026-12-30",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
   "308125": {
    "state": "no",
    "end": "2026-12-31",
@@ -1193,12 +1115,6 @@
   "308128": {
    "state": "no",
    "end": "2026-12-31",
-   "tries": 0,
-   "checkedAt": "2026-12-16"
-  },
-  "308135": {
-   "state": "no",
-   "end": "2026-12-30",
    "tries": 0,
    "checkedAt": "2026-12-16"
   },
@@ -1235,12 +1151,6 @@
   "308147": {
    "state": "no",
    "end": "2027-01-05",
-   "tries": 0,
-   "checkedAt": "2026-12-17"
-  },
-  "308149": {
-   "state": "no",
-   "end": "2026-12-30",
    "tries": 0,
    "checkedAt": "2026-12-17"
   },
@@ -1433,12 +1343,6 @@
   "308213": {
    "state": "no",
    "end": "2027-01-02",
-   "tries": 0,
-   "checkedAt": "2026-12-21"
-  },
-  "308214": {
-   "state": "no",
-   "end": "2026-12-30",
    "tries": 0,
    "checkedAt": "2026-12-21"
   },
@@ -1799,13 +1703,6 @@
    "tries": 0,
    "checkedAt": "2026-12-23"
   },
-  "308296": {
-   "state": "noText",
-   "why": "글자를 못 읽음(2026년 제17차 청년인턴 채용 공고.zip)",
-   "end": "2026-12-30",
-   "tries": 3,
-   "checkedAt": "2026-12-23"
-  },
   "308302": {
    "state": "no",
    "end": "2027-01-06",
@@ -1875,12 +1772,6 @@
   "308313": {
    "state": "no",
    "end": "2027-01-07",
-   "tries": 0,
-   "checkedAt": "2026-12-23"
-  },
-  "308315": {
-   "state": "no",
-   "end": "2026-12-30",
    "tries": 0,
    "checkedAt": "2026-12-23"
   },
@@ -2192,12 +2083,6 @@
    "tries": 0,
    "checkedAt": "2026-12-28"
   },
-  "308384": {
-   "state": "no",
-   "end": "2026-12-30",
-   "tries": 0,
-   "checkedAt": "2026-12-28"
-  },
   "308386": {
    "state": "no",
    "end": "2027-01-03",
@@ -2246,12 +2131,6 @@
    "tries": 0,
    "checkedAt": "2026-12-28"
   },
-  "308394": {
-   "state": "no",
-   "end": "2026-12-30",
-   "tries": 0,
-   "checkedAt": "2026-12-28"
-  },
   "308395": {
    "state": "no",
    "end": "2027-01-04",
@@ -2292,9 +2171,11 @@
   },
   "308402": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-29",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308403": {
    "state": "no",
@@ -2304,15 +2185,19 @@
   },
   "308404": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-11",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308405": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-11",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308406": {
    "state": "no",
@@ -2352,75 +2237,99 @@
   },
   "308413": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-11",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308414": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-11",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308415": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-06",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308416": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-06",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308417": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-06",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308418": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-13",
    "tries": 0,
-   "checkedAt": "2026-12-29"
+   "checkedAt": "2026-12-31"
   },
   "308419": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-11",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308420": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-12",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308421": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2026-12-31",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308422": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2026-12-31",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308423": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-11",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308424": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-11",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308425": {
    "state": "no",
@@ -2430,39 +2339,51 @@
   },
   "308426": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-11",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308427": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-11",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308428": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-12",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308429": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-11",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308430": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-11",
    "tries": 0,
-   "checkedAt": "2026-12-29"
+   "checkedAt": "2026-12-31"
   },
   "308431": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-11",
    "tries": 0,
-   "checkedAt": "2026-12-29"
+   "checkedAt": "2026-12-31"
   },
   "308432": {
    "state": "no",
@@ -2764,6 +2685,14 @@
    "tries": 0,
    "checkedAt": "2026-12-30"
   },
+  "308482": {
+   "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
+   "end": "2027-01-07",
+   "tries": 0,
+   "checkedAt": "2026-12-31"
+  },
   "308483": {
    "state": "no",
    "end": "2027-01-06",
@@ -2938,6 +2867,14 @@
    "tries": 0,
    "checkedAt": "2026-12-30"
   },
+  "308506": {
+   "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
+   "end": "2027-01-14",
+   "tries": 0,
+   "checkedAt": "2026-12-31"
+  },
   "308507": {
    "state": "no",
    "ruleVer": 2,
@@ -2945,6 +2882,14 @@
    "end": "2027-01-14",
    "tries": 0,
    "checkedAt": "2026-12-30"
+  },
+  "308509": {
+   "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
+   "end": "2027-01-14",
+   "tries": 0,
+   "checkedAt": "2026-12-31"
   },
   "308510": {
    "state": "no",
@@ -3029,6 +2974,14 @@
    "end": "2027-12-31",
    "tries": 0,
    "checkedAt": "2026-12-30"
+  },
+  "308526": {
+   "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
+   "end": "2027-01-15",
+   "tries": 0,
+   "checkedAt": "2026-12-31"
   },
   "308527": {
    "state": "yes",

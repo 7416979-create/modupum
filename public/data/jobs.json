@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-30 23:59",
+  "updatedAt": "2026-12-31 01:44",
   "items": [
     {
       "id": "308367",
@@ -520,7 +520,7 @@
       "disabledOnly": true,
       "orgType": "교육청",
       "source": "나라일터",
-      "copiedAt": "2026-12-30 23:58",
+      "copiedAt": "2026-12-31 01:44",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 4일(월) 오전 9시 30분까지 접수해요.",
@@ -685,7 +685,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-30 23:58",
+      "copiedAt": "2026-12-31 01:44",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 5일까지 (접수시간은 평일 09:00~18:00, 점심시간 12:00~13:00 제외예요)",
@@ -766,7 +766,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-30 23:58",
+      "copiedAt": "2026-12-31 01:44",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 6일(수) 18:00까지",
@@ -806,7 +806,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-30 23:58",
+      "copiedAt": "2026-12-31 01:44",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 6일까지 접수해요.",
@@ -882,7 +882,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-30 23:58",
+      "copiedAt": "2026-12-31 01:44",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 7일(목)까지예요.",
@@ -919,7 +919,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-30 23:58",
+      "copiedAt": "2026-12-31 01:44",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 7일(목) 18:00까지",
@@ -1121,7 +1121,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-30 23:58",
+      "copiedAt": "2026-12-31 01:44",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 8일(금) 18:00까지",
@@ -1645,5 +1645,5 @@
       }
     }
   ],
-  "keadCheckedAt": "2026-12-30 23:59"
+  "keadCheckedAt": "2026-12-31 01:44"
 }
