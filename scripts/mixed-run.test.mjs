@@ -95,3 +95,60 @@ test('의심 후보(suspect)는 하이드로젠 게이트 전달용 후보에 �
   assert.equal(r.jobs[0].suspect, true)
   assert.equal(r.stats.의심후보, 1)
 })
+
+test('첨부 판독 실패(noText) 구제: 외부 URL 폴백 및 스캔본/비정형 첨부의 하이드로젠 시각 검수 승격(noTextReview)', async () => {
+  const { writeFileSync } = await import('node:fs')
+  const { fallbackExternalUrl } = await import('./mixed-run.mjs')
+
+  // 1) 외부 공고 상세 페이지 폴백 판정
+  const extHit = await fallbackExternalUrl('https://agency.go.kr/recruit/view?id=77', async () => ({
+    ok: true,
+    headers: { get: () => 'text/html; charset=utf-8' },
+    text: async () => `<html><body>${'<p>채용 공고 상세 안내입니다.</p>'.repeat(10)}<p>모집분야: 행정지원(장애인 제한경쟁) 1명</p></body></html>`,
+  }))
+  assert.equal(extHit?.state, 'yes')
+  assert.equal(extHit?.source, '기관 공고 페이지')
+
+  // 2) MAX_TRIES 까지 글자 추출에 실패한 첨부(스캔 이미지 PDF 등)는 조용히 누락시키지 않고 suspect + noTextReview 로 승격
+  writeFileSync(
+    process.env.MIXED_CACHE_FILE,
+    JSON.stringify({
+      updatedAt: '2026-11-04',
+      items: {
+        '40': { state: 'noText', why: '글자를 못 읽음(scan.pdf)', end: '2026-11-19', tries: 2, checkedAt: '2026-11-04' },
+      },
+    }),
+  )
+  const getDetail = async () => ({
+    srcUrl: 'https://agency.go.kr/', // 첫 화면 주소라 외부 폴백 없음 -> 첨부 스캔본도 빈 텍스트
+    steps: [],
+    files: [],
+  })
+  const r = await collectMixed([row(40, { prefCn: '장애인' })], { today: '2026-11-05', getDetail, log: () => {} })
+  assert.deepEqual(r.jobs.map((j) => j.id), ['40'])
+  assert.equal(r.jobs[0].suspect, true)
+  assert.equal(r.jobs[0].noTextReview, true)
+  assert.match(r.jobs[0].mixedEvidence, /첨부 판독 필요/)
+})
+
+test('DOCX 첨부 및 ZIP 내부 문서 압축 해제 추출이 정상 동작한다', async () => {
+  const { bufferToText } = await import('./mixed-run.mjs')
+  const { execFileSync } = await import('node:child_process')
+  const { findPython } = await import('./autosum-extract.mjs')
+  const workDir = mkdtempSync(path.join(tmpdir(), 'docx-zip-test-'))
+  const pyMake = [
+    'import zipfile, sys, pathlib',
+    'd = pathlib.Path(sys.argv[1])',
+    'docx = d / "sample.docx"',
+    'with zipfile.ZipFile(docx, "w") as z:',
+    '  z.writestr("[Content_Types].xml", "<Types/>")',
+    '  z.writestr("word/document.xml", "<w:document xmlns:w=\\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\\"><w:body><w:p><w:r><w:t>장애인 제한경쟁 사무행정 2명 모집</w:t></w:r></w:p></w:body></w:document>")',
+    'zp = d / "bundle.zip"',
+    'with zipfile.ZipFile(zp, "w") as z:',
+    '  z.write(docx, "공고문.docx")',
+  ].join('\n')
+  execFileSync(findPython(), ['-I', '-c', pyMake, workDir])
+  const zipBuf = readFileSync(path.join(workDir, 'bundle.zip'))
+  const out = await bufferToText(zipBuf, 'bundle.zip', workDir, 1)
+  assert.match(out.text, /장애인 제한경쟁 사무행정 2명 모집/)
+})

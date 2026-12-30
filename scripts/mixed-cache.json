@@ -1421,11 +1421,12 @@
    "checkedAt": "2026-12-22"
   },
   "308236": {
-   "state": "noText",
-   "why": "글자를 못 읽음(기타 채용 관련 서류.zip)",
+   "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-05",
-   "tries": 3,
-   "checkedAt": "2026-12-21"
+   "tries": 0,
+   "checkedAt": "2026-12-31"
   },
   "308237": {
    "state": "no",

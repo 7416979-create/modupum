@@ -11,8 +11,8 @@ import { loadHolidays, jobCollectDecision, isForced } from './workday-lib.mjs'
 import { writeCopy, cleanupCopies, copyUrl, COPY_DIR } from './cleaneye-copy-lib.mjs'
 import { enqueueSave } from './review-lib.mjs'
 import { normOrg, normTitle } from './dedupe-lib.mjs'
-import { findDedicated, findSuspect, needsFetch, pruneCache, MIXED_RULE_VER } from './mixed-lib.mjs'
-import { judgeAttachFiles } from './mixed-run.mjs'
+import { findDedicated, findSuspect, needsFetch, pruneCache, MIXED_RULE_VER, MAX_TRIES } from './mixed-lib.mjs'
+import { judgeAttachFiles, fallbackExternalUrl } from './mixed-run.mjs'
 import { contextOf } from './gpt-judge.mjs'
 import {
   BASE, LIST_PATH, CODE_PATH, FILE_DOWNLOAD_PATH, CLEANEYE_SOURCE,
@@ -255,28 +255,56 @@ async function main() {
       mixedFetched += 1
       await sleep(WAIT)
       let verdict
+      const detailText = detailTextForJudge(d)
+      const attachLinks = parseAttachLinks(html)
       if (ce?.state === 'yes' && (ce.gpt === '전용' || ce.hydrogen === '전용')) {
         verdict = { state: 'yes', evidence: ce.evidence, source: ce.source || '클린아이 첨부', ...(ce.gpt ? { gpt: ce.gpt } : {}), ...(ce.hydrogen ? { hydrogen: ce.hydrogen } : {}) }
       } else {
-        const detailText = detailTextForJudge(d)
         const hit = findDedicated(detailText) ?? findSuspect(detailText)
         verdict = hit
           ? { state: 'yes', evidence: hit.evidence, source: '클린아이 공고 정보', context: contextOf(Object.entries(d).map(([k, v]) => `${k}: ${v}`).join('\n'), hit.evidence), ruleVer: MIXED_RULE_VER, hasDisWord: true }
-          : await judgeAttachFiles(parseAttachLinks(html), fetchCleaneyeAttach, { sleepMs: WAIT })
+          : await judgeAttachFiles(attachLinks, fetchCleaneyeAttach, { sleepMs: WAIT })
         if (verdict.state === 'halt') {
           mixedHalted = true
           mixedStats.미확인대기 += 1
           console.error(`클린아이 첨부 확인: 속도 제한(${verdict.why})으로 이번 실행의 새 확인을 멈춥니다`)
           continue
         }
+        // 첨부가 없거나 글자 추출이 안 됐을 때 접수방법 칸 등에 적힌 외부 채용 주소 본문으로 폴백 판정
+        if (verdict.state === 'noText') {
+          const extUrlMatch = /https?:\/\/[^\s"'<>)\]）]+/.exec(detailText)
+          if (extUrlMatch) {
+            const extV = await fallbackExternalUrl(extUrlMatch[0])
+            if (extV) {
+              const { context: _c, ...restExt } = extV
+              verdict = restExt
+            }
+          }
+        }
         mixedStats.첨부확인 += 1
+      }
+      const nextTries = verdict.state === 'noText' ? (ce?.tries ?? 0) + 1 : 0
+      const disHint = Boolean(verdict.hasDisWord || /장애/.test(row.title) || /장애/.test(detailText) || classifyTitle(row.title, rules) === 'mixed')
+      // 스캔본 이미지 PDF 등 판독 불가 첨부가 있거나 장애·혼합 후보인데 MAX_TRIES 까지 글자를 못 읽었으면 조용히 버리지 않고 하이드로젠 시각 검수로 넘긴다.
+      if (verdict.state === 'noText' && nextTries >= MAX_TRIES && (attachLinks.length > 0 || disHint)) {
+        verdict = {
+          state: 'review',
+          noTextReview: true,
+          evidence: `[첨부 판독 필요(${verdict.why || '스캔본·비정형'}) — 하이드로젠 원문 직접 확인]`,
+          source: verdict.why || '클린아이 첨부 판독 필요',
+          title: row.title,
+          why: '첨부 텍스트 추출 불가 — 하이드로젠 시각 검수 대기',
+          ruleVer: MIXED_RULE_VER,
+          hasDisWord: true,
+        }
+        console.log(`[하이드로젠 판독대기] ${row.id} ${row.title}`)
       }
       // 제목에는 없고 본문·첨부에서만 근거(또는 의심 후보)를 찾은 공고는 바로 올리지 않고 하이드로젠 검토 대기로 보낸다(GPT 미사용).
       if ((verdict.state === 'yes' || verdict.state === 'suspect') && !verdict.gpt && !verdict.hydrogen) {
         verdict = { state: 'review', evidence: verdict.evidence, source: verdict.source || '클린아이 첨부', title: row.title, why: '일일 하이드로젠 검토 대기', ruleVer: MIXED_RULE_VER, hasDisWord: true }
         console.log(`[하이드로젠 대기] ${row.id} ${row.title}: ${verdict.evidence.slice(0, 60)}`)
       }
-      ce = { ...verdict, ruleVer: MIXED_RULE_VER, hasDisWord: Boolean(verdict.hasDisWord || /장애/.test(row.title) || /장애/.test(detailTextForJudge(d))), end: row.end, tries: verdict.state === 'noText' ? (ce?.tries ?? 0) + 1 : 0, checkedAt: today }
+      ce = { ...verdict, ruleVer: MIXED_RULE_VER, hasDisWord: Boolean(disHint || verdict.state === 'review'), end: row.end, tries: verdict.state === 'noText' ? nextTries : 0, checkedAt: today }
       mixedCache[row.id] = ce
       if (ce.state === 'yes') {
         if (!names) names = await fetchNames()

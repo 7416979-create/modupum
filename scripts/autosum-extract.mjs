@@ -12,6 +12,14 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 export const HOME = process.env.AUTOSUM_HOME || 'C:\\Users\\A\\modupum-autosum'
 const VENV = path.join(HOME, 'venv', 'Scripts')
 const UA = 'Mozilla/5.0 (compatible; modupum-autosum; +https://modupum.kr)'
+export function findPython() {
+  if (process.platform === 'win32') {
+    const vp = path.join(VENV, 'python.exe')
+    if (existsSync(vp)) return vp
+    return 'python'
+  }
+  return 'python3'
+}
 // pdftotext 경로: AUTOSUM_PDFTOTEXT 환경변수 > winget 설치 폴더(poppler) > PATH 의 pdftotext
 function findPdftotext() {
   if (process.env.AUTOSUM_PDFTOTEXT) return process.env.AUTOSUM_PDFTOTEXT
@@ -26,6 +34,14 @@ function findPdftotext() {
     }
   } catch { /* 없으면 PATH 사용 */ }
   return 'pdftotext'
+}
+function findPdftoppm() {
+  const pt = findPdftotext()
+  if (pt !== 'pdftotext') {
+    const sibling = pt.replace(/pdftotext(\.exe)?$/i, 'pdftoppm$1')
+    if (existsSync(sibling)) return sibling
+  }
+  return 'pdftoppm'
 }
 const MAX_BYTES = 15 * 1024 * 1024
 const MAX_FILES = 6
@@ -96,8 +112,12 @@ export const kindOf = (name, buf) => {
   if (buf.subarray(0, 4).toString('latin1') === '%PDF') return 'pdf'
   if (buf.subarray(0, 4).toString('hex') === 'd0cf11e0') return 'hwp'
   if (buf.subarray(0, 2).toString('latin1') === 'PK') {
-    if (/\.hwpx$/i.test(name) || buf.includes('application/hwp+zip') || buf.includes('Contents/section')) return 'hwpx'
-    if (/\.zip$/i.test(name) || buf.includes('.hwp') || buf.includes('.pdf')) return 'zip'
+    if (/\.hwpx$/i.test(name)) return 'hwpx'
+    if (/\.docx$/i.test(name)) return 'docx'
+    if (/\.zip$/i.test(name)) return 'zip'
+    if (buf.includes('application/hwp+zip') || buf.includes('Contents/section')) return 'hwpx'
+    if (buf.includes('word/document.xml')) return 'docx'
+    if (buf.includes('.hwp') || buf.includes('.pdf') || buf.includes('.docx')) return 'zip'
     if (/hwpx|generalfile|download/i.test(name)) return 'hwpx'
   }
   return null
@@ -128,7 +148,7 @@ const UNPACK_ZIP_PY = [
   '    if len(out) >= max_n or info.file_size <= 0 or total + info.file_size > max_b: continue',
   '    name = dec(info)',
   '    ext = pathlib.Path(name).suffix.lower().lstrip(".")',
-  '    if ext not in ("pdf", "hwp", "hwpx"): continue',
+  '    if ext not in ("pdf", "hwp", "hwpx", "docx"): continue',
   '    total += info.file_size',
   '    dst = od / f"z{idx}.{ext}"',
   '    dst.write_bytes(zf.read(info.filename))',
@@ -136,28 +156,63 @@ const UNPACK_ZIP_PY = [
   'print(json.dumps(out))',
 ].join('\n')
 
+const DOCX_PY = [
+  'import sys, zipfile, xml.etree.ElementTree as ET',
+  'with zipfile.ZipFile(sys.argv[1]) as z:',
+  '  names = [n for n in z.namelist() if n.startswith("word/") and n.endswith(".xml") and ("document" in n or "header" in n or "footer" in n)]',
+  '  lines = []',
+  '  for n in sorted(names):',
+  '    root = ET.fromstring(z.read(n))',
+  '    for p in root.iter():',
+  '      if p.tag.endswith("}p"):',
+  '        t = "".join(x.text or "" for x in p.iter() if x.tag.endswith("}t")).strip()',
+  '        if t: lines.append(t)',
+  '  print("\\n".join(lines))',
+].join('\n')
+
+export async function renderScannedPdfPages(file, maxPages = 4) {
+  try {
+    const prefix = `${file}_scanpage`
+    await run(findPdftoppm(), ['-png', '-r', '150', '-f', '1', '-l', String(maxPages), file, prefix], {
+      timeout: 60000,
+      maxBuffer: 16 * 1024 * 1024,
+      windowsHide: true,
+    })
+    const dir = path.dirname(file)
+    const base = path.basename(prefix)
+    return readdirSync(dir)
+      .filter((n) => n.startsWith(base) && n.endsWith('.png'))
+      .sort()
+      .map((n) => path.join(dir, n))
+  } catch {
+    return []
+  }
+}
+
 export async function extractAttachment(kind, file, label) {
   if (kind !== 'zip') {
     const t = await convert(kind, file)
-    return [{ label, text: t }]
+    return [{ label, text: t, file, kind }]
   }
   const opt = { timeout: 30000, maxBuffer: 1024 * 1024, encoding: 'utf8', windowsHide: true, env: { ...process.env, PYTHONUTF8: '1' } }
   const outDir = `${file}_unzipped`
-  const raw = (await run(path.join(VENV, 'python.exe'), ['-I', '-c', UNPACK_ZIP_PY, file, outDir, String(MAX_BYTES * 2), String(MAX_FILES)], opt)).stdout
+  const raw = (await run(findPython(), ['-I', '-X', 'utf8', '-c', UNPACK_ZIP_PY, file, outDir, String(MAX_BYTES * 2), String(MAX_FILES)], opt)).stdout
   const entries = JSON.parse(raw || '[]')
   const results = []
   for (const e of entries) {
     const t = await convert(e.kind, e.path)
-    results.push({ label: e.name || label, text: t })
+    results.push({ label: e.name || label, text: t, file: e.path, kind: e.kind })
   }
   return results
 }
 
 export async function convert(kind, file) {
   const opt = { timeout: 120000, maxBuffer: 64 * 1024 * 1024, encoding: 'utf8', windowsHide: true, env: { ...process.env, PYTHONUTF8: '1' } }
+  const py = findPython()
   if (kind === 'pdf') return (await run(findPdftotext(), ['-layout', '-enc', 'UTF-8', file, '-'], opt)).stdout
-  if (kind === 'hwp') return (await run(path.join(VENV, 'python.exe'), ['-I', path.join(here, 'autosum-hwp.py'), file], opt)).stdout
-  if (kind === 'hwpx') return (await run(path.join(VENV, 'python.exe'), ['-I', path.join(here, 'autosum-hwpx.py'), file], opt)).stdout
+  if (kind === 'hwp') return (await run(py, ['-I', '-X', 'utf8', path.join(here, 'autosum-hwp.py'), file], opt)).stdout
+  if (kind === 'hwpx') return (await run(py, ['-I', '-X', 'utf8', path.join(here, 'autosum-hwpx.py'), file], opt)).stdout
+  if (kind === 'docx') return (await run(py, ['-I', '-X', 'utf8', '-c', DOCX_PY, file], opt)).stdout
   return ''
 }
 
@@ -223,7 +278,13 @@ export async function extractJob(job, workDir) {
       const extracted = await extractAttachment(kind, f, a.label || name)
       if (!extracted.length) warnings.push(`ZIP 안에 읽을 문서 없음: ${name}`)
       for (const item of extracted) {
-        if (item.text.trim().length < 20) warnings.push(`첨부 글자 추출 안 됨: ${item.label}`)
+        if (item.text.trim().length < 20) {
+          warnings.push(`첨부 글자 추출 안 됨: ${item.label}`)
+          if (item.kind === 'pdf' && item.file) {
+            const imgs = await renderScannedPdfPages(item.file)
+            if (imgs.length) warnings.push(`스캔본 PDF 페이지 이미지 변환 완료(${imgs.length}쪽): ${imgs.join(', ')}`)
+          }
+        }
         parts.push({ label: item.label, chars: item.text.length })
         text += `\n===== 첨부: ${item.label} =====\n${item.text}\n`
       }
@@ -269,10 +330,19 @@ export async function extractJob(job, workDir) {
           if (!kind) { warnings.push(`지원 안 하는 첨부(${name})`); continue }
           const f = path.join(workDir, `att${n}.${kind}`)
           await writeFile(f, buf)
-          const t = await convert(kind, f)
-          if (t.trim().length < 20) warnings.push(`첨부 글자 추출 안 됨: ${name}`)
-          parts.push({ label: name, chars: t.length })
-          text += `\n===== 첨부: ${name} =====\n${t}\n`
+          const extracted = await extractAttachment(kind, f, name)
+          if (!extracted.length) warnings.push(`ZIP 안에 읽을 문서 없음: ${name}`)
+          for (const item of extracted) {
+            if (item.text.trim().length < 20) {
+              warnings.push(`첨부 글자 추출 안 됨: ${item.label}`)
+              if (item.kind === 'pdf' && item.file) {
+                const imgs = await renderScannedPdfPages(item.file)
+                if (imgs.length) warnings.push(`스캔본 PDF 페이지 이미지 변환 완료(${imgs.length}쪽): ${imgs.join(', ')}`)
+              }
+            }
+            parts.push({ label: item.label, chars: item.text.length })
+            text += `\n===== 첨부: ${item.label} =====\n${item.text}\n`
+          }
         } catch (e) {
           warnings.push(`클린아이 첨부 처리 실패(${fd.originalFilename}): ${String(e.message).slice(0, 80)}`)
         }

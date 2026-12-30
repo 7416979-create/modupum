@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { basisText, textEvidence, titleEvidence, evidenceFor, gateByEvidence, isCleaningJob, isStandardWorkplaceJob, isAssociationSurveyJob, selectAssociationRoles } from './evidence-lib.mjs'
+import { activeCrossHoldIds, basisText, textEvidence, titleEvidence, evidenceFor, gateByEvidence, isCleaningJob, isStandardWorkplaceJob, isAssociationSurveyJob, selectAssociationRoles } from './evidence-lib.mjs'
 
 test('분명한 전용 표현만 근거로 인정한다', () => {
   for (const s of ['장애인 제한경쟁', '장애인특별전형', '[경증장애인만 채용] 이 아닌 본문: 장애인만 지원 가능', '「법」에 따른 장애인인 자', '기능직(장애인/4h) 채용', '환경정비 1명 장애인 제한경쟁', '행정(공통)(계약직_장애인제한)', '기간제(장애인 제한) 1명', '⑤기간제근로자(확률형아이템조사 -장애인) 2', '국가등록장애인 해당자', '총 1명 (고양시음악창작소 1명 장애인 채용)']) assert.ok(textEvidence(s), s)
@@ -65,6 +65,7 @@ test('지체장애인협회와 편의시설 조사 직무의 두 조건을 함�
   const org = '(사) 한국지체장애인협회 경기도협회 오산시지회'
   for (const j of [
     { org, title: '장애인 편의시설 실태 조사원 채용' },
+    { org, title: '편의조사원(장애인 제한경쟁) 채용' },
     { org: '한국장애인고용공단', title: '[지사] 경기도지체장애인협회 장애인 편의 시설 전수조사 요원' },
     { org, title: '복지일자리 참여자', easy: { 무슨일: '장애인편의시설모니터링' } },
     { org, mixedFields: ['장애인편의시설 현장 조사원', '편의시설 모니터링 요원'] },
@@ -92,4 +93,21 @@ test('협회 조사원만 제외하고 함께 공고된 다른 직무를 보존�
   assert.equal(r.held.length, 0)
   assert.equal(mixed.mixedFields.length, 2)
   assert.equal(selectAssociationRoles(r.items[0]), r.items[0])
+})
+
+test('원문 교차검수 보류 장부(cross-review-holds.json)에 등록된 공고는 마감 전까지 노출·복귀를 차단한다', () => {
+  const holds = {
+    items: {
+      'gojobs-403385': { id: 'gojobs-403385', end: '2027-01-05', reason: '봉급월액 vs 기본연봉 충돌' },
+      'expired-hold': { id: 'expired-hold', end: '2026-12-29', reason: '마감 지남' },
+    },
+  }
+  const crossHoldIds = activeCrossHoldIds(holds, '2026-12-31')
+  assert.deepEqual([...crossHoldIds], ['gojobs-403385'])
+  const heldJob = { id: 'gojobs-403385', title: '정읍시 대체인력뱅크(장애인 제한 경쟁)', end: '2027-01-05' }
+  const okJob = { id: '308233', title: '게임물관리위원회(장애인 제한경쟁)', end: '2027-01-04' }
+  const r = gateByEvidence([heldJob, okJob], { held: [heldJob], crossHoldIds, today: '2026-12-31' })
+  assert.deepEqual(r.items.map((x) => x.id), ['308233'])
+  assert.deepEqual(r.crossHeld.map((x) => x.id), ['gojobs-403385'])
+  assert.equal(r.held.length, 0)
 })

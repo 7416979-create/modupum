@@ -89,7 +89,7 @@ jobs:
         run: |
           git config user.name "modupum-bot"
           git config user.email "modupum-bot@users.noreply.github.com"
-          for p in public/data public/gojobs public/cleaneye-copy scripts/review-queue.json scripts/pending.json scripts/mixed-cache.json scripts/cleaneye-mixed-cache.json scripts/hydrogen-pending.json scripts/hydrogen-confirmed.json scripts/evidence-held.json; do
+          for p in public/data public/gojobs public/cleaneye-copy scripts/review-queue.json scripts/pending.json scripts/mixed-cache.json scripts/cleaneye-mixed-cache.json scripts/hydrogen-pending.json scripts/hydrogen-confirmed.json scripts/evidence-held.json scripts/cross-review-holds.json; do
             [ -e "$p" ] && git add -A "$p"
           done
           git diff --cached --quiet || git commit -m "data: auto update"

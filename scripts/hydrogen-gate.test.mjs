@@ -193,3 +193,18 @@ test('오산시지회 2차 원문은 다른 수집처로도 재게시하지 않�
   assert.deepEqual(result.published, [next])
   assert.deepEqual(result.pending, [])
 })
+
+test('교차검수 보류(crossHoldIds) 중인 공고는 재수집되어도 게시(published)와 하이드로젠 대기열(pending) 양쪽에서 차단한다', () => {
+  const held1 = { id: 'gojobs-403385', org: '전북특별자치도 정읍시', title: '정읍시 대체인력뱅크(장애인 제한 경쟁)', end: '2027-01-05' }
+  const held2 = { id: 'gojobs-403375', org: '법무부 서울출입국.외국인청', title: '공무직(장애인제한경쟁) 채용', end: '2027-01-08' }
+  const normal = { id: '308233', org: '게임물관리위원회', title: '직원 채용', end: '2027-01-04' }
+  const r = gateItems([held1, held2, normal], {
+    confirmedIds: new Set(['gojobs-403385', '308233']),
+    extraConfirmedIds: new Set(['gojobs-403375']),
+    crossHoldIds: new Set(['gojobs-403385', 'gojobs-403375']),
+    existingPending: [held1],
+    today: '2026-12-31',
+  })
+  assert.deepEqual(r.published.map((x) => x.id), ['308233'])
+  assert.deepEqual(r.pending, [])
+})

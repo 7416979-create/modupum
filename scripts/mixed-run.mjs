@@ -9,7 +9,7 @@ import { promisify } from 'node:util'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { HOME, convert, kindOf, nameFromHeaders } from './autosum-extract.mjs'
+import { HOME, convert, extractAttachment, htmlToText, kindOf, nameFromHeaders } from './autosum-extract.mjs'
 import { judgeRow, judgeAttachText, pickCandidates, needsFetch, pruneCache, toMixedJob, hasRowDisWord, MIXED_RULE_VER, MAX_TRIES } from './mixed-lib.mjs'
 
 const run = promisify(execFile)
@@ -67,15 +67,39 @@ const hwpxText = async (file) => {
   return (await run(py, ['-I', path.join(here, 'autosum-hwpx.py'), file], { timeout: 100000, maxBuffer: 64 * 1024 * 1024, encoding: 'utf8', windowsHide: true, env: { ...process.env, PYTHONUTF8: '1' } })).stdout
 }
 
-// 내려받은 첨부 바이트(PDF·HWP·HWPX)에서 텍스트를 뽑는다.
+// 내려받은 첨부 바이트(PDF·HWP·HWPX·DOCX·ZIP)에서 텍스트를 뽑는다. ZIP 은 내부 문서들을 풀어 모두 합친다.
 export const bufferToText = async (buf, name, workDir, n) => {
   if (!Buffer.isBuffer(buf) || buf.length > MAX_BYTES) return { error: '첨부가 너무 큼' }
   const kind = kindOf(`${name}`, buf)
   if (!kind) return { error: `지원 안 하는 형식(${name})` }
   const f = path.join(workDir, `att${n}.${kind}`)
   await writeFile(f, buf)
-  const text = kind === 'pdf' ? await convert('pdf', f) : kind === 'hwp' ? await hwpText(f, workDir) : await hwpxText(f)
+  if (kind === 'zip') {
+    const items = await extractAttachment('zip', f, name)
+    const combined = items.map((x) => x.text).filter(Boolean).join('\n')
+    return { text: combined, name }
+  }
+  const text = kind === 'pdf' ? await convert('pdf', f) : kind === 'hwp' ? await hwpText(f, workDir) : kind === 'hwpx' ? await hwpxText(f) : await convert(kind, f)
   return { text, name }
+}
+
+// 첨부 글자를 뽑지 못했을 때 기관 외부 공고 URL(srcUrl) 본문으로 한 번 더 확인한다.
+export const fallbackExternalUrl = async (url, fetchFn = fetch) => {
+  const u = String(url ?? '').trim()
+  if (!/^https?:\/\//i.test(u)) return null
+  try {
+    const parsed = new URL(u)
+    if (parsed.pathname.replace(/\/+$/, '') === '' && !parsed.search) return null // 단순 기관 첫 화면은 건너뜀
+    const res = await fetchFn(u, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(25000), redirect: 'follow' })
+    if (!res.ok) return null
+    const ctype = res.headers.get('content-type') || ''
+    if (!/html|text/i.test(ctype) && ctype) return null
+    const txt = htmlToText(await res.text())
+    const v = judgeAttachText(txt, '기관 공고 페이지')
+    return v.state === 'noText' ? null : v
+  } catch {
+    return null
+  }
 }
 
 // 첨부 한 개의 글자(ALIO 전용 다운로드 URL). 지원하지 않는 형식·실패는 { error } 로 돌려준다.
@@ -174,14 +198,34 @@ export const collectMixed = async (rows, { today, excludeIds = new Set(), getDet
       detailFails = 0
       fetched += 1
       const merged = { ...it, ...detail }
-      const { context: _context, ...v } = judgeRow(merged) ?? (await judgeAttachments(merged)) // 문맥 글은 검수 참고용이라 캐시에 저장하지 않는다
+      let { context: _context, ...v } = judgeRow(merged) ?? (await judgeAttachments(merged)) // 문맥 글은 검수 참고용이라 캐시에 저장하지 않는다
+      if (v.state === 'noText' && merged.srcUrl) {
+        const extVerdict = await fallbackExternalUrl(merged.srcUrl)
+        if (extVerdict) {
+          const { context: _c2, ...restV } = extVerdict
+          v = restV
+        }
+      }
       await sleep(500)
+      const nextTries = v.state === 'noText' ? (e?.tries ?? 0) + 1 : 0
+      const hasFiles = Array.isArray(merged.files) && merged.files.length > 0
+      const disHint = Boolean(v.hasDisWord || rowHasDisWord || hasRowDisWord(merged))
+      // 스캔본 이미지 PDF 등으로 텍스트 추출이 끝까지 안 되더라도 첨부가 있거나 장애 키워드가 있으면 조용히 누락시키지 않고 하이드로젠 시각 검수 대기열로 승격한다.
+      if (v.state === 'noText' && nextTries >= MAX_TRIES && (hasFiles || disHint)) {
+        v = {
+          state: 'suspect',
+          noTextReview: true,
+          evidence: `[첨부 판독 필요(${v.why || '스캔본·비정형'}) — 하이드로젠 원문 직접 확인]`,
+          source: v.why || '첨부 판독 필요',
+        }
+        log(`[mixed] 첨부 판독 실패 승격(하이드로젠 검토 대기) ${id} ${it.instNm} ${String(it.recrutPbancTtl).slice(0, 40)}`)
+      }
       e = {
         ...v,
         ruleVer: MIXED_RULE_VER,
-        hasDisWord: Boolean(v.hasDisWord || rowHasDisWord || hasRowDisWord(merged)),
+        hasDisWord: Boolean(disHint || v.state === 'suspect'),
         end,
-        tries: v.state === 'noText' ? (e?.tries ?? 0) + 1 : 0,
+        tries: v.state === 'noText' ? nextTries : 0,
         checkedAt: today,
       }
       stats.첨부확인 += 1
@@ -189,7 +233,9 @@ export const collectMixed = async (rows, { today, excludeIds = new Set(), getDet
     }
     items[id] = e
     if (e.state === 'yes' || e.state === 'suspect') {
-      jobs.push(toMixedJob(it, e))
+      const mj = toMixedJob(it, e)
+      if (e.noTextReview) mj.noTextReview = true
+      jobs.push(mj)
       if (e.state === 'suspect') stats.의심후보 += 1
       if (e.source === '공고 정보') stats.행근거 += 1
     } else if (e.state === 'no' || e.state === 'excluded') stats.근거없음 += 1

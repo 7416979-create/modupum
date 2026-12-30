@@ -144,10 +144,10 @@ export const isStandardWorkplaceJob = (job) => {
   return false
 }
 
-// 협회 이름과 조사 직무가 모두 명시된 경우만 제외한다. 협회의 다른 채용과 편의시설 안내는 유지한다.
+// 협회 이름과 조사 직무가 모두 명시된 경우만 제외한다('편의시설 조사원'뿐 아니라 축약형 '편의조사원' 포함). 협회의 다른 채용과 편의시설 안내는 유지한다.
 const compact = (s) => String(s ?? '').normalize('NFKC').replace(/\s+/g, '')
 const isAssociation = (j) => [j?.org, j?.title, j?.easy?.어디서, j?.policyQuote].some((s) => compact(s).includes('지체장애인협회'))
-const SURVEY = /편의시설(?:설치|이용|접근성|실태|현황|전수|표본|현장|기초|적합성|정보|사전|실측|[·ㆍ-])*(?:조사(?:요원|인력|원|단|자|업무|담당|참여자|사업참여자|근로자|직|채용|모집|$)|모니터링(?:단|요원|원)?|모니터요원)/
+const SURVEY = /(?:편의시설|편의증진|장애인편의|편의)(?:설치|이용|접근성|실태|현황|전수|표본|현장|기초|적합성|정보|사전|실측|[·ㆍ-])*(?:조사(?:요원|인력|원|단|자|업무|담당|참여자|사업참여자|근로자|직|채용|모집|$)|모니터링(?:단|요원|원)?|모니터요원)/
 const OTHER_ROLE = /사무|행정(?!복지)|회계|인사담당|사회복지사|운전|상담|급식|조리|주차(?:구역|장)|전산|기술직|기술요원|설계|건축사|행사보조|전담인력|홍보|교육담당/
 const surveyOnly = (s) => SURVEY.test(compact(s)) && !OTHER_ROLE.test(compact(s))
 
@@ -186,16 +186,29 @@ const isOsanSecondNotice = (job) => {
 export const isExcludedRecruitment = (job) => isOsanSecondNotice(job) || isStandardWorkplaceJob(job) || isAssociationSurveyJob(job)
 export const isPolicyExcludedJob = (job) => isCleaningJob(job) || isExcludedRecruitment(job)
 
+export const activeCrossHoldIds = (crossHolds = {}, today = '') => {
+  const raw = crossHolds?.items && typeof crossHolds.items === 'object' ? crossHolds.items : crossHolds
+  const out = new Set()
+  for (const [id, entry] of Object.entries(raw ?? {})) {
+    if (!id || !entry || typeof entry !== 'object') continue
+    if (today && entry.end && String(entry.end) < today) continue
+    out.add(id)
+  }
+  return out
+}
+
 const byEnd = (a, b) => String(a?.end ?? '').localeCompare(String(b?.end ?? ''))
 
 // 현재 목록 + 이전에 보류한 공고를 다시 판단한다. 근거가 생긴 보류 공고는 요약까지 그대로 돌아온다.
-export const gateByEvidence = (all, { ledger = {}, held: heldAll = [], hideIds = new Set(), today = '' } = {}) => {
+// 원문 교차검수에서 모순·오분류로 보류된 공고(crossHoldIds)는 정정공고 확인 전까지 노출·복귀를 차단한다.
+export const gateByEvidence = (all, { ledger = {}, held: heldAll = [], hideIds = new Set(), crossHoldIds = new Set(), today = '' } = {}) => {
   // 제외 직종·기관(청소·미화·표준사업장·협회 편의시설 조사원)은 승인이나 근거와 상관없이 빼고, 확인 요청(보류)도 하지 않는다.
   const excluded = all.filter(isPolicyExcludedJob)
-  const items = all.filter((j) => !isPolicyExcludedJob(j)).map(selectAssociationRoles)
-  const held = heldAll.filter((j) => !isPolicyExcludedJob(j)).map(selectAssociationRoles)
+  const crossHeld = all.filter((j) => !isPolicyExcludedJob(j) && crossHoldIds.has(j?.id))
+  const items = all.filter((j) => !isPolicyExcludedJob(j) && !crossHoldIds.has(j?.id)).map(selectAssociationRoles)
+  const held = heldAll.filter((j) => !isPolicyExcludedJob(j) && !crossHoldIds.has(j?.id)).map(selectAssociationRoles)
   const current = new Set(items.map((j) => j.id))
-  const back = held.filter((j) => !current.has(j.id) && !hideIds.has(j.id) && (!j.end || j.end >= today) && evidenceFor(j, ledger))
+  const back = held.filter((j) => !current.has(j.id) && !hideIds.has(j.id) && !crossHoldIds.has(j.id) && (!j.end || j.end >= today) && evidenceFor(j, ledger))
   const published = []
   const rejected = []
   for (const j of items) (evidenceFor(j, ledger) ? published : rejected).push(j)
@@ -203,6 +216,6 @@ export const gateByEvidence = (all, { ledger = {}, held: heldAll = [], hideIds =
   const map = new Map(held.map((j) => [j.id, j]))
   for (const j of rejected) map.set(j.id, j)
   for (const j of [...published, ...back]) map.delete(j.id)
-  const nextHeld = [...map.values()].filter((j) => !hideIds.has(j.id) && (!j.end || j.end >= today)).sort(byEnd)
-  return { items: [...published, ...back], held: nextHeld, rejected, restored, excluded }
+  const nextHeld = [...map.values()].filter((j) => !hideIds.has(j.id) && !crossHoldIds.has(j.id) && (!j.end || j.end >= today)).sort(byEnd)
+  return { items: [...published, ...back], held: nextHeld, rejected, restored, excluded, crossHeld }
 }
