@@ -8,7 +8,12 @@
       "summary": "장애인 개인예산제 시범사업(4차년도) 지역선정 공모 결과 공고",
       "source": "보건복지부 공고",
       "date": "2026-12-30",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1493390"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1493390",
+      "license": "KOGL_UNVERIFIED_LINK_ONLY",
+      "category": "수당·생활지원",
+      "relevance": "참고소식",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-30"
     },
     {
       "id": "korea-press-156795943",
@@ -16,7 +21,12 @@
       "summary": "한국 장애인 고용공단, 주거지원으로 발달 장애인 직업훈련 기회 넓힌다",
       "source": "정책브리핑 보도자료(고용노동부)",
       "date": "2026-12-30",
-      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795943"
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795943",
+      "license": "KOGL_UNVERIFIED_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-30"
     },
     {
       "id": "seoul-welfare-585442",
@@ -24,7 +34,12 @@
       "summary": "(추천명단)(#서대문구)'서대문 포레스트 힐 중앙하이츠' 서울시 장애인 특별공급 기관추천 명단",
       "source": "서울시 복지 소식",
       "date": "2026-12-30",
-      "url": "https://news.seoul.go.kr/welfare/archives/585442"
+      "url": "https://news.seoul.go.kr/welfare/archives/585442",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "참고소식",
+      "subTag": "특공 명단발표",
+      "briefCheckedAt": "2026-12-30"
     },
     {
       "id": "mohw-1493370",
@@ -34,9 +49,17 @@
       "date": "2026-12-29",
       "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493370",
       "license": "KOGL_1_VERIFIED",
-      "category": "의료·재활",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "category": "돌봄·활동지원",
+      "relevance": "핵심생활",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-30",
+      "brief": {
+        "easyTitle": "심한 지체·뇌병변 장애인 등에 통합돌봄 지원을 확대해요",
+        "who": "우선관리가 필요한 장애인 15만 명 중 장애 정도가 심한 지체·뇌병변 장애인을 우선 지원하고, 향후 다른 장애 유형으로 대상이 확대돼요.",
+        "what": "살던 집에서 의료·요양·돌봄 서비스를 종합적으로 지원받을 수 있도록 통합돌봄을 제공하고, 장애인 건강주치의 방문재활 서비스 등 신규 지원을 도입해요.",
+        "when": "장애인 건강주치의 방문재활 서비스는 신규 도입되었으며, 2027년까지 통합돌봄 온라인 신청 기능을 도입할 예정이에요."
+      },
+      "briefVerified": true
     },
     {
       "id": "seoul-welfare-585432",
@@ -59,9 +82,18 @@
       "date": "2026-12-29",
       "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978941",
       "license": "KOGL_1_VERIFIED",
-      "category": "의료·재활",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "category": "돌봄·활동지원",
+      "relevance": "정책동향",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-30",
+      "excludeReason": "2030년까지 추진되는 제1차 지역 돌봄 통합지원 기본계획의 수립 및 중장기 정책 방향을 안내하는 보도자료입니다.",
+      "brief": {
+        "easyTitle": "2030년까지 노인·장애인 113만 명에게 통합돌봄 지원해요",
+        "who": "장애 정도가 심한 지체·뇌병변 장애인부터 시작해 노인 98만 명과 장애인 15만 명을 우선 지원해요.",
+        "what": "살던 곳에서 돌봄을 받을 수 있도록 방문재활 등 서비스를 도입하고 한 번의 신청으로 연계받는 체계를 만들어요.",
+        "when": "2026년부터 2030년까지 5년 동안 추진되며 내년까지 온라인 신청 기능을 도입할 예정이에요."
+      },
+      "briefVerified": true
     },
     {
       "id": "koddi-press-7431312",
@@ -116,9 +148,17 @@
       "date": "2026-12-28",
       "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72399",
       "license": "KOGL_1_VERIFIED",
-      "category": "돌봄·활동지원",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "category": "의료·재활",
+      "relevance": "핵심생활",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-30",
+      "brief": {
+        "easyTitle": "경기도 영유아발달지원서비스 다국어 안내 영상 배포",
+        "who": "발달지원이 필요한 영유아와 보호자가 대상이에요. 다문화·외국인 가정도 쉽게 이용할 수 있도록 지원해요.",
+        "what": "영유아 발달 상태의 조기 발견, 관찰, 선별검사, 부모·교사 상담, 전문기관 연계를 도와줘요. 5개 언어로 만든 짧은 홍보 영상도 함께 배포돼요.",
+        "when": "경기도육아종합지원센터 누리집이나 사회관계망서비스(SNS)에서 영상 확인이 가능해요. 서비스 이용을 원하는 가정은 거주지 시군 육아종합지원센터로 문의하면 돼요."
+      },
+      "briefVerified": true
     },
     {
       "id": "gg-bodo-72398",
@@ -128,9 +168,17 @@
       "date": "2026-12-28",
       "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72398",
       "license": "KOGL_1_VERIFIED",
-      "category": "정책·권익",
-      "relevance": "참고소식",
-      "subTag": "기관소식"
+      "category": "돌봄·활동지원",
+      "relevance": "핵심생활",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-30",
+      "brief": {
+        "easyTitle": "경기도에서 내년부터 방문 운동과 맞춤형 식사 배달 서비스를 제공해요",
+        "who": "거동이 어렵거나 낙상 위험이 있는 도민, 질환·수술 등으로 식사 준비가 어렵거나 식이요법이 필요한 도민이 대상이에요.",
+        "what": "가정으로 찾아가는 맞춤형 방문 운동(1회 50분, 연간 최대 15회)과 8가지 맞춤형 식단 배달 서비스(연간 최대 120식)를 지원해요.",
+        "when": "내년 1월부터 시범운영을 시작하며, 이용을 원하는 분은 거주지 시군이나 읍면동 행정복지센터에 통합돌봄을 신청하면 돼요."
+      },
+      "briefVerified": true
     },
     {
       "id": "gg-bodo-72396",
@@ -141,8 +189,17 @@
       "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72396",
       "license": "KOGL_1_VERIFIED",
       "category": "정책·권익",
-      "relevance": "제외",
-      "subTag": "행사·해외사업"
+      "relevance": "정책동향",
+      "subTag": "행사·해외사업",
+      "briefCheckedAt": "2026-12-30",
+      "excludeReason": "올해 진행된 찾아가는 문화예술교육 사업의 추진 실적과 성과를 알리는 내용이에요.",
+      "brief": {
+        "easyTitle": "경기도, 152개 시설에 찾아가는 문화예술교육을 지원했어요",
+        "who": "지역적·경제적·신체적 여건 등으로 문화예술을 접하기 어려운 영유아, 아동·청소년, 노인, 장애인 등이 대상이에요.",
+        "what": "도내 152개 시설을 찾아 음악, 미술, 연극, 무용, 공예 등 총 2,191회의 맞춤형 교육을 진행했어요.",
+        "when": "원문에 별도 신청·시행 일정이 안 나와 있어요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-1493327",
@@ -2746,5 +2803,6 @@
       "subTag": "개발원 안내",
       "briefCheckedAt": "2026-12-08"
     }
-  ]
+  ],
+  "briefUpdatedAt": "2026-12-30"
 }
