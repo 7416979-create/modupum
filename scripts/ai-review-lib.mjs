@@ -14,8 +14,8 @@ export const BUNDLE_FILE = new URL('./ai-review-bundle.json', import.meta.url)
 export const RESULT_FILE = new URL('./ai-review-result.json', import.meta.url)
 export const MANUAL_FILE = new URL('./mixed-manual.json', import.meta.url)
 
-// 제목·인용문에 쓰이는 분명한 전용 표현
-export const DEDICATED_RE = /제한\s*경쟁|장애인\s*전형|장애인\s*제한|장애인\s*전용|장애인만\s*(응시|지원|채용)|장애인에게만|장애인으로\s*(응시\s*)?(자격을?\s*)?한정/
+// 제목·인용문에 쓰이는 분명한 전용 표현('장애인전용주차구역' 등 시설 명칭 제외)
+export const DEDICATED_RE = /제한\s*경쟁|장애인\s*전형|장애인\s*제한|장애인\s*전용(?!\s*(?:주차|화장실|승강기|엘리베이터|편의시설|시설))|장애인만\s*(응시|지원|채용)|장애인에게만|장애인으로\s*(응시\s*)?(자격을?\s*)?한정/
 
 export const readJsonOr = async (file, fallback) => {
   try {

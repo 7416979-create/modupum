@@ -54,7 +54,8 @@ export const parseList = (html) => {
 const squash = (s) => String(s ?? '').replace(/\s+/g, '')
 
 export const isDisabledOnlyTitle = (title, rules) => {
-  const t = squash(title)
+  const cleaned = String(title ?? '').replace(/장애인\s*전용\s*(?:주차\s*구역|주차|화장실|승강기|엘리베이터|편의\s*시설|시설)/g, ' ')
+  const t = squash(cleaned)
   if (!(rules.제목_필수 ?? []).every((w) => t.includes(squash(w)))) return false
   if ((rules.제목_제외 ?? []).some((w) => t.includes(squash(w)))) return false
   // '(사무보조-장애) 제한경쟁'처럼 '인' 없이 적은 제목(12-21 중대범죄수사청 공고 누락)

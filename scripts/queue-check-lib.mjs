@@ -69,10 +69,10 @@ export const alreadyOnSite = (q, jobs) =>
   }) ?? null
 
 const NOT_OPEN = /합격|결과|발표|일정|취소|면접/
-// '장애인복지과장'처럼 직무 이름에 든 말은 빼고, 채용 대상으로 적힌 것만 후보로 본다.
+// '장애인복지과장'이나 '장애인전용주차구역'처럼 직무·시설 이름에 든 말은 빼고, 채용 대상으로 적힌 것만 후보로 본다.
 export const isKoreaCandidate = (title) =>
   /채용|모집|시험/.test(title) && !NOT_OPEN.test(title) &&
-  /장애인?\s*[-·,]?\s*(제한|특별|별도|전형|구분|우선|전용|만)|[(（[_\-,]\s*(중증)?장애인?\s*[)）\]]/.test(title)
+  /장애인?\s*[-·,]?\s*(제한|특별|별도|전형|구분|우선|전용(?!\s*(?:주차|화장실|승강기|엘리베이터|편의시설|시설))|만)|[(（[_\-,]\s*(중증)?장애인?\s*[)）\]]/.test(title)
 
 const text = (h) => flat(String(h ?? '').replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;|&#039;/g, "'").replace(/&quot;/g, '"'))
 const day = (s) => flat(s).replace(/^(\d{4})\.(\d{2})\.(\d{2})$/, '$1-$2-$3')

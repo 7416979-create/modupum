@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { applyManual, findDedicated, judgeRow, judgeAttachText, pickCandidates, needsFetch, toMixedJob, pruneCache, squash } from './mixed-lib.mjs'
+import { applyManual, findDedicated, findSuspect, judgeRow, judgeAttachText, pickCandidates, needsFetch, toMixedJob, pruneCache, squash, MIXED_RULE_VER } from './mixed-lib.mjs'
 import { validateJobs } from './validate-lib.mjs'
 import { needsSummary } from './autosum-lib.mjs'
 
@@ -145,4 +145,29 @@ test('지원서의 장애사항 칸 안내(장애인에 한함)는 장애인 전
   assert.equal(findDedicated('장애유형(장애인에 한함)'), null)
   assert.ok(findDedicated('응시자격 : 장애인에 한함'))
   assert.ok(findDedicated('사무보조 1명 (장애인에 한하여 지원 가능)'))
+})
+
+test('308233 게임물관리위원회 유형(-장애인 꼬리표·국가등록장애인 해당자)과 의심 후보(법령 병기·괄호 표기)를 놓치지 않는다', () => {
+  assert.ok(findDedicated('⑤기간제근로자(확률형아이템조사 -장애인) 마급 일반행정 2'))
+  assert.ok(findDedicated('§ 국가등록장애인 해당자'))
+  // 법령명이 같은 줄에 함께 적혀 기존 NEGATIVE 에 버려지던 제한경쟁은 suspect 로 구제해 하이드로젠에 넘긴다
+  assert.equal(findDedicated('제한경쟁(장애인) : 「장애인복지법」 제32조에 따른 등록장애인'), null)
+  assert.ok(findSuspect('제한경쟁(장애인) : 「장애인복지법」 제32조에 따른 등록장애인'))
+  assert.ok(findSuspect('총 1명 (고양시음악창작소 1명 장애인 채용)'))
+  assert.ok(findSuspect('일반행정(장애인) 기간제 1명'))
+  // 가점·우대·증빙서류 안내(장애대상)는 suspect 로도 잡지 않는다
+  assert.equal(findSuspect('§ (장애대상) 국가등록장애인을 증명하는 서류'), null)
+  assert.equal(findSuspect('장애인 우대(전형별 가점 5%)'), null)
+  const susAttach = judgeAttachText(`${'공고 안내 문구입니다. '.repeat(12)}\n제한경쟁(장애인) : 「장애인복지법」 제32조에 따른 등록장애인`, '첨부: notice.pdf')
+  assert.equal(susAttach.state, 'suspect')
+  assert.equal(susAttach.hasDisWord, true)
+})
+
+test('규칙 버전(ruleVer) 상승 시 장애 키워드가 있던 과거 탈락 캐시만 선별 재검증한다', () => {
+  assert.equal(needsFetch({ state: 'no', ruleVer: 1, hasDisWord: true }, { recheckStale: true, ruleVer: MIXED_RULE_VER }), true)
+  assert.equal(needsFetch({ state: 'no', ruleVer: 1, hasDisWord: false }, { recheckStale: true, ruleVer: MIXED_RULE_VER }), false)
+  assert.equal(needsFetch({ state: 'no' }, { recheckStale: true, ruleVer: MIXED_RULE_VER, rowHasDisWord: true }), true)
+  assert.equal(needsFetch({ state: 'no' }, { recheckStale: true, ruleVer: MIXED_RULE_VER, rowHasDisWord: false }), false)
+  assert.equal(needsFetch({ state: 'no', ruleVer: 1, hasDisWord: true, hydrogen: '아님' }, { recheckStale: true, ruleVer: MIXED_RULE_VER }), false)
+  assert.equal(needsFetch({ state: 'no', ruleVer: MIXED_RULE_VER, hasDisWord: true }, { recheckStale: true, ruleVer: MIXED_RULE_VER }), false)
 })

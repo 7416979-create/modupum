@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { HOME, convert, kindOf, nameFromHeaders } from './autosum-extract.mjs'
-import { judgeRow, judgeAttachText, pickCandidates, needsFetch, pruneCache, toMixedJob, MAX_TRIES } from './mixed-lib.mjs'
+import { judgeRow, judgeAttachText, pickCandidates, needsFetch, pruneCache, toMixedJob, hasRowDisWord, MIXED_RULE_VER, MAX_TRIES } from './mixed-lib.mjs'
 
 const run = promisify(execFile)
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -93,12 +93,14 @@ export const attachText = async (file, workDir, n) => {
   return bufferToText(buf, name, workDir, n)
 }
 
-// 여러 첨부 목록을 순서대로 받아 글자 판정한다. 근거를 찾으면 바로 끝낸다.
+// 여러 첨부 목록을 순서대로 받아 글자 판정한다. 분명한 근거(yes)를 찾으면 바로 끝내고, 의심 후보(suspect)는 뒤 첨부에 yes 가 없을 때 돌려준다.
 export const judgeAttachFiles = async (files, fetchEntry, { maxFiles = MAX_FILES, sleepMs = 1000 } = {}) => {
   const list = (Array.isArray(files) ? files : []).slice(0, maxFiles)
-  if (list.length === 0) return { state: 'noText', why: '첨부 없음' }
+  if (list.length === 0) return { state: 'noText', why: '첨부 없음', ruleVer: MIXED_RULE_VER }
   const dir = await mkdtemp(path.join(tmpdir(), 'mixed-'))
   let anyText = false
+  let anyDisWord = false
+  let firstSuspect = null
   let why = ''
   try {
     for (const [i, f] of list.entries()) {
@@ -110,8 +112,14 @@ export const judgeAttachFiles = async (files, fetchEntry, { maxFiles = MAX_FILES
         if (text?.error) { why = text.error; continue }
         const v = judgeAttachText(text.text, `첨부: ${text.name}`)
         if (v.state === 'yes') return v
-        if (v.state === 'no') anyText = true
-        else why = `글자를 못 읽음(${text.name})`
+        if (v.state === 'suspect') {
+          anyText = true
+          anyDisWord = true
+          if (!firstSuspect) firstSuspect = v
+        } else if (v.state === 'no') {
+          anyText = true
+          if (v.hasDisWord) anyDisWord = true
+        } else why = `글자를 못 읽음(${text.name})`
       } catch (e) {
         const msg = String(e?.message ?? e)
         if (/\b429\b/.test(msg)) return { state: 'halt', why: 'HTTP 429' }
@@ -122,7 +130,8 @@ export const judgeAttachFiles = async (files, fetchEntry, { maxFiles = MAX_FILES
   } finally {
     await rm(dir, { recursive: true, force: true }).catch(() => {})
   }
-  return anyText ? { state: 'no' } : { state: 'noText', why: why || '글자 없음' }
+  if (firstSuspect) return firstSuspect
+  return anyText ? { state: 'no', ruleVer: MIXED_RULE_VER, hasDisWord: anyDisWord } : { state: 'noText', why: why || '글자 없음', ruleVer: MIXED_RULE_VER }
 }
 
 // 첨부들에서 판정. 근거를 찾으면 바로 끝낸다. 반환 { state, evidence?, source?, why? }
@@ -132,7 +141,7 @@ const judgeAttachments = (it) => judgeAttachFiles(it.files, attachText)
 // getDetail(sn): 상세 응답의 result(첨부 files·모집단계 steps 포함)를 돌려주는 함수. 목록 응답에는 첨부가 없다.
 export const collectMixed = async (rows, { today, excludeIds = new Set(), getDetail, log = console.log } = {}) => {
   const items = pruneCache(await readCache(), today)
-  const stats = { 후보: 0, 행근거: 0, 첨부확인: 0, 근거없음: 0, 글자없음: 0, 미확인대기: 0 }
+  const stats = { 후보: 0, 행근거: 0, 의심후보: 0, 첨부확인: 0, 근거없음: 0, 글자없음: 0, 미확인대기: 0 }
   const cands = pickCandidates(rows, { today, excludeIds })
   stats.후보 = cands.length
   const started = Date.now()
@@ -143,12 +152,13 @@ export const collectMixed = async (rows, { today, excludeIds = new Set(), getDet
   for (const it of cands) {
     const id = String(it.recrutPblntSn)
     const end = String(it.pbancEndYmd).replace(/\D/g, '').replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3')
+    const rowHasDisWord = hasRowDisWord(it)
     let e = items[id]
-    if (!e || e.state !== 'yes') {
+    if ((!e || (e.state !== 'yes' && e.state !== 'suspect')) && e?.hydrogen !== '아님' && e?.hydrogen !== '제외') {
       const r1 = judgeRow(it)
       if (r1) e = { ...r1, end, tries: 0, checkedAt: today }
     }
-    if (needsFetch(e)) {
+    if (needsFetch(e, { recheckStale: true, ruleVer: MIXED_RULE_VER, rowHasDisWord })) {
       if (halted || fetched >= MAX_ROWS_PER_RUN || Date.now() - started > BUDGET_MS) { stats.미확인대기 += 1; continue }
       let detail
       try {
@@ -164,17 +174,27 @@ export const collectMixed = async (rows, { today, excludeIds = new Set(), getDet
       detailFails = 0
       fetched += 1
       const merged = { ...it, ...detail }
-      const { context: _context, ...v } = judgeRow(merged) ?? (await judgeAttachments(merged)) // 문맥 글은 GPT 확인용이라 저장하지 않는다
+      const { context: _context, ...v } = judgeRow(merged) ?? (await judgeAttachments(merged)) // 문맥 글은 검수 참고용이라 캐시에 저장하지 않는다
       await sleep(500)
-      e = { ...v, end, tries: v.state === 'noText' ? (e?.tries ?? 0) + 1 : 0, checkedAt: today }
+      e = {
+        ...v,
+        ruleVer: MIXED_RULE_VER,
+        hasDisWord: Boolean(v.hasDisWord || rowHasDisWord || hasRowDisWord(merged)),
+        end,
+        tries: v.state === 'noText' ? (e?.tries ?? 0) + 1 : 0,
+        checkedAt: today,
+      }
       stats.첨부확인 += 1
       if (v.state === 'noText') log(`[mixed] 탈락(본문 글자 없음) ${id} ${it.instNm} ${String(it.recrutPbancTtl).slice(0, 40)} - ${v.why} (시도 ${e.tries}/${MAX_TRIES})`)
     }
     items[id] = e
-    if (e.state === 'yes') { jobs.push(toMixedJob(it, e)); stats.행근거 += e.source === '공고 정보' ? 1 : 0 }
-    else if (e.state === 'no') stats.근거없음 += 1
+    if (e.state === 'yes' || e.state === 'suspect') {
+      jobs.push(toMixedJob(it, e))
+      if (e.state === 'suspect') stats.의심후보 += 1
+      if (e.source === '공고 정보') stats.행근거 += 1
+    } else if (e.state === 'no' || e.state === 'excluded') stats.근거없음 += 1
     else stats.글자없음 += 1
   }
-  await writeFile(CACHE_FILE, `${JSON.stringify({ updatedAt: today, items }, null, 1)}\n`)
+  await writeFile(CACHE_FILE, `${JSON.stringify({ updatedAt: today, ruleVer: MIXED_RULE_VER, items }, null, 1)}\n`)
   return { jobs, stats }
 }

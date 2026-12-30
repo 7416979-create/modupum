@@ -8,39 +8,100 @@ import { contextOf } from './gpt-judge.mjs'
 // 공백·기호를 모두 지운 글자로 비교한다(표 안에서 글자가 갈라져도 잡기 위해).
 export const squash = (s) => String(s ?? '').normalize('NFKC').replace(/[\s​|·・ㆍ,，、:：;；]+/g, '')
 
+export const MIXED_RULE_VER = 2
+
 // 장애인 전용을 뜻하는 표현(공백 제거 후). 우대·가점·법령 이름은 여기에 없다.
 const DEDICATED = [
   // '전형별'은 '장애인, 전형별 점수'처럼 쉼표가 지워져 붙은 말이라 제외(11-21 나노기술원 오탐).
   // '전용' 뒤에 시설·공간 문구(주차·화장실 등)가 오면 채용 전용이 아니므로 제외(11-28 건설기술교육원 307308 재발 방지).
-  /장애인(제한경쟁|제한채용|제한전형|제한|구분모집|구분채용|전용(?!주차|화장실|승강기|엘리베이터|출입구|좌석|통로|경사로|편의시설|시설)|전형(?!별)|별도채용|특별채용|특별전형|단독채용)/,
+  /장애인(제한경쟁|제한채용|제한전형|제한|구분모집|구분채용|전용(?!주차|화장실|승강기|엘리베이터|출입구|좌석|통로|경사로|편의시설|시설)|전형(?!별)|별도채용|별도모집|특별채용|특별전형|단독채용)/,
   /(제한경쟁|구분모집|전용)[(\[<（]?장애인/,
   /장애인에한(함|하여|정)/,
   /장애인만(지원|응시|채용)/,
+  /(?:국가)?등록장애인해당자/,
 ]
 
-// 근거 주변에 이런 말이 있으면 전용이 아니라고 보고 버린다.
-const NEGATIVE = ['비장애인', '동점', '우대','가점', '가산', '결격', '고용촉진', '직업재활', '장애인복지법', '「', '」', '『', '』', '의무고용', '해당없음', '제한없', '구분없', '불문', '미해당', '미적용', '적용안', '제외', '%']
+// 원문 줄 단위(공백·하이픈 보존)에서 모집분야 꼬리표('-장애인)', '_장애인)')로 쓰이는 전용 표현(308233 게임물관리위원회 재발 방지).
+const RAW_DEDICATED_FIELD = /[가-힣A-Za-z0-9]\s*[-–_]\s*(?:중증\s*|경증\s*)?장애인\s*[)\]）]/
+
+// 분명히 전용이 아닌 부정 표현(법령명·괄호는 별도 분리해 의심 후보 구제에 활용).
+const HARD_NEGATIVE = ['비장애인', '동점', '우대', '가점', '가산', '결격', '취업제한', '의무고용', '해당없음', '제한없', '구분없', '불문', '미해당', '미적용', '적용안', '제외', '%']
+const LAW_QUOTE_TOKENS = ['고용촉진', '직업재활', '장애인복지법', '「', '」', '『', '』']
+
+// 근거 주변에 이런 말이 있으면 즉시 확정(yes)은 하지 않는다.
+const NEGATIVE = [...HARD_NEGATIVE, ...LAW_QUOTE_TOKENS]
 
 // 지원서·동의서의 '장애사항 : 장애인에 한함'은 장애인만 그 칸을 적으라는 안내다. 채용 대상 제한이 아니므로 버린다(12-21 강릉·목포·진안의료원 6건 오분류).
-const FORM_FIELD = /장애(인)?(사항|여부|유형|정도|등급|종류|내용)(은|는|란)?[-()\[\]]*$/
+const FORM_FIELD = /장애(인)?(사항|여부|유형|정도|등급|종류|내용|대상)(은|는|란)?[-()\[\]]*$/
+const FACILITY_RE = /주차|화장실|승강기|엘리베이터|출입구|좌석|통로|경사로|편의시설/
+const HELPER_RE = /전담\s*인력|지원사|담당자|도우미|보조인|활동\s*지원|콜택시|이동\s*지원/
+const RECRUIT_CTX_RE = /\d+\s*명|채용|모집|선발|기간제|계약직|공무직|무기계약|청년인턴|체험형|인턴|일반행정|사무|직급/
+
+// 약한 장애 채용 신호(확정은 아니지만 탈락시키지 않고 하이드로젠 원문 검수 대기열로 넘길 의심 후보).
+const SUSPECT_RAW = [
+  /\d+\s*명\s*[(（\[]?[^)\]\n]{0,25}장애인\s*(?:채용|모집)/,
+  /장애인\s*(?:별도|분리)\s*(?:모집|채용|선발)/,
+  /(?:응시|지원)\s*자격\s*[:：|]?\s*[^\n]{0,40}(?:국가\s*)?등록\s*장애인/,
+  /^[§○❍•\-*\s]*(?:국가\s*)?등록\s*장애인\s*(?:해당자|소지자|인\s*자)(?![가-힣])/,
+]
 
 const WINDOW = 16
+const clipLine = (line) => (line.length > 140 ? `${line.slice(0, 140)}…` : line)
 
-// 글 전체에서 근거가 되는 줄을 찾는다. 반환: { evidence } 또는 null
+// 글 전체에서 분명한 전용 근거가 되는 줄을 찾는다. 반환: { evidence } 또는 null
 export const findDedicated = (text) => {
   const lines = String(text ?? '').split(/\r?\n|(?<=[.。])\s/)
   for (const raw of lines) {
     const line = raw.replace(/\s+/g, ' ').trim()
-    if (!line) continue
+    if (!line || /^[-·•※○▸\s]*예\s*[)）:]/.test(line)) continue
     const sq = squash(line)
+    if (RAW_DEDICATED_FIELD.test(line) && !HARD_NEGATIVE.some((w) => sq.includes(w)) && !FACILITY_RE.test(line) && !HELPER_RE.test(line)) {
+      return { evidence: clipLine(line) }
+    }
     for (const re of DEDICATED) {
       const g = new RegExp(re.source, 'g')
       for (const m of sq.matchAll(g)) {
         const around = sq.slice(Math.max(0, m.index - WINDOW), m.index + m[0].length + WINDOW)
         if (NEGATIVE.some((w) => around.includes(w))) continue
         if (/^장애인(에한|만)/.test(m[0]) && FORM_FIELD.test(sq.slice(0, m.index))) continue
-        return { evidence: line.length > 140 ? `${line.slice(0, 140)}…` : line }
+        return { evidence: clipLine(line) }
       }
+    }
+  }
+  return null
+}
+
+// 전용 확정(findDedicated)에는 못 미치지만, 법령 병기 때문에 탈락했거나 모집분야 괄호·자격 표기가 있는 '의심 후보'를 찾는다.
+// 반환된 후보는 바로 게시하지 않고 하이드로젠 사전 컨펌 대기열(hydrogen-pending.json)로 넘긴다.
+export const findSuspect = (text) => {
+  const lines = String(text ?? '').split(/\r?\n|(?<=[.。])\s/)
+  for (const raw of lines) {
+    const line = raw.replace(/\s+/g, ' ').trim()
+    if (!line || !line.includes('장애') || /^[-·•※○▸\s]*예\s*[)）:]/.test(line)) continue
+    if (FACILITY_RE.test(line) || HELPER_RE.test(line)) continue
+    const sq = squash(line)
+    if (HARD_NEGATIVE.some((w) => sq.includes(w))) continue
+    if (FORM_FIELD.test(sq) || /장애(?:사항|여부|유형|정도|등급|종류|대상)/.test(sq)) continue
+
+    // 1) 분명한 전용 표현(DEDICATED)이 있으나 같은 줄에 「장애인복지법」 등 법령명이 함께 적혀 NEGATIVE 에 걸렸던 경우 구제
+    for (const re of DEDICATED) {
+      const g = new RegExp(re.source, 'g')
+      for (const m of sq.matchAll(g)) {
+        const around = sq.slice(Math.max(0, m.index - WINDOW), m.index + m[0].length + WINDOW)
+        if (HARD_NEGATIVE.some((w) => around.includes(w))) continue
+        if (/^장애인(에한|만)/.test(m[0]) && FORM_FIELD.test(sq.slice(0, m.index))) continue
+        return { evidence: clipLine(line) }
+      }
+    }
+
+    // 2) 모집인원·직무 문맥과 함께 쓰인 '(장애인)' / '[장애인]' 표기
+    if (/[(\[（]\s*(?:중증\s*|경증\s*)?장애(?:인)?\s*[)\]）]/.test(line) && RECRUIT_CTX_RE.test(line)) {
+      return { evidence: clipLine(line) }
+    }
+
+    // 3) '1명 장애인 채용', '장애인 별도 모집', '응시자격: 등록장애인' 등 약한 신호
+    if (SUSPECT_RAW.some((re) => re.test(line))) {
+      return { evidence: clipLine(line) }
     }
   }
   return null
@@ -54,21 +115,33 @@ export const rowText = (it) =>
     .filter(Boolean)
     .join('\n')
 
+export const hasRowDisWord = (it) =>
+  /장애/.test(JSON.stringify([it?.prefCn, it?.prefCondCn, it?.aplyQlfcCn, it?.scrnprcdrMthdExpln, it?.recrutPbancTtl, ...stepTitles(it ?? {})]))
+
 // 제외할 제목: 우대 공고, 합격자 발표 같은 지원할 수 없는 글
 const BAD_TITLE = ['우선채용', '우대', '합격자', '최종합격', '결과', '발표']
 export const titleOk = (title) => !BAD_TITLE.some((w) => String(title ?? '').includes(w))
 
-// 1단계: 행 글자로 판정. 반환 { state, evidence, source }
+// 1단계: 행 글자로 판정. 반환 { state: 'yes'|'suspect', evidence, source, ruleVer, hasDisWord }
 export const judgeRow = (it) => {
-  const hit = findDedicated(rowText(it))
-  return hit ? { state: 'yes', evidence: hit.evidence, source: '공고 정보' } : null
+  const rt = rowText(it)
+  const hit = findDedicated(rt)
+  if (hit) return { state: 'yes', evidence: hit.evidence, source: '공고 정보', ruleVer: MIXED_RULE_VER, hasDisWord: true }
+  const sus = findSuspect(rt)
+  if (sus) return { state: 'suspect', evidence: sus.evidence, source: '공고 정보', ruleVer: MIXED_RULE_VER, hasDisWord: true }
+  return null
 }
 
 // 2단계: 첨부 글자로 판정. text 가 비었거나 너무 짧으면 'noText'(이미지 공고 등), 있는데 근거가 없으면 'no'
 export const judgeAttachText = (text, source) => {
-  if (String(text ?? '').replace(/\s+/g, '').length < 80) return { state: 'noText' }
-  const hit = findDedicated(text)
-  return hit ? { state: 'yes', evidence: hit.evidence, source, context: contextOf(text, hit.evidence) } : { state: 'no' }
+  const raw = String(text ?? '')
+  if (raw.replace(/\s+/g, '').length < 80) return { state: 'noText', ruleVer: MIXED_RULE_VER }
+  const hasDisWord = /장애/.test(raw)
+  const hit = findDedicated(raw)
+  if (hit) return { state: 'yes', evidence: hit.evidence, source, context: contextOf(raw, hit.evidence), ruleVer: MIXED_RULE_VER, hasDisWord: true }
+  const sus = findSuspect(raw)
+  if (sus) return { state: 'suspect', evidence: sus.evidence, source, context: contextOf(raw, sus.evidence), ruleVer: MIXED_RULE_VER, hasDisWord: true }
+  return { state: 'no', ruleVer: MIXED_RULE_VER, hasDisWord }
 }
 
 export const toMixedJob = (it, verdict) => ({
@@ -76,12 +149,22 @@ export const toMixedJob = (it, verdict) => ({
   mixed: true,
   mixedEvidence: verdict.evidence,
   mixedSource: verdict.source,
+  ...(verdict.state === 'suspect' ? { suspect: true } : {}),
 })
 
 export const MAX_TRIES = 3
 
 // 판정 결과 저장소(cache) 갱신용: 이미 판정한 공고는 다시 받지 않는다. noText 는 최대 MAX_TRIES 번만 다시 본다.
-export const needsFetch = (entry) => !entry || (entry.state === 'noText' && (entry.tries ?? 0) < MAX_TRIES)
+// recheckStale=true 일 때는 규칙 버전(ruleVer)이 올라간 과거 'no' 캐시 중 '장애' 단어가 있었던 위험군만 선별 재검증한다(하이드로젠이 이미 기각·제외한 항목은 제외).
+export const needsFetch = (entry, { recheckStale = false, ruleVer = MIXED_RULE_VER, rowHasDisWord = false } = {}) => {
+  if (!entry) return true
+  if (entry.state === 'noText') return (entry.tries ?? 0) < MAX_TRIES
+  if (recheckStale && entry.state === 'no' && entry.hydrogen !== '아님' && entry.hydrogen !== '제외' && (entry.ruleVer ?? 1) < ruleVer) {
+    if (entry.hasDisWord === true) return true
+    if (entry.hasDisWord === undefined && rowHasDisWord) return true
+  }
+  return false
+}
 
 // 오늘 이후 마감이고 모두품이 이미 올리는 공고가 아닌 후보를 고른다. 장애 언급이 있는 공고를 먼저, 그다음 최신순.
 export const pickCandidates = (rows, { today, excludeIds = new Set() }) => {

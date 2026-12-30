@@ -87,3 +87,72 @@ test('gateItems & applyHydrogenResults: 경증 한정 표현을 유지하고 단
   assert.equal(out.jobsData.items.find((x) => x.id === 'm-2').mildOnly, true)
   assert.equal(out.jobsData.items.find((x) => x.id === 'm-3').mildOnly, undefined)
 })
+
+test('applyHydrogenResults: 전용 확정 시 출구(evidence-gate) 근거 직결·혼합 직무 슬라이싱·정책 제외(미화) 분리를 수행한다', async () => {
+  const { evidenceFor } = await import('./evidence-lib.mjs')
+  const out = applyHydrogenResults(
+    [
+      {
+        id: '308233',
+        verdict: '전용',
+        quote: '⑤기간제근로자(확률형아이템조사 -장애인) 2 / 국가등록장애인 해당자',
+        reason: '장애인 별도 모집 2명',
+        mixedFields: ['⑤기간제근로자(확률형아이템조사 -장애인) 2명 (부산)'],
+        hires: 2,
+        region: '부산',
+      },
+      {
+        id: 'kead-218617',
+        verdict: '전용',
+        mildOnly: true,
+        quote: '총 1명 (고양시음악창작소 1명 장애인 채용)',
+        reason: '경증 장애인 채용 1명',
+      },
+      {
+        id: 'jobaba-94411',
+        verdict: '아님',
+        quote: '환경미화원 장애인 제한경쟁 1명',
+        reason: '청소·미화 직종 제외',
+      },
+    ],
+    {
+      jobsData: { items: [] },
+      confirmedData: { items: {} },
+      pendingData: {
+        items: [
+          { id: '308233', title: '2027년 제1차 직원 채용 공고', org: '게임물관리위원회', region: '서울,대구,부산', hires: 38, end: '2027-01-04', url: 'https://job.alio.go.kr/recruitview.do?idx=308233', mixed: true, suspect: true, disabledOnly: true },
+          { id: 'kead-218617', title: '고양문화재단 사무직원 채용', org: '고양문화재단', end: '2027-01-05', url: 'https://www.artgy.or.kr/1', source: 'KEAD', disabledOnly: true },
+          { id: 'jobaba-94411', title: '경기테크노파크 미화원(장애인 제한경쟁) 채용', org: '경기테크노파크', end: '2027-01-05', url: 'https://jobaba.net/1', disabledOnly: true },
+        ],
+      },
+      hideData: { items: [] },
+      logData: {},
+      queueData: { items: [] },
+      mixedCacheData: { items: {} },
+      alioMixedData: { items: { '308233': { state: 'suspect', end: '2027-01-04' } } },
+      evidenceData: { items: {} },
+      today: '2026-12-30',
+      nowIso: '2026-12-30T12:00:00.000Z',
+    },
+  )
+
+  // 1) 혼합 공고 직무 슬라이싱(38명 -> 2명, 부산) 및 suspect 해제 + evidence-gate 통과
+  const j308233 = out.jobsData.items.find((x) => x.id === '308233')
+  assert.equal(j308233.hires, 2)
+  assert.equal(j308233.region, '부산')
+  assert.equal(j308233.suspect, undefined)
+  assert.equal(j308233.mixedSliced, true)
+  assert.ok(evidenceFor(j308233, out.evidenceData.items))
+  assert.equal(out.alioMixedData.items['308233'].state, 'yes')
+
+  // 2) 고양문화재단 유형: disabledEvidence 와 근거 장부에 quote 가 직결되어 evidence-gate 에서 튕기지 않음
+  const jKead = out.jobsData.items.find((x) => x.id === 'kead-218617')
+  assert.ok(jKead.disabledEvidence.includes('1명 장애인 채용'))
+  assert.ok(evidenceFor(jKead, out.evidenceData.items))
+
+  // 3) 미화원 공고: 제목에 '장애인 제한경쟁'이 있어도 보호 규칙 때문에 애매로 남지 않고 정책 제외(excluded)로 즉시 분리됨
+  assert.deepEqual(out.summary.excluded, ['jobaba-94411'])
+  assert.deepEqual(out.summary.downgraded, [])
+  assert.equal(out.pendingData.items.length, 0)
+  assert.equal(out.hideData.items.find((x) => x.id === 'jobaba-94411').policyExcluded, true)
+})

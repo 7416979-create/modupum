@@ -45,8 +45,10 @@ export const splitBlank = (items, pending, today) => {
 }
 
 // 수집 때 새로 만든 공고(fresh)에 이전 공고(prev)의 검증된 요약·내부 표시를 옮긴다. 요약이 사라지면 안 된다.
+// 혼합(mixed) 공고에서 장애인 직무 단위로 분리·검증한 인원·근무지·직무목록(mixedFields·mixedSliced)도 전체 공고 값으로 덮어써지지 않게 유지한다.
 export const carryVerified = (fresh, prev) => {
   if (!prev || prev.verified !== true || !prev.easy) return fresh
+  const keepMixedSlice = prev.mixed === true && (prev.mixedSliced === true || (Array.isArray(prev.mixedFields) && prev.mixedFields.length > 0))
   return {
     ...fresh,
     verified: true,
@@ -54,6 +56,15 @@ export const carryVerified = (fresh, prev) => {
     ...(prev.auto ? { auto: prev.auto } : {}),
     ...(prev.mildOnly === true ? { mildOnly: true } : {}),
     ...(prev.urlFixed ? { url: prev.url, urlFixed: true } : {}),
+    ...(keepMixedSlice
+      ? {
+          ...(Array.isArray(prev.mixedFields) ? { mixedFields: prev.mixedFields } : {}),
+          ...(prev.mixedEvidence ? { mixedEvidence: prev.mixedEvidence } : {}),
+          ...(prev.hires != null ? { hires: prev.hires } : {}),
+          ...(prev.region ? { region: prev.region } : {}),
+          mixedSliced: true,
+        }
+      : {}),
   }
 }
 

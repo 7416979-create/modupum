@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { basisText, textEvidence, titleEvidence, evidenceFor, gateByEvidence, isCleaningJob } from './evidence-lib.mjs'
 
 test('분명한 전용 표현만 근거로 인정한다', () => {
-  for (const s of ['장애인 제한경쟁', '장애인특별전형', '[경증장애인만 채용] 이 아닌 본문: 장애인만 지원 가능', '「법」에 따른 장애인인 자', '기능직(장애인/4h) 채용', '환경정비 1명 장애인 제한경쟁', '행정(공통)(계약직_장애인제한)', '기간제(장애인 제한) 1명']) assert.ok(textEvidence(s), s)
+  for (const s of ['장애인 제한경쟁', '장애인특별전형', '[경증장애인만 채용] 이 아닌 본문: 장애인만 지원 가능', '「법」에 따른 장애인인 자', '기능직(장애인/4h) 채용', '환경정비 1명 장애인 제한경쟁', '행정(공통)(계약직_장애인제한)', '기간제(장애인 제한) 1명', '⑤기간제근로자(확률형아이템조사 -장애인) 2', '국가등록장애인 해당자', '총 1명 (고양시음악창작소 1명 장애인 채용)']) assert.ok(textEvidence(s), s)
   for (const s of ['- 장애인 증빙 서류 제출(필수)', '장애인 우대', '장애인 전형 가산점', '[장애인만 채용]', '다음 게시물 - 환경관리원(장애인만채용)', '예) 공개경쟁채용, 제한경쟁채용(장애인)', '「장애인고용촉진 및 직업재활법」에 따른 장애인']) assert.equal(textEvidence(s), '', s)
 })
 

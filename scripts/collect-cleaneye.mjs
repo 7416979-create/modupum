@@ -11,7 +11,7 @@ import { loadHolidays, jobCollectDecision, isForced } from './workday-lib.mjs'
 import { writeCopy, cleanupCopies, copyUrl, COPY_DIR } from './cleaneye-copy-lib.mjs'
 import { enqueueSave } from './review-lib.mjs'
 import { normOrg, normTitle } from './dedupe-lib.mjs'
-import { findDedicated, needsFetch, pruneCache } from './mixed-lib.mjs'
+import { findDedicated, findSuspect, needsFetch, pruneCache, MIXED_RULE_VER } from './mixed-lib.mjs'
 import { judgeAttachFiles } from './mixed-run.mjs'
 import { contextOf } from './gpt-judge.mjs'
 import {
@@ -221,7 +221,7 @@ async function main() {
       continue
     }
     let ce = mixedCache[row.id]
-    const needConfirm = ce?.state === 'yes' || ce?.state === 'gptWait' || needsFetch(ce)
+    const needConfirm = ce?.state === 'yes' || ce?.state === 'gptWait' || needsFetch(ce, { recheckStale: true, ruleVer: MIXED_RULE_VER, rowHasDisWord: /장애/.test(row.title) })
     if (needConfirm) {
       if (mixedHalted || mixedFetched >= MAX_MIXED_SCAN || Date.now() - mixedStarted > MIXED_BUDGET_MS) {
         mixedStats.미확인대기 += 1
@@ -258,9 +258,10 @@ async function main() {
       if (ce?.state === 'yes' && (ce.gpt === '전용' || ce.hydrogen === '전용')) {
         verdict = { state: 'yes', evidence: ce.evidence, source: ce.source || '클린아이 첨부', ...(ce.gpt ? { gpt: ce.gpt } : {}), ...(ce.hydrogen ? { hydrogen: ce.hydrogen } : {}) }
       } else {
-        const hit = findDedicated(detailTextForJudge(d))
+        const detailText = detailTextForJudge(d)
+        const hit = findDedicated(detailText) ?? findSuspect(detailText)
         verdict = hit
-          ? { state: 'yes', evidence: hit.evidence, source: '클린아이 공고 정보', context: contextOf(Object.entries(d).map(([k, v]) => `${k}: ${v}`).join('\n'), hit.evidence) }
+          ? { state: 'yes', evidence: hit.evidence, source: '클린아이 공고 정보', context: contextOf(Object.entries(d).map(([k, v]) => `${k}: ${v}`).join('\n'), hit.evidence), ruleVer: MIXED_RULE_VER, hasDisWord: true }
           : await judgeAttachFiles(parseAttachLinks(html), fetchCleaneyeAttach, { sleepMs: WAIT })
         if (verdict.state === 'halt') {
           mixedHalted = true
@@ -270,12 +271,12 @@ async function main() {
         }
         mixedStats.첨부확인 += 1
       }
-      // 제목에는 없고 본문·첨부에서만 근거를 찾은 공고는 바로 올리지 않고 일일 하이드로젠(20:00) 검토 대기로 보낸다(GPT 미사용).
-      if (verdict.state === 'yes' && !verdict.gpt && !verdict.hydrogen) {
-        verdict = { state: 'review', evidence: verdict.evidence, source: verdict.source || '클린아이 첨부', title: row.title, why: '일일 하이드로젠 검토 대기' }
+      // 제목에는 없고 본문·첨부에서만 근거(또는 의심 후보)를 찾은 공고는 바로 올리지 않고 하이드로젠 검토 대기로 보낸다(GPT 미사용).
+      if ((verdict.state === 'yes' || verdict.state === 'suspect') && !verdict.gpt && !verdict.hydrogen) {
+        verdict = { state: 'review', evidence: verdict.evidence, source: verdict.source || '클린아이 첨부', title: row.title, why: '일일 하이드로젠 검토 대기', ruleVer: MIXED_RULE_VER, hasDisWord: true }
         console.log(`[하이드로젠 대기] ${row.id} ${row.title}: ${verdict.evidence.slice(0, 60)}`)
       }
-      ce = { ...verdict, end: row.end, tries: verdict.state === 'noText' ? (ce?.tries ?? 0) + 1 : 0, checkedAt: today }
+      ce = { ...verdict, ruleVer: MIXED_RULE_VER, hasDisWord: Boolean(verdict.hasDisWord || /장애/.test(row.title) || /장애/.test(detailTextForJudge(d))), end: row.end, tries: verdict.state === 'noText' ? (ce?.tries ?? 0) + 1 : 0, checkedAt: today }
       mixedCache[row.id] = ce
       if (ce.state === 'yes') {
         if (!names) names = await fetchNames()

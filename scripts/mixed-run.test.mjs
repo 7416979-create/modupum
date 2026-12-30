@@ -62,3 +62,36 @@ test('judgeAttachFiles: HTTP 429(halt) 시 다음 첨부를 부르지 않고 hal
   assert.equal(v.state, 'halt')
   assert.equal(calls, 1)
 })
+
+test('의심 후보(suspect)는 하이드로젠 게이트 전달용 후보에 포함되고, 구버전(ruleVer=1) 장애 언급 탈락 캐시는 자동 재검증된다', async () => {
+  const { writeFileSync } = await import('node:fs')
+  writeFileSync(
+    process.env.MIXED_CACHE_FILE,
+    JSON.stringify({
+      updatedAt: '2026-11-04',
+      items: {
+        '30': { state: 'no', end: '2026-11-19', tries: 0, checkedAt: '2026-11-04' },
+        '31': { state: 'no', end: '2026-11-19', tries: 0, checkedAt: '2026-11-04' },
+      },
+    }),
+  )
+  let detailCalls = []
+  const getDetail = async (sn) => {
+    detailCalls.push(sn)
+    return {
+      steps: [{ recrutPbancTtl: '일반행정(장애인) 기간제 1명' }],
+      files: [],
+    }
+  }
+  const r = await collectMixed(
+    [
+      row(30, { prefCn: '장애, 지역인재' }), // 장애 언급이 있던 구버전 no 캐시 -> 재검증 대상
+      row(31), // 장애 언급이 전혀 없던 구버전 no 캐시 -> 재호출 생략
+    ],
+    { today: '2026-11-05', getDetail, log: () => {} },
+  )
+  assert.deepEqual(detailCalls, ['30'])
+  assert.deepEqual(r.jobs.map((j) => j.id), ['30'])
+  assert.equal(r.jobs[0].suspect, true)
+  assert.equal(r.stats.의심후보, 1)
+})

@@ -1,5 +1,6 @@
-// 하이드로젠 판정 결과 적용(12-22): scripts/hydrogen-result.json 을 읽어
-// - 전용(원문 인용 4자 이상): hydrogen-confirmed.json 등록 + public/data/jobs.json 게시 + 대기열/캐시 확정
+// 하이드로젠 판정 결과 적용(12-22, 12-30 근거 직결·정책제외 분리 확장): scripts/hydrogen-result.json 을 읽어
+// - 전용(원문 인용 4자 이상): hydrogen-confirmed.json + jobs.json(disabledEvidence/mixedEvidence 직결) + evidence.json 장부 + 캐시 확정
+// - 제외(청소·미화·연주단 등 운영 방침 제외): 보호 규칙 강등 없이 policyExcluded 숨김·통계 분리
 // - 아님(수동/제목 보호 제외): ai-review-hide.json 숨김 + jobs.json/대기열 제외 + 캐시 'no'
 // - 애매: 게시하지 않고 대기 상태 유지
 // 사용: node scripts/hydrogen-apply.mjs [--dry-run]
@@ -7,21 +8,39 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { isDisabledOnlyTitle } from './gojobs-lib.mjs'
 import {
   JOBS_FILE, LOG_FILE, HIDE_FILE, QUEUE_FILE, DEDICATED_RE,
-  readJsonOr, loadManualIds, removeHidden,
+  readJsonOr, loadManualIds, removeHidden, isArtMember,
 } from './ai-review-lib.mjs'
 import { CONFIRMED_FILE, PENDING_FILE } from './hydrogen-gate.mjs'
 import { confirmedJobs } from './review-lib.mjs'
+import { isCleaningJob, textEvidence } from './evidence-lib.mjs'
+import { MIXED_RULE_VER } from './mixed-lib.mjs'
 
 export const RESULT_FILE = process.env.HYDROGEN_RESULT_FILE || new URL('./hydrogen-result.json', import.meta.url)
 export const MIXED_CACHE_FILE = process.env.CLEANEYE_MIXED_CACHE_FILE || new URL('./cleaneye-mixed-cache.json', import.meta.url)
-const VERDICTS = new Set(['전용', '아님', '애매'])
+export const ALIO_MIXED_CACHE_FILE = process.env.MIXED_CACHE_FILE || new URL('./mixed-cache.json', import.meta.url)
+export const EVIDENCE_FILE = process.env.EVIDENCE_LEDGER_FILE || new URL('./evidence.json', import.meta.url)
+const VERDICTS = new Set(['전용', '아님', '애매', '제외'])
 const MILD_ONLY_RE = /경증\s*(?:장애인)?\s*(?:만\s*(?:채용|지원|응시|모집|선발|가능)|(?:으로|에)\s*한정|한정|제한\s*채용)/
 const normLen = (s) => String(s ?? '').replace(/\s+/g, '').length
 const byEnd = (a, b) => String(a?.end ?? '').localeCompare(String(b?.end ?? ''))
 
 export const applyHydrogenResults = (
   results,
-  { jobsData, confirmedData, pendingData, hideData, logData, queueData, mixedCacheData, manualIds = new Set(), rules = null, today, nowIso },
+  {
+    jobsData,
+    confirmedData,
+    pendingData,
+    hideData,
+    logData,
+    queueData,
+    mixedCacheData,
+    alioMixedData = { items: {} },
+    evidenceData = { items: {} },
+    manualIds = new Set(),
+    rules = null,
+    today,
+    nowIso,
+  },
 ) => {
   const jobs = [...(Array.isArray(jobsData?.items) ? jobsData.items : [])]
   const jobById = new Map(jobs.map((j) => [j.id, j]))
@@ -32,6 +51,8 @@ export const applyHydrogenResults = (
   const log = { ...(logData && typeof logData === 'object' ? logData : {}) }
   const queueItems = [...(Array.isArray(queueData?.items) ? queueData.items : [])]
   const mixedItems = { ...(mixedCacheData?.items && typeof mixedCacheData.items === 'object' ? mixedCacheData.items : {}) }
+  const alioMixedItems = { ...(alioMixedData?.items && typeof alioMixedData.items === 'object' ? alioMixedData.items : {}) }
+  const ledger = { ...(evidenceData?.items && typeof evidenceData.items === 'object' ? evidenceData.items : {}) }
 
   // 확정 공고용 변환(review-queue 항목이 jobs.json 에 없을 때)
   const queueConfirmedMap = new Map(
@@ -43,7 +64,7 @@ export const applyHydrogenResults = (
     }).map((j) => [j.id, j]),
   )
 
-  const summary = { confirmed: [], hidden: [], pending: [], downgraded: [] }
+  const summary = { confirmed: [], hidden: [], excluded: [], pending: [], downgraded: [] }
 
   for (const raw of results) {
     if (!raw?.id || !VERDICTS.has(raw.verdict)) continue
@@ -54,9 +75,15 @@ export const applyHydrogenResults = (
     const existingJob = jobById.get(id)
     const targetTitle = pendingItem?.title || existingJob?.title || mixedItems[id]?.title || ''
     const targetOrg = pendingItem?.org || existingJob?.org || ''
-    const targetEnd = pendingItem?.end || existingJob?.end || mixedItems[id]?.end || ''
+    const targetEnd = pendingItem?.end || existingJob?.end || mixedItems[id]?.end || alioMixedItems[id]?.end || ''
+    const probeJob = pendingItem || existingJob || { id, title: targetTitle, disabledEvidence: quote }
+    const policyExcludedTarget = isCleaningJob(probeJob) || isArtMember(targetTitle)
 
     let verdict = raw.verdict
+    // 청소·미화·연주단 등 운영 방침 제외 직종은 '전용'/'아님'/'제외' 어느 쪽으로 들어와도 보호 규칙 강등 없이 '제외'로 처리한다.
+    if (policyExcludedTarget && (verdict === '제외' || verdict === '아님' || verdict === '전용')) {
+      verdict = '제외'
+    }
     if (verdict === '전용' && normLen(quote) < 4) {
       verdict = '애매'
       summary.downgraded.push(`${id}(인용문 부족)`)
@@ -69,17 +96,56 @@ export const applyHydrogenResults = (
       }
     }
 
-    log[id] = { verdict, reason, quote, title: targetTitle, at: nowIso, by: 'hydrogen' }
+    log[id] = {
+      verdict,
+      reason,
+      quote,
+      title: targetTitle,
+      at: nowIso,
+      by: 'hydrogen',
+      ...(verdict === '제외' ? { policyExcluded: true } : {}),
+    }
 
     if (verdict === '전용') {
       const isMild = raw.mildOnly === true || MILD_ONLY_RE.test(`${quote} ${reason} ${targetTitle}`)
       confirmed[id] = { at: today, verdict: '전용', quote, reason, org: targetOrg, title: targetTitle, end: targetEnd, ...(isMild ? { mildOnly: true } : {}) }
       let itemToPublish = pendingItem || existingJob || queueConfirmedMap.get(id)
       if (itemToPublish) {
-        itemToPublish = {
-          ...itemToPublish,
-          ...(isMild ? { mildOnly: true } : {}),
-          ...(!itemToPublish.region && raw.region ? { region: String(raw.region).trim() } : {}),
+        const nextItem = { ...itemToPublish }
+        delete nextItem.suspect
+        if (isMild) nextItem.mildOnly = true
+        // 혼합(mixed) 공고 직무 단위 슬라이싱 정보 반영
+        if (Array.isArray(raw.mixedFields) && raw.mixedFields.length > 0) {
+          nextItem.mixed = true
+          nextItem.mixedFields = raw.mixedFields.map((x) => String(x).trim()).filter(Boolean)
+          nextItem.mixedSliced = true
+        }
+        if (typeof raw.hires === 'number' && raw.hires > 0 && (nextItem.mixed === true || nextItem.hires == null)) {
+          nextItem.hires = raw.hires
+          if (nextItem.mixed === true) nextItem.mixedSliced = true
+        }
+        if (raw.region && (!nextItem.region || nextItem.mixed === true)) {
+          nextItem.region = String(raw.region).trim()
+          if (nextItem.mixed === true) nextItem.mixedSliced = true
+        }
+        // 출구(evidence-gate)와 근거 단일 파이프 직결: 확정 인용문을 공고 데이터에도 기록
+        if (quote) {
+          if (nextItem.mixed === true) {
+            if (!textEvidence(nextItem.mixedEvidence)) {
+              nextItem.mixedEvidence = nextItem.mixedEvidence ? `${nextItem.mixedEvidence} / ${quote}`.slice(0, 140) : quote
+            }
+          } else if (!textEvidence(nextItem.disabledEvidence)) {
+            nextItem.disabledEvidence = quote
+          }
+        }
+        itemToPublish = nextItem
+      }
+      if (quote && textEvidence(quote) && ledger[id]?.by !== 'user') {
+        ledger[id] = {
+          quote,
+          ...(itemToPublish?.url ? { url: itemToPublish.url } : {}),
+          by: 'hydrogen',
+          at: today,
         }
       }
       if (itemToPublish && (!itemToPublish.end || itemToPublish.end >= today)) {
@@ -87,7 +153,10 @@ export const applyHydrogenResults = (
       }
       pendingMap.delete(id)
       if (mixedItems[id]) {
-        mixedItems[id] = { ...mixedItems[id], state: 'yes', hydrogen: '전용', why: reason || quote }
+        mixedItems[id] = { ...mixedItems[id], state: 'yes', hydrogen: '전용', why: reason || quote, ruleVer: MIXED_RULE_VER }
+      }
+      if (alioMixedItems[id]) {
+        alioMixedItems[id] = { ...alioMixedItems[id], state: 'yes', evidence: alioMixedItems[id].evidence || quote, hydrogen: '전용', ruleVer: MIXED_RULE_VER }
       }
       for (let i = 0; i < queueItems.length; i += 1) {
         if (queueItems[i].id === id) {
@@ -95,6 +164,25 @@ export const applyHydrogenResults = (
         }
       }
       summary.confirmed.push(id)
+    } else if (verdict === '제외') {
+      pendingMap.delete(id)
+      jobById.delete(id)
+      if (!hideIds.has(id)) {
+        hideIds.add(id)
+        hideItems.push({ id, title: targetTitle, reason: reason || '운영 방침에 따른 제외 직종', quote, at: nowIso, by: 'hydrogen', policyExcluded: true })
+      }
+      if (mixedItems[id]) {
+        mixedItems[id] = { ...mixedItems[id], state: 'excluded', hydrogen: '제외', why: reason || '운영 방침 제외', ruleVer: MIXED_RULE_VER }
+      }
+      if (alioMixedItems[id]) {
+        alioMixedItems[id] = { ...alioMixedItems[id], state: 'excluded', hydrogen: '제외', ruleVer: MIXED_RULE_VER }
+      }
+      for (let i = 0; i < queueItems.length; i += 1) {
+        if (queueItems[i].id === id) {
+          queueItems[i] = { ...queueItems[i], status: 'excluded', judge: 'hydrogen', judgedAt: nowIso, verdict: reason || '운영 방침 제외' }
+        }
+      }
+      summary.excluded.push(id)
     } else if (verdict === '아님') {
       pendingMap.delete(id)
       jobById.delete(id)
@@ -103,7 +191,10 @@ export const applyHydrogenResults = (
         hideItems.push({ id, title: targetTitle, reason, quote, at: nowIso, by: 'hydrogen' })
       }
       if (mixedItems[id]) {
-        mixedItems[id] = { ...mixedItems[id], state: 'no', hydrogen: '아님', why: reason || quote }
+        mixedItems[id] = { ...mixedItems[id], state: 'no', hydrogen: '아님', why: reason || quote, ruleVer: MIXED_RULE_VER }
+      }
+      if (alioMixedItems[id]) {
+        alioMixedItems[id] = { ...alioMixedItems[id], state: 'no', hydrogen: '아님', ruleVer: MIXED_RULE_VER }
       }
       for (let i = 0; i < queueItems.length; i += 1) {
         if (queueItems[i].id === id) {
@@ -144,6 +235,8 @@ export const applyHydrogenResults = (
     logData: log,
     queueData: { ...queueData, lastRunAt: nowIso, items: queueItems },
     mixedCacheData: { ...mixedCacheData, updatedAt: today, items: mixedItems },
+    alioMixedData: { ...alioMixedData, updatedAt: today, ruleVer: MIXED_RULE_VER, items: alioMixedItems },
+    evidenceData: { ...evidenceData, items: ledger },
   }
 }
 
@@ -159,7 +252,7 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, '
   const results = JSON.parse(m[0])
   const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10)
   const nowIso = new Date().toISOString()
-  const [jobsData, confirmedData, pendingData, hideData, logData, queueData, mixedCacheData, manualIds, rules] = await Promise.all([
+  const [jobsData, confirmedData, pendingData, hideData, logData, queueData, mixedCacheData, alioMixedData, evidenceData, manualIds, rules] = await Promise.all([
     readJsonOr(JOBS_FILE, { items: [] }),
     readJsonOr(CONFIRMED_FILE, { items: {} }),
     readJsonOr(PENDING_FILE, { items: [] }),
@@ -167,13 +260,31 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, '
     readJsonOr(LOG_FILE, {}),
     readJsonOr(QUEUE_FILE, { lastRunAt: null, items: [] }),
     readJsonOr(MIXED_CACHE_FILE, { items: {} }),
+    readJsonOr(ALIO_MIXED_CACHE_FILE, { items: {} }),
+    readJsonOr(EVIDENCE_FILE, { note: '근거 장부. by: page · code · hydrogen · user. quote 는 원문 글자 그대로.', items: {} }),
     loadManualIds(),
     readJsonOr(new URL('./keywords.json', import.meta.url), null),
   ])
-  const out = applyHydrogenResults(results, { jobsData, confirmedData, pendingData, hideData, logData, queueData, mixedCacheData, manualIds, rules, today, nowIso })
-  console.log(`하이드로젠 적용: 확정 ${out.summary.confirmed.length}건, 숨김 ${out.summary.hidden.length}건, 대기 ${out.summary.pending.length}건${out.summary.downgraded.length ? ` (보호/보류 전환: ${out.summary.downgraded.join(', ')})` : ''}`)
+  const out = applyHydrogenResults(results, {
+    jobsData,
+    confirmedData,
+    pendingData,
+    hideData,
+    logData,
+    queueData,
+    mixedCacheData,
+    alioMixedData,
+    evidenceData,
+    manualIds,
+    rules,
+    today,
+    nowIso,
+  })
+  console.log(
+    `하이드로젠 적용: 확정 ${out.summary.confirmed.length}건, 숨김 ${out.summary.hidden.length}건, 정책제외 ${out.summary.excluded.length}건, 대기 ${out.summary.pending.length}건${out.summary.downgraded.length ? ` (보호/보류 전환: ${out.summary.downgraded.join(', ')})` : ''}`,
+  )
   if (!dry) {
-    const save = (f, d) => writeFile(f, `${JSON.stringify(d, null, 2)}\n`)
+    const save = (f, d, sp = 2) => writeFile(f, `${JSON.stringify(d, null, sp)}\n`)
     await Promise.all([
       save(JOBS_FILE, out.jobsData),
       save(CONFIRMED_FILE, out.confirmedData),
@@ -182,6 +293,8 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, '
       save(LOG_FILE, out.logData),
       save(QUEUE_FILE, out.queueData),
       save(MIXED_CACHE_FILE, out.mixedCacheData),
+      save(ALIO_MIXED_CACHE_FILE, out.alioMixedData, 1),
+      save(EVIDENCE_FILE, out.evidenceData),
     ])
   }
 }

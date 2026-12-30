@@ -126,6 +126,14 @@ test('수집 때 검증된 요약과 자동 표시가 사라지지 않는다', (
   assert.equal(out.mildOnly, true)
   assert.equal(out.url, 'fixed')
   assert.deepEqual(carryVerified({ id: '2' }, undefined), { id: '2' })
+  // 혼합(mixed) 공고의 장애인 직무 슬라이싱(인원·근무지·직무목록)은 재수집 시 전체 공고 값으로 덮어써지지 않는다
+  const prevMixed = { id: '308233', mixed: true, verified: true, easy, hires: 2, region: '부산', mixedFields: ['확률형아이템조사 -장애인 2명'], mixedEvidence: '국가등록장애인 해당자' }
+  const freshMixed = { id: '308233', mixed: true, hires: 38, region: '서울,대구,부산,충남,전남광주', mixedEvidence: '짧은근거' }
+  const keptMixed = carryVerified(freshMixed, prevMixed)
+  assert.equal(keptMixed.hires, 2)
+  assert.equal(keptMixed.region, '부산')
+  assert.deepEqual(keptMixed.mixedFields, ['확률형아이템조사 -장애인 2명'])
+  assert.equal(keptMixed.mixedSliced, true)
 })
 
 test('KEAD 재수집에도 자동 요약이 유지된다', () => {
