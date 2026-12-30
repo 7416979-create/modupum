@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30 13:49",
+  "updatedAt": "2026-12-30 14:11",
   "items": [
     {
       "id": "gojobs-403385",
@@ -13,7 +13,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-30 13:48"
+      "copiedAt": "2026-12-30 14:07"
     },
     {
       "id": "korea-403636",
@@ -46,7 +46,26 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-30 13:48"
+      "copiedAt": "2026-12-30 14:07"
+    },
+    {
+      "id": "korea-403692",
+      "title": "2027년도 기간제근로자(정치자금 회계 안내요원) 장애인 제한경쟁채용 공고",
+      "org": "중앙선거관리위원회 서울특별시선거관리위원회",
+      "region": "",
+      "hires": null,
+      "start": "",
+      "end": "2027-01-06",
+      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403692",
+      "disabledOnly": true,
+      "source": "정책브리핑",
+      "reviewed": {
+        "verdict": "확실",
+        "judge": "rule",
+        "evidence": "2027년도 기간제근로자(정치자금 회계 안내요원) 장애인 제한경쟁채용 공고",
+        "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403692",
+        "judgedAt": "2026-12-30T05:10:58.415Z"
+      }
     },
     {
       "id": "gojobs-403375",
@@ -60,7 +79,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-30 13:48"
+      "copiedAt": "2026-12-30 14:07"
     },
     {
       "id": "korea-403646",
