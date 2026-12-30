@@ -1,7 +1,23 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "items": [
+    {
+      "id": "mohw-notice-1493390",
+      "title": "장애인 개인예산제 시범사업(4차년도) 지역선정 공모 결과 공고",
+      "summary": "장애인 개인예산제 시범사업(4차년도) 지역선정 공모 결과 공고",
+      "source": "보건복지부 공고",
+      "date": "2026-12-30",
+      "url": "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1493390"
+    },
+    {
+      "id": "korea-press-156795943",
+      "title": "한국 장애인 고용공단, 주거지원으로 발달 장애인 직업훈련 기회 넓힌다",
+      "summary": "한국 장애인 고용공단, 주거지원으로 발달 장애인 직업훈련 기회 넓힌다",
+      "source": "정책브리핑 보도자료(고용노동부)",
+      "date": "2026-12-30",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795943"
+    },
     {
       "id": "mohw-1493370",
       "title": "어디 살든 충분한 의료·요양·돌봄 보장",
@@ -2734,33 +2750,6 @@
       "relevance": "참고소식",
       "subTag": "개발원 소식",
       "briefCheckedAt": "2026-12-08"
-    },
-    {
-      "id": "koddi-press-7430835",
-      "title": "개발원 부산센터, ‘하나되는 학마을잔치’서 퀴즈로 발달장애 이해 도와",
-      "summary": "개발원 부산센터, ‘하나되는 학마을잔치’서 퀴즈로 발달장애 이해 도와",
-      "source": "한국장애인개발원 보도자료",
-      "date": "2026-11-10",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430835&brdType=PRESS",
-      "license": "KOGL_4_LINK_ONLY",
-      "category": "돌봄·활동지원",
-      "relevance": "참고소식",
-      "subTag": "개발원 소식",
-      "briefCheckedAt": "2026-12-08"
-    },
-    {
-      "id": "koddi-press-7430833",
-      "title": "발달장애인 행동통제보다 이해와 예방을",
-      "summary": "발달장애인 행동통제보다 이해와 예방을",
-      "source": "한국장애인개발원 보도자료",
-      "date": "2026-11-10",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430833&brdType=PRESS",
-      "license": "KOGL_4_LINK_ONLY",
-      "category": "돌봄·활동지원",
-      "relevance": "참고소식",
-      "subTag": "개발원 소식",
-      "briefCheckedAt": "2026-12-08"
     }
-  ],
-  "briefUpdatedAt": "2026-12-29"
+  ]
 }

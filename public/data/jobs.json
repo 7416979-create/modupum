@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-30 10:31",
+  "updatedAt": "2026-12-30 10:36",
   "items": [
     {
       "id": "308335",
@@ -266,7 +266,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-30 01:51",
+      "copiedAt": "2026-12-30 10:35",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 30일 18시까지 (방문 및 등기우편 접수 마감일 18시까지 도착에 한하여 유효해요)",
@@ -306,7 +306,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-30 01:51",
+      "copiedAt": "2026-12-30 10:35",
       "verified": true,
       "easy": {
         "언제까지": "2026년 12월 30일(수) 18:00까지",
@@ -893,7 +893,7 @@
       "disabledOnly": true,
       "orgType": "교육청",
       "source": "나라일터",
-      "copiedAt": "2026-12-30 01:51",
+      "copiedAt": "2026-12-30 10:35",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 4일(월) 오전 9시 30분까지 접수해요.",
@@ -1099,7 +1099,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-30 01:51",
+      "copiedAt": "2026-12-30 10:35",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 6일까지 접수해요.",
@@ -1174,7 +1174,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-30 01:51",
+      "copiedAt": "2026-12-30 10:35",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 7일(목)까지예요.",
@@ -1211,7 +1211,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-30 01:51",
+      "copiedAt": "2026-12-30 10:35",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 7일(목) 18:00까지",
@@ -1562,6 +1562,17 @@
       }
     },
     {
+      "id": "308474",
+      "title": "인천혈액원 비정규직 한시적근로자 사무보조원(장애인) 제한경쟁채용 모집 공고",
+      "org": "대한적십자사",
+      "region": "인천",
+      "hires": 1,
+      "start": "2026-12-29",
+      "end": "2027-01-13",
+      "url": "https://www.bloodinfo.net/knrcbs/na/ntt/selectNttInfo.do?mi=1088&bbsId=1044&nttSn=562515",
+      "disabledOnly": true
+    },
+    {
       "id": "kead-218521",
       "title": "[광주지역본부]광주고등법원 공무직 장애인근로자 채용공고(환경관리원-장애인만채용)",
       "org": "광주고등법원",
@@ -1601,19 +1612,7 @@
         "model": "gemini-3.5-flash",
         "trialUntil": "2026-11-12"
       }
-    },
-    {
-      "id": "308474",
-      "title": "인천혈액원 비정규직 한시적근로자 사무보조원(장애인) 제한경쟁채용 모집 공고",
-      "org": "대한적십자사",
-      "region": "인천",
-      "hires": 1,
-      "start": "2026-12-29",
-      "end": "2027-01-13",
-      "url": "https://www.bloodinfo.net/knrcbs/na/ntt/selectNttInfo.do?mi=1088&bbsId=1044&nttSn=562515",
-      "disabledOnly": true
     }
   ],
-  "keadCheckedAt": "2026-12-30 10:28",
-  "cleaneyeCheckedAt": "2026-12-30 10:20"
+  "keadCheckedAt": "2026-12-30 10:36"
 }
