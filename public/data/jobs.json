@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-30 20:12",
+  "updatedAt": "2026-12-30 21:12",
   "items": [
     {
       "id": "308335",
@@ -1849,6 +1849,31 @@
       }
     },
     {
+      "id": "308512",
+      "title": "[수원보훈요양원] 체험형 청년인턴(장애인) 채용 공고",
+      "org": "한국보훈복지의료공단",
+      "region": "경기",
+      "hires": 5,
+      "start": "2026-12-30",
+      "end": "2027-01-13",
+      "url": "https://www.bohun.or.kr/suwon/na/ntt/selectNttInfo.do?mi=37037&bbsId=1768&bbsSysId=suwon&nttSn=192923",
+      "disabledOnly": true
+    },
+    {
+      "id": "308527",
+      "title": "한국국방연구원 2027년도 정기 1차 채용공고",
+      "org": "한국국방연구원",
+      "region": "서울,충남",
+      "hires": 23,
+      "start": "2026-12-30",
+      "end": "2027-01-15",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=308527",
+      "disabledOnly": true,
+      "mixed": true,
+      "mixedEvidence": "★ 청년인턴(체험형) - 장애인 제한경쟁",
+      "mixedSource": "공고 정보"
+    },
+    {
       "id": "kead-218634",
       "title": "대구신용보증재단 일반직원(5급 신입직원) 채용공고 (~27.1.20.(수) 16:00)",
       "org": "대구신용보증재단",
@@ -1901,6 +1926,26 @@
         "reviewedBy": "gemini-4-hydrogen-medium",
         "reviewedAt": "2026-12-30 19:08"
       }
+    },
+    {
+      "id": "kead-218617",
+      "title": "[경기북부지사] (재)고양문화재단 사무직원 채용(1명)",
+      "org": "한국장애인고용공단",
+      "region": "",
+      "hires": null,
+      "start": "",
+      "end": "2027-01-11",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218617&menuId=MENU2201",
+      "disabledOnly": true,
+      "source": "KEAD",
+      "reviewed": {
+        "verdict": "확실",
+        "judge": "hydrogen",
+        "evidence": "총 1명 (고양시음악창작소 1명 장애인 채용)",
+        "evidenceUrl": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218617&menuId=MENU2201",
+        "judgedAt": "2026-12-30T09:32:40.886Z"
+      },
+      "mildOnly": true
     }
   ],
   "keadCheckedAt": "2026-12-30 20:12"

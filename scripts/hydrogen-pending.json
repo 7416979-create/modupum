@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30 20:11",
+  "updatedAt": "2026-12-30 21:12",
   "items": [
     {
       "id": "jobaba-94295",
@@ -37,32 +37,9 @@
         "evidence": "2026년 제13차 경기테크노파크 직원(공무직 미화원, 장애인 제한경쟁) 채용 공고",
         "evidenceUrl": "https://www.gg.go.kr/bbs/boardView.do?bsIdx=475&bIdx=284600825&menuId=1563",
         "judgedAt": "2026-12-30T09:56:41.605Z"
-      }
-    },
-    {
-      "id": "308512",
-      "title": "[수원보훈요양원] 체험형 청년인턴(장애인) 채용 공고",
-      "org": "한국보훈복지의료공단",
-      "region": "경기",
-      "hires": 5,
-      "start": "2026-12-30",
-      "end": "2027-01-13",
-      "url": "https://www.bohun.or.kr/suwon/na/ntt/selectNttInfo.do?mi=37037&bbsId=1768&bbsSysId=suwon&nttSn=192923",
-      "disabledOnly": true
-    },
-    {
-      "id": "308527",
-      "title": "한국국방연구원 2027년도 정기 1차 채용공고",
-      "org": "한국국방연구원",
-      "region": "서울,충남",
-      "hires": 23,
-      "start": "2026-12-30",
-      "end": "2027-01-15",
-      "url": "https://job.alio.go.kr/recruitview.do?idx=308527",
-      "disabledOnly": true,
-      "mixed": true,
-      "mixedEvidence": "★ 청년인턴(체험형) - 장애인 제한경쟁",
-      "mixedSource": "공고 정보"
+      },
+      "hydrogenNote": "12-28 대표님 지시로 삭제한 공무직 미화원 직무(cleaneye-2026-B000543-000021)의 잡아바 재유입",
+      "checkedOn": "2026-12-30"
     }
   ]
 }
