@@ -1,6 +1,25 @@
 {
-  "updatedAt": "2026-12-30 14:11",
+  "updatedAt": "2026-12-30 14:31",
   "items": [
+    {
+      "id": "jobaba-94295",
+      "title": "2027년 하남시 장애인전용주차구역 관리 업무 보조 기간제근로자 채용 공고",
+      "org": "하남시청",
+      "region": "",
+      "hires": null,
+      "start": "",
+      "end": "2027-01-04",
+      "url": "https://www.hanam.go.kr/www/selectGosiData.do?key=172&not_ancmt_mgt_no=53862&not_ancmt_se_code=05",
+      "disabledOnly": true,
+      "source": "경기도 잡아바",
+      "reviewed": {
+        "verdict": "확실",
+        "judge": "rule",
+        "evidence": "2027년 하남시 장애인전용주차구역 관리 업무 보조 기간제근로자 채용 공고",
+        "evidenceUrl": "https://www.hanam.go.kr/www/selectGosiData.do?key=172&not_ancmt_mgt_no=53862&not_ancmt_se_code=05",
+        "judgedAt": "2026-12-30T05:30:36.973Z"
+      }
+    },
     {
       "id": "gojobs-403385",
       "title": "2026년도 정읍시 대체인력뱅크(한시임기제공무원) 임용시험 계획 재공고(장애인 제한 경쟁)",
@@ -13,7 +32,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-30 14:07"
+      "copiedAt": "2026-12-30 14:27"
     },
     {
       "id": "korea-403636",
@@ -46,7 +65,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-30 14:07"
+      "copiedAt": "2026-12-30 14:27"
     },
     {
       "id": "korea-403692",
@@ -79,7 +98,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-30 14:07"
+      "copiedAt": "2026-12-30 14:27"
     },
     {
       "id": "korea-403646",
