@@ -169,7 +169,21 @@ export const selectAssociationRoles = (job) => {
   return { ...job, mixedFields: kept, hires: null, ...(easy ? { easy } : {}) }
 }
 
-export const isExcludedRecruitment = (job) => isStandardWorkplaceJob(job) || isAssociationSurveyJob(job)
+// 운영자가 공고 전체를 내린 오산시지회 2차 모집만 원 공고 번호로도 판별한다.
+// 다른 수집처에서 같은 공고에 새 ID를 붙여도 차단하되 이후 회차는 유지한다.
+const isOsanSecondNotice = (job) => {
+  if (job?.id === 'jobaba-93942') return true
+  for (const link of [job?.url, job?.reviewed?.evidenceUrl, job?.evidenceUrl]) {
+    if (!link || !String(link).includes('53696')) continue
+    try {
+      const u = new URL(link)
+      if (/(^|\.)osan\.go\.kr$/i.test(u.hostname) && u.searchParams.get('notAncmtMgtNo') === '53696') return true
+    } catch { /* 원문 URL이 없는 공고는 ID로 판별 */ }
+  }
+  return false
+}
+
+export const isExcludedRecruitment = (job) => isOsanSecondNotice(job) || isStandardWorkplaceJob(job) || isAssociationSurveyJob(job)
 export const isPolicyExcludedJob = (job) => isCleaningJob(job) || isExcludedRecruitment(job)
 
 const byEnd = (a, b) => String(a?.end ?? '').localeCompare(String(b?.end ?? ''))

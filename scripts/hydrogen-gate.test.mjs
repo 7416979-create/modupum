@@ -182,3 +182,14 @@ test('표준사업장과 협회 편의시설 조사원은 기존 승인·대기�
   assert.equal(out.hideData.items[0].policyExcluded, true)
   assert.equal(out.jobsData.items.length, 0)
 })
+
+test('오산시지회 2차 원문은 다른 수집처로도 재게시하지 않고 새 회차는 유지한다', () => {
+  const org = '한국지체장애인협회 경기도협회 오산시지회'
+  const url = 'https://www.osan.go.kr/portal/saeol/gosi/view.do?mId=0302040000&notAncmtMgtNo=53696'
+  const old = { id: 'jobaba-93942', org }
+  const dup = { id: 'dup', org, url }
+  const next = { id: 'next', org, url: url.replace('53696', '53697') }
+  const result = gateItems([old, dup, next], { confirmedIds: new Set([old.id, dup.id, next.id]) })
+  assert.deepEqual(result.published, [next])
+  assert.deepEqual(result.pending, [])
+})
