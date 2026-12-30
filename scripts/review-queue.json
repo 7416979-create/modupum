@@ -460,15 +460,15 @@
       "end": "2027-01-08",
       "url": "https://www.gg.go.kr/bbs/boardView.do?bsIdx=475&bIdx=284600825&menuId=1563",
       "source": "경기도 잡아바",
-      "status": "pending",
+      "status": "confirmed",
       "addedAt": "2026-12-30T09:56:41.605Z",
-      "judge": "hydrogen",
-      "judgedAt": "2026-12-30T12:12:36.083Z",
-      "verdict": "12-28 대표님 지시로 삭제한 공무직 미화원 직무(cleaneye-2026-B000543-000021)의 잡아바 재유입",
+      "judge": "rule",
+      "judgedAt": "2026-12-30T12:24:48.547Z",
+      "verdict": "확실",
       "evidence": "2026년 제13차 경기테크노파크 직원(공무직 미화원, 장애인 제한경쟁) 채용 공고",
       "evidenceUrl": "https://www.gg.go.kr/bbs/boardView.do?bsIdx=475&bIdx=284600825&menuId=1563"
     }
   ],
-  "checkedAt": "2026-12-30T11:14:25.468Z",
-  "koreaAt": "2026-12-30T11:14:25.468Z"
+  "checkedAt": "2026-12-30T12:24:48.547Z",
+  "koreaAt": "2026-12-30T12:24:48.547Z"
 }
