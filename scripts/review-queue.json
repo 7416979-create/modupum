@@ -416,11 +416,11 @@
       "end": "2027-01-04",
       "url": "https://www.hanam.go.kr/www/selectGosiData.do?key=172&not_ancmt_mgt_no=53862&not_ancmt_se_code=05",
       "source": "경기도 잡아바",
-      "status": "pending",
+      "status": "confirmed",
       "addedAt": "2026-12-30T05:30:36.973Z",
-      "judge": "hydrogen",
-      "judgedAt": "2026-12-30T09:32:40.886Z",
-      "verdict": "장애인전용주차구역 단속 보조 일반 채용(장애인 3% 가점만 부여)",
+      "judge": "rule",
+      "judgedAt": "2026-12-30T09:56:41.605Z",
+      "verdict": "확실",
       "evidence": "2027년 하남시 장애인전용주차구역 관리 업무 보조 기간제근로자 채용 공고",
       "evidenceUrl": "https://www.hanam.go.kr/www/selectGosiData.do?key=172&not_ancmt_mgt_no=53862&not_ancmt_se_code=05"
     },
@@ -439,7 +439,35 @@
       "judgedAt": "2026-12-30T09:32:40.886Z",
       "evidence": "총 1명 (고양시음악창작소 1명 장애인 채용)",
       "evidenceUrl": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218617&menuId=MENU2201"
+    },
+    {
+      "id": "kead-218603",
+      "title": "[경기지역본부] 2027년 경기도경제과학진흥원 신규직원 채용 ~27.1.14 마감",
+      "org": "경기도경제과학진흥원",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218603&menuId=MENU2201",
+      "end": "2027-01-14",
+      "source": "KEAD",
+      "status": "pending",
+      "addedAt": "2026-12-30T09:55:54.876Z",
+      "checkedOn": "2026-12-30",
+      "verdict": "확인 필요"
+    },
+    {
+      "id": "jobaba-94411",
+      "title": "2026년 제13차 경기테크노파크 직원(공무직 미화원, 장애인 제한경쟁) 채용 공고",
+      "org": "(재)경기테크노파크",
+      "start": "2026-12-28",
+      "end": "2027-01-08",
+      "url": "https://www.gg.go.kr/bbs/boardView.do?bsIdx=475&bIdx=284600825&menuId=1563",
+      "source": "경기도 잡아바",
+      "status": "confirmed",
+      "addedAt": "2026-12-30T09:56:41.605Z",
+      "judge": "rule",
+      "judgedAt": "2026-12-30T09:56:41.605Z",
+      "verdict": "확실",
+      "evidence": "2026년 제13차 경기테크노파크 직원(공무직 미화원, 장애인 제한경쟁) 채용 공고",
+      "evidenceUrl": "https://www.gg.go.kr/bbs/boardView.do?bsIdx=475&bIdx=284600825&menuId=1563"
     }
   ],
-  "checkedAt": "2026-12-30T07:19:20.255Z"
+  "checkedAt": "2026-12-30T09:56:41.605Z"
 }

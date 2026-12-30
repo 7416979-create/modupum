@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30 18:32",
+  "updatedAt": "2026-12-30 18:57",
   "items": [
     {
       "id": "jobaba-94295",
@@ -17,10 +17,27 @@
         "judge": "rule",
         "evidence": "2027년 하남시 장애인전용주차구역 관리 업무 보조 기간제근로자 채용 공고",
         "evidenceUrl": "https://www.hanam.go.kr/www/selectGosiData.do?key=172&not_ancmt_mgt_no=53862&not_ancmt_se_code=05",
-        "judgedAt": "2026-12-30T05:41:35.522Z"
-      },
-      "hydrogenNote": "장애인전용주차구역 단속 보조 일반 채용(장애인 3% 가점만 부여)",
-      "checkedOn": "2026-12-30"
+        "judgedAt": "2026-12-30T09:56:41.605Z"
+      }
+    },
+    {
+      "id": "jobaba-94411",
+      "title": "2026년 제13차 경기테크노파크 직원(공무직 미화원, 장애인 제한경쟁) 채용 공고",
+      "org": "(재)경기테크노파크",
+      "region": "",
+      "hires": null,
+      "start": "",
+      "end": "2027-01-08",
+      "url": "https://www.gg.go.kr/bbs/boardView.do?bsIdx=475&bIdx=284600825&menuId=1563",
+      "disabledOnly": true,
+      "source": "경기도 잡아바",
+      "reviewed": {
+        "verdict": "확실",
+        "judge": "rule",
+        "evidence": "2026년 제13차 경기테크노파크 직원(공무직 미화원, 장애인 제한경쟁) 채용 공고",
+        "evidenceUrl": "https://www.gg.go.kr/bbs/boardView.do?bsIdx=475&bIdx=284600825&menuId=1563",
+        "judgedAt": "2026-12-30T09:56:41.605Z"
+      }
     }
   ]
 }
