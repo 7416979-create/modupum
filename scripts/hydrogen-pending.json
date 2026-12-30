@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30 14:31",
+  "updatedAt": "2026-12-30 14:34",
   "items": [
     {
       "id": "jobaba-94295",
@@ -18,120 +18,9 @@
         "evidence": "2027년 하남시 장애인전용주차구역 관리 업무 보조 기간제근로자 채용 공고",
         "evidenceUrl": "https://www.hanam.go.kr/www/selectGosiData.do?key=172&not_ancmt_mgt_no=53862&not_ancmt_se_code=05",
         "judgedAt": "2026-12-30T05:30:36.973Z"
-      }
-    },
-    {
-      "id": "gojobs-403385",
-      "title": "2026년도 정읍시 대체인력뱅크(한시임기제공무원) 임용시험 계획 재공고(장애인 제한 경쟁)",
-      "org": "전북특별자치도 정읍시",
-      "region": "",
-      "hires": null,
-      "start": "2026-12-30",
-      "end": "2027-01-05",
-      "url": "https://modupum.kr/gojobs/403385/",
-      "disabledOnly": true,
-      "orgType": "지자체",
-      "source": "나라일터",
-      "copiedAt": "2026-12-30 14:27"
-    },
-    {
-      "id": "korea-403636",
-      "title": "2026년도 정읍시 대체인력뱅크(한시임기제공무원) 임용시험 계획 재공고(장애인 제한 경쟁)",
-      "org": "전북특별자치도 정읍시",
-      "region": "",
-      "hires": null,
-      "start": "",
-      "end": "2027-01-05",
-      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403636",
-      "disabledOnly": true,
-      "source": "정책브리핑",
-      "reviewed": {
-        "verdict": "확실",
-        "judge": "rule",
-        "evidence": "2026년도 정읍시 대체인력뱅크(한시임기제공무원) 임용시험 계획 재공고(장애인 제한 경쟁)",
-        "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403636",
-        "judgedAt": "2026-12-30T04:08:54.530Z"
-      }
-    },
-    {
-      "id": "gojobs-403431",
-      "title": "2027년도 기간제근로자(정치자금 회계 안내요원) 장애인 제한경쟁채용 공고",
-      "org": "중앙선거관리위원회 서울특별시선거관리위원회",
-      "region": "",
-      "hires": null,
-      "start": "2026-12-30",
-      "end": "2027-01-06",
-      "url": "https://modupum.kr/gojobs/403431/",
-      "disabledOnly": true,
-      "orgType": "국가기관",
-      "source": "나라일터",
-      "copiedAt": "2026-12-30 14:27"
-    },
-    {
-      "id": "korea-403692",
-      "title": "2027년도 기간제근로자(정치자금 회계 안내요원) 장애인 제한경쟁채용 공고",
-      "org": "중앙선거관리위원회 서울특별시선거관리위원회",
-      "region": "",
-      "hires": null,
-      "start": "",
-      "end": "2027-01-06",
-      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403692",
-      "disabledOnly": true,
-      "source": "정책브리핑",
-      "reviewed": {
-        "verdict": "확실",
-        "judge": "rule",
-        "evidence": "2027년도 기간제근로자(정치자금 회계 안내요원) 장애인 제한경쟁채용 공고",
-        "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403692",
-        "judgedAt": "2026-12-30T05:10:58.415Z"
-      }
-    },
-    {
-      "id": "gojobs-403375",
-      "title": "[서울출입국·외국인청] 2026년도 제14회 공무직근로자(사무보조, 장애인제한경쟁] 채용 공고",
-      "org": "법무부 서울출입국.외국인청",
-      "region": "",
-      "hires": null,
-      "start": "2026-12-30",
-      "end": "2027-01-08",
-      "url": "https://modupum.kr/gojobs/403375/",
-      "disabledOnly": true,
-      "orgType": "국가기관",
-      "source": "나라일터",
-      "copiedAt": "2026-12-30 14:27"
-    },
-    {
-      "id": "korea-403646",
-      "title": "[서울출입국·외국인청] 2026년도 제14회 공무직근로자(사무보조, 장애인제한경쟁] 채용 공고",
-      "org": "법무부 서울출입국.외국인청",
-      "region": "",
-      "hires": null,
-      "start": "",
-      "end": "2027-01-08",
-      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403646",
-      "disabledOnly": true,
-      "source": "정책브리핑",
-      "reviewed": {
-        "verdict": "확실",
-        "judge": "rule",
-        "evidence": "[서울출입국·외국인청] 2026년도 제14회 공무직근로자(사무보조, 장애인제한경쟁] 채용 공고",
-        "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403646",
-        "judgedAt": "2026-12-30T04:08:54.530Z"
-      }
-    },
-    {
-      "id": "308487",
-      "title": "대한건설기계안전관리원 제2027-01호 채용 공고",
-      "org": "재단법인 대한건설기계안전관리원",
-      "region": "서울,부산,대구,인천,대전,울산,세종,경기,강원,충북,충남,전북,전남광주,경북,경남,제주",
-      "hires": 37,
-      "start": "2026-12-30",
-      "end": "2027-01-13",
-      "url": "https://www.kcesi.or.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1023&q_bbscttSn=20261230105837171&q_estnColumn1=&q_estnColumn2=&q_estnColumn5=&q_searchVal=&q_currPage=1&q_sortName=&q_sortOrder=&",
-      "disabledOnly": true,
-      "mixed": true,
-      "mixedEvidence": "○ 장애인 제한경쟁(2명)",
-      "mixedSource": "첨부: 제2027-01호 대한건설기계안전관리원 채용공고문.pdf"
+      },
+      "hydrogenNote": "장애인전용주차구역 관리 직무 일반채용(장애인은 사회형평가점 3%)",
+      "checkedOn": "2026-12-30"
     }
   ]
 }

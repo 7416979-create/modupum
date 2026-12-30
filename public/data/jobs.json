@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-30 14:28",
+  "updatedAt": "2026-12-30 14:34",
   "items": [
     {
       "id": "308335",
@@ -1088,6 +1088,20 @@
       }
     },
     {
+      "id": "gojobs-403385",
+      "title": "2026년도 정읍시 대체인력뱅크(한시임기제공무원) 임용시험 계획 재공고(장애인 제한 경쟁)",
+      "org": "전북특별자치도 정읍시",
+      "region": "",
+      "hires": null,
+      "start": "2026-12-30",
+      "end": "2027-01-05",
+      "url": "https://modupum.kr/gojobs/403385/",
+      "disabledOnly": true,
+      "orgType": "지자체",
+      "source": "나라일터",
+      "copiedAt": "2026-12-30 14:27"
+    },
+    {
       "id": "gojobs-402594",
       "title": "강원특별자치도 지방임기제공무원 임용시험(장애인 구분 모집) 시행계획 공고",
       "org": "강원특별자치도",
@@ -1161,6 +1175,20 @@
         "접수": "회사 채용 누리집에서 온라인으로 내요. 서류, 필기시험(2월 13일), 면접 순서로 뽑아요. 시험 볼 때 도움이 필요하면 지원서에서 편의지원을 고르세요. 주소는 원문에서 확인하세요.",
         "문의": "채용 콜센터 02-6377-2526, 02-6377-2527 (평일 오전 9시~오후 6시)"
       }
+    },
+    {
+      "id": "gojobs-403431",
+      "title": "2027년도 기간제근로자(정치자금 회계 안내요원) 장애인 제한경쟁채용 공고",
+      "org": "중앙선거관리위원회 서울특별시선거관리위원회",
+      "region": "",
+      "hires": null,
+      "start": "2026-12-30",
+      "end": "2027-01-06",
+      "url": "https://modupum.kr/gojobs/403431/",
+      "disabledOnly": true,
+      "orgType": "국가기관",
+      "source": "나라일터",
+      "copiedAt": "2026-12-30 14:27"
     },
     {
       "id": "gojobs-403238",
@@ -1402,6 +1430,20 @@
       }
     },
     {
+      "id": "gojobs-403375",
+      "title": "[서울출입국·외국인청] 2026년도 제14회 공무직근로자(사무보조, 장애인제한경쟁] 채용 공고",
+      "org": "법무부 서울출입국.외국인청",
+      "region": "",
+      "hires": null,
+      "start": "2026-12-30",
+      "end": "2027-01-08",
+      "url": "https://modupum.kr/gojobs/403375/",
+      "disabledOnly": true,
+      "orgType": "국가기관",
+      "source": "나라일터",
+      "copiedAt": "2026-12-30 14:27"
+    },
+    {
       "id": "308412",
       "title": "한국농촌경제연구원 2026년 제12차 청년인턴(장애인 제한경쟁) 채용 공고",
       "org": "한국농촌경제연구원",
@@ -1638,6 +1680,20 @@
         "model": "gemini-3.5-flash",
         "trialUntil": "2026-11-12"
       }
+    },
+    {
+      "id": "308487",
+      "title": "대한건설기계안전관리원 제2027-01호 채용 공고",
+      "org": "재단법인 대한건설기계안전관리원",
+      "region": "서울,부산,대구,인천,대전,울산,세종,경기,강원,충북,충남,전북,전남광주,경북,경남,제주",
+      "hires": 37,
+      "start": "2026-12-30",
+      "end": "2027-01-13",
+      "url": "https://www.kcesi.or.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1023&q_bbscttSn=20261230105837171&q_estnColumn1=&q_estnColumn2=&q_estnColumn5=&q_searchVal=&q_currPage=1&q_sortName=&q_sortOrder=&",
+      "disabledOnly": true,
+      "mixed": true,
+      "mixedEvidence": "○ 장애인 제한경쟁(2명)",
+      "mixedSource": "첨부: 제2027-01호 대한건설기계안전관리원 채용공고문.pdf"
     }
   ],
   "keadCheckedAt": "2026-12-30 14:28"
