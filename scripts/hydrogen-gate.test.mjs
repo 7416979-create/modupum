@@ -114,6 +114,12 @@ test('applyHydrogenResults: 전용 확정 시 출구(evidence-gate) 근거 직�
         quote: '환경미화원 장애인 제한경쟁 1명',
         reason: '청소·미화 직종 제외',
       },
+      {
+        id: 'kead-std-1',
+        verdict: '전용',
+        quote: '장애인만 지원 가능',
+        reason: '자회사형 표준사업장',
+      },
     ],
     {
       jobsData: { items: [] },
@@ -123,6 +129,7 @@ test('applyHydrogenResults: 전용 확정 시 출구(evidence-gate) 근거 직�
           { id: '308233', title: '2027년 제1차 직원 채용 공고', org: '게임물관리위원회', region: '서울,대구,부산', hires: 38, end: '2027-01-04', url: 'https://job.alio.go.kr/recruitview.do?idx=308233', mixed: true, suspect: true, disabledOnly: true },
           { id: 'kead-218617', title: '고양문화재단 사무직원 채용', org: '고양문화재단', end: '2027-01-05', url: 'https://www.artgy.or.kr/1', source: 'KEAD', disabledOnly: true },
           { id: 'jobaba-94411', title: '경기테크노파크 미화원(장애인 제한경쟁) 채용', org: '경기테크노파크', end: '2027-01-05', url: 'https://jobaba.net/1', disabledOnly: true },
+          { id: 'kead-std-1', title: '사무직(장애인 제한경쟁) 채용', org: '주식회사하누리', end: '2027-01-05', url: 'https://kead.or.kr/1', source: 'KEAD', disabledOnly: true },
         ],
       },
       hideData: { items: [] },
@@ -150,9 +157,28 @@ test('applyHydrogenResults: 전용 확정 시 출구(evidence-gate) 근거 직�
   assert.ok(jKead.disabledEvidence.includes('1명 장애인 채용'))
   assert.ok(evidenceFor(jKead, out.evidenceData.items))
 
-  // 3) 미화원 공고: 제목에 '장애인 제한경쟁'이 있어도 보호 규칙 때문에 애매로 남지 않고 정책 제외(excluded)로 즉시 분리됨
-  assert.deepEqual(out.summary.excluded, ['jobaba-94411'])
+  // 3) 미화원·표준사업장 공고: 제목에 '장애인 제한경쟁'이 있거나 전용으로 들어와도 정책 제외(excluded)로 즉시 분리됨
+  assert.deepEqual(out.summary.excluded, ['jobaba-94411', 'kead-std-1'])
   assert.deepEqual(out.summary.downgraded, [])
   assert.equal(out.pendingData.items.length, 0)
   assert.equal(out.hideData.items.find((x) => x.id === 'jobaba-94411').policyExcluded, true)
+  assert.equal(out.hideData.items.find((x) => x.id === 'kead-std-1').policyExcluded, true)
+})
+
+test('표준사업장과 협회 편의시설 조사원은 기존 승인·대기에서도 제외하고 협회 사무직은 유지한다', () => {
+  const org = '한국지체장애인협회'
+  const std = { id: 'std', org: '주식회사 하누리', title: '일반직 채용' }
+  const survey = { id: 'survey', org, title: '편의시설 조사원' }
+  const office = { id: 'office', org, title: '경영지원팀 행정직' }
+  const r = gateItems([survey, std, office], { existingPending: [std, survey], confirmedIds: new Set(['office', 'survey']) })
+  assert.deepEqual(r.published, [office])
+  assert.deepEqual(r.pending, [])
+  const pending = { id: 'pending', org, title: '참여자 모집' }
+  const out = applyHydrogenResults(
+    [{ id: pending.id, verdict: '전용', quote: '장애인 제한경쟁', mixedFields: ['장애인편의시설 실태조사원'] }],
+    { pendingData: { items: [pending] }, today: '2026-12-30', nowIso: '2026-12-30T12:00:00Z' },
+  )
+  assert.deepEqual(out.summary.excluded, [pending.id])
+  assert.equal(out.hideData.items[0].policyExcluded, true)
+  assert.equal(out.jobsData.items.length, 0)
 })

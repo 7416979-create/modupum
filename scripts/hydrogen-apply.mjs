@@ -12,7 +12,7 @@ import {
 } from './ai-review-lib.mjs'
 import { CONFIRMED_FILE, PENDING_FILE } from './hydrogen-gate.mjs'
 import { confirmedJobs } from './review-lib.mjs'
-import { isCleaningJob, textEvidence } from './evidence-lib.mjs'
+import { isPolicyExcludedJob, selectAssociationRoles, textEvidence } from './evidence-lib.mjs'
 import { MIXED_RULE_VER } from './mixed-lib.mjs'
 
 export const RESULT_FILE = process.env.HYDROGEN_RESULT_FILE || new URL('./hydrogen-result.json', import.meta.url)
@@ -73,11 +73,15 @@ export const applyHydrogenResults = (
     const quote = String(raw.quote ?? '').trim().slice(0, 120)
     const pendingItem = pendingMap.get(id)
     const existingJob = jobById.get(id)
-    const targetTitle = pendingItem?.title || existingJob?.title || mixedItems[id]?.title || ''
-    const targetOrg = pendingItem?.org || existingJob?.org || ''
+    const sourceJob = pendingItem || existingJob || queueItems.find((j) => j.id === id) || mixedItems[id] || {}
+    const targetTitle = sourceJob.title || mixedItems[id]?.title || ''
+    const targetOrg = sourceJob.org || existingJob?.org || ''
     const targetEnd = pendingItem?.end || existingJob?.end || mixedItems[id]?.end || alioMixedItems[id]?.end || ''
-    const probeJob = pendingItem || existingJob || { id, title: targetTitle, disabledEvidence: quote }
-    const policyExcludedTarget = isCleaningJob(probeJob) || isArtMember(targetTitle)
+    const probeJob = {
+      ...sourceJob, id, org: targetOrg, title: targetTitle, policyQuote: quote,
+      ...(Array.isArray(raw.mixedFields) && raw.mixedFields.length ? { mixedFields: raw.mixedFields } : {}),
+    }
+    const policyExcludedTarget = isPolicyExcludedJob(probeJob) || isArtMember(targetTitle)
 
     let verdict = raw.verdict
     // 청소·미화·연주단 등 운영 방침 제외 직종은 '전용'/'아님'/'제외' 어느 쪽으로 들어와도 보호 규칙 강등 없이 '제외'로 처리한다.
@@ -138,7 +142,7 @@ export const applyHydrogenResults = (
             nextItem.disabledEvidence = quote
           }
         }
-        itemToPublish = nextItem
+        itemToPublish = selectAssociationRoles(nextItem)
       }
       if (quote && textEvidence(quote) && ledger[id]?.by !== 'user') {
         ledger[id] = {

@@ -1,6 +1,7 @@
 // 근거 검문(12-25): 장애인 전용·분리 모집 근거가 확인된 공고만 게시한다. 근거가 없거나 애매하면 보류(기본값 = 게시 안 함).
 // 인정: ① 제목의 분명한 표현 ② 원문에서 뽑은 근거 문장의 분명한 표현 ③ 근거 장부(scripts/evidence.json: 코드가 원문 대조했거나 대표님이 승인).
 // 인정 안 함: 우대·가점, 증빙서류 안내, 고용공단 자동 태그 '[장애인만 채용]'(본문), 이전·다음 게시물 제목, 서식의 '예)' 문장, AI 의견.
+import { readFileSync } from 'node:fs'
 
 const KEAD_TAG = /\[\s*(?:여성|남성)?\s*장애인\s*만?\s*채용\s*\]/g
 const NAV = /(?:이전|다음)\s*게시물\s*-\s*[^\n]*/g
@@ -82,14 +83,103 @@ export const isCleaningJob = (job) => {
   return [job?.title, job?.easy?.무슨일고용, job?.disabledEvidence, job?.mixedEvidence].some((s) => s && cleaningOnly(String(s)))
 }
 
+// 장애인표준사업장(일반·자회사형·컨소시엄형·지분투자형)은 올리지 않는다(대표님 결정 12-30).
+// 단, 공공기관 구매담당 직무 설명의 '표준사업장 생산품 우선구매' 같은 업무 문구는 오탐하지 않는다.
+// 명단이 사라졌을 때 차단을 조용히 해제하지 않는다. 기존 배포본을 유지한다.
+const STD_DATA = JSON.parse(readFileSync(new URL('./standard-workplaces.json', import.meta.url), 'utf8'))
+const STD_NAMES = new Set(STD_DATA.names)
+const STD_EXACT_CORP = new Set(STD_DATA.exactCorpNames)
+if (!STD_NAMES.size || !STD_EXACT_CORP.size) throw new Error('표준사업장 인증 명단을 확인하세요.')
+const STD_BOILERPLATE = /(?:장애인\s*)?표준\s*사업장\s*(?:생산품|물품|제품|우선\s*구매|구매\s*실적|지원\s*사업|현황)/g
+const STD_WORKPLACE_RE = /(?:장애인\s*)?표준\s*사업장|(?:자회사|컨소시엄|지분\s*투자)형\s*(?:장애인\s*)?표준/
+const CORP_WORDS_RE = /주식회사|유한책임회사|유한회사|사단법인|재단법인|사회적협동조합|협동조합|농업회사법인|영농조합법인|의료법인|사회복지법인|합자회사|합명회사|㈜|\(주\)|\(사\)|\(재\)|\(유\)|\(의\)|\(복\)/g
+const PUBLIC_GUARD_RE = /(?:공사|공단|연구원|진흥원|시청|군청|구청|도청|교육청|대학교|대학병원|의료원|보건소|우체국|경찰|법원|검찰|도서관|박물관|과학관|위원회|관리원|개발원|요양원|적십자사)$/
+
+const stripTrailingAlias = (s) => String(s ?? '').trim().replace(/\([A-Za-z0-9&\s.,\-]+\)$/, '').trim()
+const normStdBase = (s) => stripTrailingAlias(s).replace(CORP_WORDS_RE, ' ').replace(/[^0-9a-zA-Z가-힣]/g, '').toLowerCase()
+const normStdExact = (s) =>
+  stripTrailingAlias(s)
+    .replace(/㈜|\(주\)/g, '주식회사')
+    .replace(/\(사\)/g, '사단법인')
+    .replace(/\(재\)/g, '재단법인')
+    .replace(/\(유\)/g, '유한회사')
+    .replace(/[^0-9a-zA-Z가-힣]/g, '')
+    .toLowerCase()
+
+const matchesStdOrgToken = (raw) => {
+  const s = String(raw ?? '').trim()
+  if (!s || (PUBLIC_GUARD_RE.test(s) && !/(?:표준\s*사업장|주식회사|\(주\)|㈜)/.test(s))) return false
+  const base = normStdBase(s)
+  if (base.length >= 3 && STD_NAMES.has(base)) return true
+  const exact = normStdExact(s)
+  return exact.length >= 4 && STD_EXACT_CORP.has(exact)
+}
+
+export const isStandardWorkplaceJob = (job) => {
+  const texts = [
+    job?.org,
+    job?.title,
+    job?.easy?.어디서,
+    job?.easy?.무슨일고용,
+    job?.policyQuote,
+    job?.disabledEvidence,
+    job?.mixedEvidence,
+    ...(Array.isArray(job?.notes) ? job.notes : []),
+  ].filter(Boolean)
+  for (const raw of texts) {
+    const cleaned = String(raw).replace(STD_BOILERPLATE, ' ')
+    if (STD_WORKPLACE_RE.test(cleaned)) return true
+  }
+  if (['국가기관', '지자체', '교육청'].includes(job?.orgType)) return false
+  const org = String(job?.org ?? '').trim()
+  if (org && org !== '한국장애인고용공단' && matchesStdOrgToken(org)) return true
+  if (!org || org === '한국장애인고용공단') {
+    const strippedTitle = String(job?.title ?? '').replace(/^\s*(?:\[[^\]]+\]\s*)+/, '').trim()
+    const leadMatch = /^((?:주식회사|\(주\)|㈜)\s*\S+|\S+\s*(?:주식회사|\(주\)|㈜)|\S+)/.exec(strippedTitle)
+    if (leadMatch) {
+      const lead = leadMatch[1].replace(/\s*지사$/, '')
+      if (matchesStdOrgToken(lead)) return true
+    }
+  }
+  return false
+}
+
+// 협회 이름과 조사 직무가 모두 명시된 경우만 제외한다. 협회의 다른 채용과 편의시설 안내는 유지한다.
+const compact = (s) => String(s ?? '').normalize('NFKC').replace(/\s+/g, '')
+const isAssociation = (j) => [j?.org, j?.title, j?.easy?.어디서, j?.policyQuote].some((s) => compact(s).includes('지체장애인협회'))
+const SURVEY = /편의시설(?:설치|이용|접근성|실태|현황|전수|표본|현장|기초|적합성|정보|사전|실측|[·ㆍ-])*(?:조사(?:요원|인력|원|단|자|업무|담당|참여자|사업참여자|근로자|직|채용|모집|$)|모니터링(?:단|요원|원)?|모니터요원)/
+const OTHER_ROLE = /사무|행정(?!복지)|회계|인사담당|사회복지사|운전|상담|급식|조리|주차(?:구역|장)|전산|기술직|기술요원|설계|건축사|행사보조|전담인력|홍보|교육담당/
+const surveyOnly = (s) => SURVEY.test(compact(s)) && !OTHER_ROLE.test(compact(s))
+
+export const isAssociationSurveyJob = (job) => {
+  if (!isAssociation(job)) return false
+  const fields = Array.isArray(job?.mixedFields) ? job.mixedFields.filter(Boolean) : []
+  if (fields.length) return fields.every(surveyOnly)
+  const roles = [job?.title, job?.easy?.무슨일고용, job?.easy?.무슨일, job?.mixedEvidence, job?.disabledEvidence, job?.policyQuote]
+  return roles.some(surveyOnly) && !roles.some((s) => OTHER_ROLE.test(compact(s)))
+}
+
+// 혼합 공고는 구조화된 직무 단위로만 걸러 낸다. 원래 공고 제목과 근거 문장은 변형하지 않는다.
+export const selectAssociationRoles = (job) => {
+  if (!isAssociation(job) || !Array.isArray(job?.mixedFields)) return job
+  const kept = job.mixedFields.filter((f) => !surveyOnly(f))
+  if (!kept.length || kept.length === job.mixedFields.length) return job
+  // 남은 직무의 인원을 확인하지 않고 원래 총인원을 사용하지 않는다.
+  const easy = job.easy && { ...job.easy, 무슨일고용: kept.join(', '), 무슨일: kept.join(', '), 몇명: '직무별 모집 인원은 원문을 확인해 주세요.' }
+  return { ...job, mixedFields: kept, hires: null, ...(easy ? { easy } : {}) }
+}
+
+export const isExcludedRecruitment = (job) => isStandardWorkplaceJob(job) || isAssociationSurveyJob(job)
+export const isPolicyExcludedJob = (job) => isCleaningJob(job) || isExcludedRecruitment(job)
+
 const byEnd = (a, b) => String(a?.end ?? '').localeCompare(String(b?.end ?? ''))
 
 // 현재 목록 + 이전에 보류한 공고를 다시 판단한다. 근거가 생긴 보류 공고는 요약까지 그대로 돌아온다.
 export const gateByEvidence = (all, { ledger = {}, held: heldAll = [], hideIds = new Set(), today = '' } = {}) => {
-  // 제외 직종은 승인이나 근거와 상관없이 빼고, 확인 요청(보류)도 하지 않는다.
-  const excluded = all.filter(isCleaningJob)
-  const items = all.filter((j) => !isCleaningJob(j))
-  const held = heldAll.filter((j) => !isCleaningJob(j))
+  // 제외 직종·기관(청소·미화·표준사업장·협회 편의시설 조사원)은 승인이나 근거와 상관없이 빼고, 확인 요청(보류)도 하지 않는다.
+  const excluded = all.filter(isPolicyExcludedJob)
+  const items = all.filter((j) => !isPolicyExcludedJob(j)).map(selectAssociationRoles)
+  const held = heldAll.filter((j) => !isPolicyExcludedJob(j)).map(selectAssociationRoles)
   const current = new Set(items.map((j) => j.id))
   const back = held.filter((j) => !current.has(j.id) && !hideIds.has(j.id) && (!j.end || j.end >= today) && evidenceFor(j, ledger))
   const published = []

@@ -21,8 +21,8 @@ export const runGate = async (target = 'public', { dry = false } = {}) => {
   const hideIds = new Set(((await readJson(new URL('scripts/ai-review-hide.json', root), {})).items ?? []).map((x) => x.id))
   const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10)
   const r = gateByEvidence(data.items, { ledger, held: target === 'public' ? held : [], hideIds, today })
-  console.log(`[근거검문:${target}] 게시 ${r.items.length}건, 근거 없어 보류 ${r.rejected.length}건, 근거 확인돼 복귀 ${r.restored.length}건, 청소·미화 제외 ${r.excluded.length}건`)
-  for (const j of r.excluded) console.log(`  청소·미화 제외: ${j.id} ${j.title}`)
+  console.log(`[근거검문:${target}] 게시 ${r.items.length}건, 근거 없어 보류 ${r.rejected.length}건, 근거 확인돼 복귀 ${r.restored.length}건, 정책 제외(청소·미화·표준사업장·협회 편의시설 조사원) ${r.excluded.length}건`)
+  for (const j of r.excluded) console.log(`  정책 제외: ${j.id} ${j.org || ''} ${j.title}`)
   for (const j of r.rejected) console.log(`::warning title=근거 없어 게시 보류::${j.id} ${j.title} ${j.url}`)
   if (data.items.length >= 10 && r.rejected.length * 2 > data.items.length) throw new Error('근거 검문에 절반 넘게 걸림: 규칙 확인 필요(배포 중단)')
   if (dry) return r

@@ -1,5 +1,6 @@
 // 하이드로젠 사전 컨펌 게이트(12-22): 하이드로젠이 '전용'으로 확인하기 전에는 새 공고가 public/data/jobs.json 으로 나가지 않게 막는다.
 // 기존 확인 공고(hydrogen-confirmed.json) · 수동 확정(mixed-manual.json) · 기존 verified 공고만 게시하고, 새 공고는 hydrogen-pending.json 에 보관한다.
+import { isExcludedRecruitment, selectAssociationRoles } from './evidence-lib.mjs'
 import { readFile, writeFile } from 'node:fs/promises'
 import { loadHideIds, loadManualIds, readJsonOr } from './ai-review-lib.mjs'
 
@@ -27,7 +28,7 @@ export const gateItems = (
   const pendingMap = new Map()
 
   for (const p of Array.isArray(existingPending) ? existingPending : []) {
-    if (!p?.id || hideIds.has(p.id)) continue
+    if (!p?.id || hideIds.has(p.id) || isExcludedRecruitment(p)) continue
     if (confirmedIds.has(p.id) || manualIds.has(p.id) || extraConfirmedIds.has(p.id)) continue
     if (today && p.end && p.end < today) continue
     pendingMap.set(p.id, p)
@@ -36,6 +37,10 @@ export const gateItems = (
   let newlyHeld = 0
   for (const j of Array.isArray(candidateItems) ? candidateItems : []) {
     if (!j?.id || hideIds.has(j.id)) continue
+    if (isExcludedRecruitment(j)) {
+      pendingMap.delete(j.id)
+      continue
+    }
     if (confirmedIds.has(j.id) || manualIds.has(j.id) || extraConfirmedIds.has(j.id)) {
       published.push(mildIds.has(j.id) && j.mildOnly !== true ? { ...j, mildOnly: true } : j)
     } else if (!today || !j.end || j.end >= today) {
@@ -46,7 +51,7 @@ export const gateItems = (
 
   published.sort(byEnd)
   const pending = [...pendingMap.values()].sort(byEnd)
-  return { published, pending, newlyHeld }
+  return { published: published.map(selectAssociationRoles), pending, newlyHeld }
 }
 
 export const applyHydrogenGate = async (
