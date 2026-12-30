@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30 14:34",
+  "updatedAt": "2026-12-30 14:41",
   "items": [
     {
       "id": "jobaba-94295",
@@ -17,10 +17,8 @@
         "judge": "rule",
         "evidence": "2027년 하남시 장애인전용주차구역 관리 업무 보조 기간제근로자 채용 공고",
         "evidenceUrl": "https://www.hanam.go.kr/www/selectGosiData.do?key=172&not_ancmt_mgt_no=53862&not_ancmt_se_code=05",
-        "judgedAt": "2026-12-30T05:30:36.973Z"
-      },
-      "hydrogenNote": "장애인전용주차구역 관리 직무 일반채용(장애인은 사회형평가점 3%)",
-      "checkedOn": "2026-12-30"
+        "judgedAt": "2026-12-30T05:41:35.522Z"
+      }
     }
   ]
 }
