@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-30T05:34:14.878Z",
+  "lastRunAt": "2026-12-30T09:32:40.886Z",
   "items": [
     {
       "id": "kead-217230",
@@ -416,11 +416,11 @@
       "end": "2027-01-04",
       "url": "https://www.hanam.go.kr/www/selectGosiData.do?key=172&not_ancmt_mgt_no=53862&not_ancmt_se_code=05",
       "source": "경기도 잡아바",
-      "status": "confirmed",
+      "status": "pending",
       "addedAt": "2026-12-30T05:30:36.973Z",
-      "judge": "rule",
-      "judgedAt": "2026-12-30T05:41:35.522Z",
-      "verdict": "확실",
+      "judge": "hydrogen",
+      "judgedAt": "2026-12-30T09:32:40.886Z",
+      "verdict": "장애인전용주차구역 단속 보조 일반 채용(장애인 3% 가점만 부여)",
       "evidence": "2027년 하남시 장애인전용주차구역 관리 업무 보조 기간제근로자 채용 공고",
       "evidenceUrl": "https://www.hanam.go.kr/www/selectGosiData.do?key=172&not_ancmt_mgt_no=53862&not_ancmt_se_code=05"
     },
@@ -431,10 +431,14 @@
       "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218617&menuId=MENU2201",
       "end": "2027-01-11",
       "source": "KEAD",
-      "status": "pending",
+      "status": "confirmed",
       "addedAt": "2026-12-30T07:18:33.530Z",
       "checkedOn": "2026-12-30",
-      "verdict": "확인 필요"
+      "verdict": "확실",
+      "judge": "hydrogen",
+      "judgedAt": "2026-12-30T09:32:40.886Z",
+      "evidence": "총 1명 (고양시음악창작소 1명 장애인 채용)",
+      "evidenceUrl": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218617&menuId=MENU2201"
     }
   ],
   "checkedAt": "2026-12-30T07:19:20.255Z"

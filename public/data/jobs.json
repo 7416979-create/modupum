@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-30 18:20",
+  "updatedAt": "2026-12-30 18:32",
   "items": [
     {
       "id": "308335",
@@ -1820,6 +1820,33 @@
       "mixedEvidence": "장애인제한경쟁 (기간제) ‣ 충청권AI라운지 운영지원",
       "mixedSource": "첨부: 붙임1.2026년 제3차 계약직 직원채용 공고문.pdf",
       "originalUrl": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=B000014&entSeq=000004"
+    },
+    {
+      "id": "kead-218634",
+      "title": "대구신용보증재단 일반직원(5급 신입직원) 채용공고 (~27.1.20.(수) 16:00)",
+      "org": "대구신용보증재단",
+      "region": "대구광역시 남구",
+      "hires": null,
+      "start": "2026-12-30",
+      "end": "2027-01-20",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218634&menuId=MENU2201",
+      "disabledOnly": true,
+      "disabledEvidence": "□ 지원 자격 : 「장애인고용촉진및직업재활법」제 2조 및 동법 시행령 제3조에 따른 장애인",
+      "orgType": "공공기관",
+      "source": "KEAD",
+      "sourceLabel": "한국장애인고용공단(KEAD)",
+      "summary": {
+        "채용인원": "장애인(제한경쟁) 3명",
+        "고용형태": "확인 안 됨",
+        "접수방법": "채용홈페이지 (http://dgsinbo.select-in.co.kr)를 온라인 접수",
+        "장애인관련": [
+          "□ 채용 인원 : 장애인(제한경쟁) 3명",
+          "□ 지원 자격 : 「장애인고용촉진및직업재활법」제 2조 및 동법 시행령 제3조에 따른 장애인"
+        ]
+      },
+      "notes": [
+        "본문에서 접수 마감일을 확인하지 못해 목록의 마감일을 표시했습니다. 원문에서 확인하세요."
+      ]
     }
   ],
   "keadCheckedAt": "2026-12-30 16:16",
