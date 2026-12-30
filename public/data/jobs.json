@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-30 14:08",
+  "updatedAt": "2026-12-30 14:20",
   "items": [
     {
       "id": "308335",
@@ -1640,5 +1640,6 @@
       }
     }
   ],
-  "keadCheckedAt": "2026-12-30 14:08"
+  "keadCheckedAt": "2026-12-30 14:08",
+  "cleaneyeCheckedAt": "2026-12-30 14:20"
 }
