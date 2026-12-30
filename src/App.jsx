@@ -207,6 +207,8 @@ function Home({ go }) {
       <p className="home-links">
         <button onClick={() => go('apply')}>신청 안내</button>
         <button onClick={() => go('news')}>소식</button>
+        <ExternalLink href="https://blog.naver.com/chairman-" label="모두품 네이버 블로그" track={{ tab: 'home', org: 'naver_blog' }}>블로그</ExternalLink>
+        <ExternalLink href="https://cafe.naver.com/modupumkr" label="모두품 네이버 카페" track={{ tab: 'home', org: 'naver_cafe' }}>네이버 카페</ExternalLink>
       </p>
     </section>
   )
