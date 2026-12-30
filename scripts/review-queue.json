@@ -378,8 +378,21 @@
       "verdict": "확실",
       "evidence": "2026년도 정읍시 대체인력뱅크(한시임기제공무원) 임용시험 계획 재공고(장애인 제한 경쟁)",
       "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403636"
+    },
+    {
+      "id": "kead-218604",
+      "title": "[인천지사] 대한적십자사 인천혈액원 기간제 사무보조원 채용 안내 (장애인만 채용)",
+      "org": "한국장애인고용공단",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218604&menuId=MENU2201",
+      "end": "2027-01-13",
+      "source": "KEAD",
+      "status": "hidden",
+      "addedAt": "2026-12-30T04:50:58.539Z",
+      "judge": "rule",
+      "judgedAt": "2026-12-30T04:51:45.340Z",
+      "verdict": "이미 있음(308474)"
     }
   ],
-  "checkedAt": "2026-12-30T04:08:54.530Z",
-  "koreaAt": "2026-12-30T04:08:54.530Z"
+  "checkedAt": "2026-12-30T04:51:45.340Z",
+  "koreaAt": "2026-12-30T04:51:45.340Z"
 }
