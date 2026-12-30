@@ -1,5 +1,6 @@
 {
  "updatedAt": "2026-12-30",
+ "ruleVer": 2,
  "items": {
   "201471": {
    "state": "no",
@@ -2723,6 +2724,8 @@
   },
   "308486": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-06",
    "tries": 0,
    "checkedAt": "2026-12-30"
@@ -2737,30 +2740,40 @@
   },
   "308488": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-06",
    "tries": 0,
    "checkedAt": "2026-12-30"
   },
   "308489": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-06",
    "tries": 0,
    "checkedAt": "2026-12-30"
   },
   "308490": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-06",
    "tries": 0,
    "checkedAt": "2026-12-30"
   },
   "308491": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-06",
    "tries": 0,
    "checkedAt": "2026-12-30"
   },
   "308492": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-07",
    "tries": 0,
    "checkedAt": "2026-12-30"
@@ -2779,30 +2792,40 @@
   },
   "308495": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-13",
    "tries": 0,
    "checkedAt": "2026-12-30"
   },
   "308496": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-06",
    "tries": 0,
    "checkedAt": "2026-12-30"
   },
   "308497": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-06",
    "tries": 0,
    "checkedAt": "2026-12-30"
   },
   "308498": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-15",
    "tries": 0,
    "checkedAt": "2026-12-30"
   },
   "308499": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-13",
    "tries": 0,
    "checkedAt": "2026-12-30"
@@ -2815,24 +2838,32 @@
   },
   "308501": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-14",
    "tries": 0,
    "checkedAt": "2026-12-30"
   },
   "308502": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-08",
    "tries": 0,
    "checkedAt": "2026-12-30"
   },
   "308503": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-14",
    "tries": 0,
    "checkedAt": "2026-12-30"
   },
   "308504": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-13",
    "tries": 0,
    "checkedAt": "2026-12-30"
@@ -2845,30 +2876,40 @@
   },
   "308507": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-14",
    "tries": 0,
    "checkedAt": "2026-12-30"
   },
   "308510": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-13",
    "tries": 0,
    "checkedAt": "2026-12-30"
   },
   "308511": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-13",
    "tries": 0,
    "checkedAt": "2026-12-30"
   },
   "308513": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-14",
    "tries": 0,
    "checkedAt": "2026-12-30"
   },
   "308515": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-07",
    "tries": 0,
    "checkedAt": "2026-12-30"
@@ -2881,12 +2922,16 @@
   },
   "308519": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-13",
    "tries": 0,
    "checkedAt": "2026-12-30"
   },
   "308520": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-13",
    "tries": 0,
    "checkedAt": "2026-12-30"
@@ -2931,16 +2976,19 @@
   },
   "308530": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-14",
    "tries": 0,
    "checkedAt": "2026-12-30"
   },
   "308531": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-14",
    "tries": 0,
    "checkedAt": "2026-12-30"
   }
- },
- "ruleVer": 2
+ }
 }
