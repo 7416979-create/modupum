@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-30T13:07:24.124Z",
+  "lastRunAt": "2026-12-31T05:33:34.389Z",
   "items": [
     {
       "id": "kead-217230",
@@ -439,10 +439,10 @@
       "source": "KEAD",
       "status": "confirmed",
       "addedAt": "2026-12-31T04:51:40.295Z",
-      "judge": "rule",
-      "judgedAt": "2026-12-31T04:52:27.030Z",
+      "judge": "hydrogen",
+      "judgedAt": "2026-12-31T05:33:34.389Z",
       "verdict": "확실",
-      "evidence": "응시자격 응시원서 접수일 현재 「장애인고용촉진 및 직업재활법」제2조에 의한 장애인",
+      "evidence": "채용직무 : 행정사무보조직 1명(장애인)",
       "evidenceUrl": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218678&menuId=MENU2201"
     },
     {
@@ -455,10 +455,10 @@
       "source": "정책브리핑",
       "status": "confirmed",
       "addedAt": "2026-12-31T04:52:27.030Z",
-      "judge": "rule",
-      "judgedAt": "2026-12-31T04:52:27.030Z",
+      "judge": "hydrogen",
+      "judgedAt": "2026-12-31T05:33:34.389Z",
       "verdict": "확실",
-      "evidence": "[수원출입국·외국인청 ] 2026년 제7회 기간제근로자(사무보조원) 채용(장애인 제한경쟁) 공고",
+      "evidence": "모집분야 : 기간제근로자(사무보조원, 장애인 제한경쟁 채용)",
       "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403778"
     },
     {
@@ -469,11 +469,11 @@
       "end": "2027-01-14",
       "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403755",
       "source": "정책브리핑",
-      "status": "confirmed",
+      "status": "excluded",
       "addedAt": "2026-12-31T04:52:27.030Z",
-      "judge": "rule",
-      "judgedAt": "2026-12-31T04:52:27.030Z",
-      "verdict": "확실",
+      "judge": "hydrogen",
+      "judgedAt": "2026-12-31T05:33:34.389Z",
+      "verdict": "환경미화 단일 직종으로 운영 방침 제외(정책브리핑)",
       "evidence": "부산연제경찰서 무기계약직 채용 재공고(장애인특별전형)",
       "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403755"
     }
