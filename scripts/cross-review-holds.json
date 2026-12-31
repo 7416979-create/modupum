@@ -117,10 +117,10 @@
       "title": "2026년도 정읍시 대체인력뱅크(한시임기제공무원) 임용시험 계획 재공고(장애인 제한 경쟁)",
       "end": "2027-01-05",
       "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403636",
-      "reason": "원문 본문은 봉급월액 지급이나 표에는 기본연봉 2,053,010원(월급 수준 금액)으로 표기 충돌",
+      "reason": "원문 본문은 봉급월액 지급이나 표에는 기본연봉 2,053,010원으로 표기되어 급여 단위가 충돌함",
       "sourceHash": "b0705ed92f45ad0a",
       "firstHeldAt": "2026-12-31",
-      "lastCheckedAt": "2026-12-31 15:07",
+      "lastCheckedAt": "2026-12-31 19:07",
       "unpublishedAt": "2026-12-31 15:07",
       "jobSnapshot": {
         "id": "korea-403636",
