@@ -73,6 +73,14 @@
       "briefCheckedAt": "2026-12-31"
     },
     {
+      "id": "gg-bodo-72434",
+      "title": "(경기도 대변인 서면 브리핑)네이버클라우드 사이버침해 사건과 관련해 말씀드립니다",
+      "summary": "(경기도 대변인 서면 브리핑)네이버클라우드 사이버침해 사건과 관련해 말씀드립니다",
+      "source": "경기도 보도자료",
+      "date": "2026-12-31",
+      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=72434"
+    },
+    {
       "id": "mohw-notice-1493390",
       "title": "장애인 개인예산제 시범사업(4차년도) 지역선정 공모 결과 공고",
       "summary": "장애인 개인예산제 시범사업(4차년도) 지역선정 공모 결과 공고",
@@ -2812,20 +2820,6 @@
       "relevance": "핵심생활",
       "subTag": "특공 신청안내",
       "briefCheckedAt": "2026-12-08"
-    },
-    {
-      "id": "seoul-welfare-584554",
-      "title": "(새소식2026-125)(#의정부)'의정부법조타운 S1블록' 서울시 장애인 특별공급 기관추천 안내",
-      "summary": "(새소식2026-125)(#의정부)'의정부법조타운 S1블록' 서울시 장애인 특별공급 기관추천 안내",
-      "source": "서울시 복지 소식",
-      "date": "2026-11-10",
-      "url": "https://news.seoul.go.kr/welfare/archives/584554",
-      "license": "KOGL_4_LINK_ONLY",
-      "category": "주거·청약",
-      "relevance": "핵심생활",
-      "subTag": "특공 신청안내",
-      "briefCheckedAt": "2026-12-08"
     }
-  ],
-  "briefUpdatedAt": "2026-12-31"
+  ]
 }

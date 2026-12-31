@@ -1,4 +1,35 @@
 {
-  "updatedAt": "2026-12-31 18:34",
-  "items": []
+  "updatedAt": "2026-12-31 21:53",
+  "items": [
+    {
+      "id": "308583",
+      "title": "[수원보훈요양원] 체험형 청년인턴(장애인) 채용 공고",
+      "org": "한국보훈복지의료공단",
+      "region": "경기",
+      "hires": 5,
+      "start": "2026-12-31",
+      "end": "2027-01-14",
+      "url": "https://www.bohun.or.kr/suwon/na/ntt/selectNttInfo.do?mi=37037&bbsId=1768&bbsSysId=suwon&nttSn=192923",
+      "disabledOnly": true
+    },
+    {
+      "id": "308532",
+      "title": "서울대학교치과병원 2027년 2차 상반기 정규직(일반직) 채용 공고",
+      "org": "서울대학교치과병원",
+      "region": "서울",
+      "hires": null,
+      "start": "2026-12-31",
+      "end": "2027-01-14",
+      "url": "https://snudh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=276739",
+      "disabledOnly": true,
+      "totalHires": 1,
+      "totalRegion": "서울",
+      "mixed": true,
+      "mixedEvidence": "[첨부 판독 필요(핵심 첨부 판독 실패(채용공고(정규직 간호직(병동)).png)) — 하이드로젠 원문 직접 확인]",
+      "mixedSource": "핵심 첨부 판독 실패(채용공고(정규직 간호직(병동)).png)",
+      "suspect": true,
+      "noTextReview": true,
+      "readFailureKind": "partialNoText"
+    }
+  ]
 }
