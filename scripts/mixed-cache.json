@@ -1942,21 +1942,27 @@
   },
   "308354": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-11",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308355": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-06",
    "tries": 0,
-   "checkedAt": "2026-12-24"
+   "checkedAt": "2026-12-31"
   },
   "308356": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-05",
    "tries": 0,
-   "checkedAt": "2026-12-29"
+   "checkedAt": "2026-12-31"
   },
   "308357": {
    "state": "no",
@@ -1966,9 +1972,11 @@
   },
   "308358": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-22",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308359": {
    "state": "no",
@@ -1990,99 +1998,131 @@
   },
   "308362": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-22",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308363": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-22",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308368": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-11",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308369": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-07",
    "tries": 0,
-   "checkedAt": "2026-12-24"
+   "checkedAt": "2026-12-31"
   },
   "308370": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-22",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308371": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-04",
    "tries": 0,
-   "checkedAt": "2026-12-24"
+   "checkedAt": "2026-12-31"
   },
   "308373": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-10",
    "tries": 0,
-   "checkedAt": "2026-12-24"
+   "checkedAt": "2026-12-31"
   },
   "308374": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-10",
    "tries": 0,
-   "checkedAt": "2026-12-24"
+   "checkedAt": "2026-12-31"
   },
   "308375": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-10",
    "tries": 0,
-   "checkedAt": "2026-12-24"
+   "checkedAt": "2026-12-31"
   },
   "308376": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-07",
    "tries": 0,
-   "checkedAt": "2026-12-24"
+   "checkedAt": "2026-12-31"
   },
   "308377": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-07",
    "tries": 0,
-   "checkedAt": "2026-12-24"
+   "checkedAt": "2026-12-31"
   },
   "308378": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-11",
    "tries": 0,
-   "checkedAt": "2026-12-24"
+   "checkedAt": "2026-12-31"
   },
   "308379": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-11",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308380": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-11",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308381": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-11",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308382": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-11",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308386": {
    "state": "no",
@@ -2141,12 +2181,11 @@
    "checkedAt": "2026-12-31"
   },
   "308393": {
-   "state": "noText",
-   "why": "첨부 처리 실패: fetch failed",
+   "state": "no",
    "ruleVer": 2,
    "hasDisWord": true,
    "end": "2027-01-04",
-   "tries": 1,
+   "tries": 0,
    "checkedAt": "2026-12-31"
   },
   "308395": {
@@ -2158,21 +2197,19 @@
    "checkedAt": "2026-12-31"
   },
   "308396": {
-   "state": "noText",
-   "why": "첨부 처리 실패: fetch failed",
+   "state": "no",
    "ruleVer": 2,
    "hasDisWord": true,
    "end": "2027-01-13",
-   "tries": 1,
+   "tries": 0,
    "checkedAt": "2026-12-31"
   },
   "308397": {
-   "state": "noText",
-   "why": "첨부 처리 실패: fetch failed",
+   "state": "no",
    "ruleVer": 2,
    "hasDisWord": true,
    "end": "2027-01-12",
-   "tries": 1,
+   "tries": 0,
    "checkedAt": "2026-12-31"
   },
   "308399": {
@@ -2184,12 +2221,11 @@
    "checkedAt": "2026-12-28"
   },
   "308400": {
-   "state": "noText",
-   "why": "첨부 처리 실패: fetch failed",
+   "state": "no",
    "ruleVer": 2,
    "hasDisWord": true,
    "end": "2027-01-04",
-   "tries": 1,
+   "tries": 0,
    "checkedAt": "2026-12-31"
   },
   "308401": {
@@ -3037,6 +3073,46 @@
    "end": "2027-01-14",
    "tries": 0,
    "checkedAt": "2026-12-30"
+  },
+  "308532": {
+   "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
+   "end": "2027-01-14",
+   "tries": 0,
+   "checkedAt": "2026-12-31"
+  },
+  "308533": {
+   "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
+   "end": "2027-01-14",
+   "tries": 0,
+   "checkedAt": "2026-12-31"
+  },
+  "308534": {
+   "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
+   "end": "2027-01-14",
+   "tries": 0,
+   "checkedAt": "2026-12-31"
+  },
+  "308535": {
+   "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
+   "end": "2027-01-11",
+   "tries": 0,
+   "checkedAt": "2026-12-31"
+  },
+  "308537": {
+   "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
+   "end": "2027-01-04",
+   "tries": 0,
+   "checkedAt": "2026-12-31"
   }
  }
 }

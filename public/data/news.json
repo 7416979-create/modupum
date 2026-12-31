@@ -1,7 +1,15 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "items": [
+    {
+      "id": "mohw-1493441",
+      "title": "정신의료기관·정신재활시설 규제 합리적 개선, 구급차 구비 기준 및 시설 입소 서류 기준 완화",
+      "summary": "보건복지부(장관 정은경)는 정신의료기관의 운영 부담을 덜고 정신재활시설의 입소·이용 기준을 합리화하는 내용의 「정신건강증진 및 정신질환자 복지서비스 지원에 관한 법률 시행규칙」(이하 ‘정신건강복지법 시행규칙’) 일부개정령을 12월 31일(목) 공포하…",
+      "source": "보건복지부 보도자료",
+      "date": "2026-12-31",
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493441"
+    },
     {
       "id": "mohw-notice-1493390",
       "title": "장애인 개인예산제 시범사업(4차년도) 지역선정 공모 결과 공고",
@@ -2779,19 +2787,6 @@
       "subTag": "기관소식",
       "briefCheckedAt": "2026-12-08",
       "excludeReason": "기업과 공익단체의 협력 성과를 공유하는 단순 행사에 관한 내용으로 국내 장애인의 일상생활과 직접적인 관련이 없습니다."
-    },
-    {
-      "id": "koddi-press-7430845",
-      "title": "개발원 전북센터, 최중증 발달장애인 개별 욕구에 맞는 돌봄 방안 모색",
-      "summary": "개발원 전북센터, 최중증 발달장애인 개별 욕구에 맞는 돌봄 방안 모색",
-      "source": "한국장애인개발원 보도자료",
-      "date": "2026-11-10",
-      "url": "https://www.koddi.or.kr/bbs/press_view.jsp?brdNum=7430845&brdType=PRESS",
-      "license": "KOGL_4_LINK_ONLY",
-      "category": "돌봄·활동지원",
-      "relevance": "참고소식",
-      "subTag": "개발원 소식",
-      "briefCheckedAt": "2026-12-08"
     }
   ]
 }

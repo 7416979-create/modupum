@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-31 10:20",
+  "updatedAt": "2026-12-31 10:38",
   "items": [
     {
       "id": "308367",
@@ -520,7 +520,7 @@
       "disabledOnly": true,
       "orgType": "교육청",
       "source": "나라일터",
-      "copiedAt": "2026-12-31 01:44",
+      "copiedAt": "2026-12-31 10:37",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 4일(월) 오전 9시 30분까지 접수해요.",
@@ -746,7 +746,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-31 01:44",
+      "copiedAt": "2026-12-31 10:37",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 6일(수) 18:00까지",
@@ -786,7 +786,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-31 01:44",
+      "copiedAt": "2026-12-31 10:37",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 6일까지 접수해요.",
@@ -862,7 +862,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-31 01:44",
+      "copiedAt": "2026-12-31 10:37",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 7일(목)까지예요.",
@@ -899,7 +899,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-31 01:44",
+      "copiedAt": "2026-12-31 10:37",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 7일(목) 18:00까지",
@@ -1604,6 +1604,5 @@
       }
     }
   ],
-  "keadCheckedAt": "2026-12-31 07:37",
-  "cleaneyeCheckedAt": "2026-12-31 10:20"
+  "keadCheckedAt": "2026-12-31 10:38"
 }
