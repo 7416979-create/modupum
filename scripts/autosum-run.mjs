@@ -31,6 +31,16 @@ const P = {
 }
 const readJson = async (f, d) => JSON.parse(await readFile(f, 'utf8').catch(() => 'null')) ?? d
 const git = (...a) => execFileSync('git', a, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
+const syncMain = () => {
+  if (git('ls-files', '-u')) {
+    throw new Error('Git 충돌이 작업본에 남아 있어 자동 요약을 중단합니다')
+  }
+  try {
+    git('pull', '--ff-only', 'origin', 'main')
+  } catch (err) {
+    throw new Error('main을 빠른 병합으로 갱신하지 못했습니다. 작업본과 원격 기록을 확인하세요.', { cause: err })
+  }
+}
 
 // task.log 에 실행마다 남기는 한 줄(타임스탬프·대상·통과·확인필요). daily-check 가 이 줄을 읽는다.
 const runSummary = { total: 0, ok: 0, fail: 0, state: '오류(중간 중단)', dry }
@@ -49,7 +59,7 @@ const unlock = () => rm(lock, { force: true })
 
 try {
   if (!dry) {
-    git('pull', '--rebase', '--autostash', 'origin', 'main')
+    syncMain()
     // 근거 없어 보류된 공고는 폰으로 알린다(알림 실패는 요약 작업에 영향 없음).
     await notifyHeld(HOME).catch((e) => console.log(`보류 알림 실패: ${String(e.message).slice(0, 100)}`))
   }
@@ -126,7 +136,7 @@ try {
 `)
     git('add', 'logs/autosum-stats.json')
     if (git('status', '--porcelain', '--', 'logs/autosum-stats.json')) {
-      git('commit', '-m', 'autosum: Claude 로그인 만료 기록')
+      git('commit', '-m', 'autosum: Claude 로그인 만료 기록', '--', 'logs/autosum-stats.json')
       try { git('push', 'origin', 'HEAD:main') } catch { console.log('만료 기록 푸시 실패') }
     }
   } else if (!dry && outcomes.length === 0) {
@@ -158,10 +168,11 @@ try {
         if (!existsSync(P.log)) await writeFile(P.log, '# 요약 자동 채우기 로그 (PC 작업, 처음 2주 관찰: ~2026-11-12)\n\n')
         await appendFile(P.log, `${stamp2} | 대상 ${outcomes.length} | 통과 ${okN} | 확인 필요 ${failN}${failN ? ` (${outcomes.filter((o) => !o.ok).map((o) => `${o.id}: ${o.reasons[0]}`).join('; ').slice(0, 300)})` : ''}\n`)
       }
-      git('add', 'public/data/jobs.json', 'scripts/pending.json', 'logs/autosum.md', 'logs/autosum-review.json', 'logs/autosum-stats.json')
-      const dirty = git('status', '--porcelain', '--', 'public/data/jobs.json', 'scripts/pending.json', 'logs')
+      const outputPaths = ['public/data/jobs.json', 'scripts/pending.json', 'logs/autosum.md', 'logs/autosum-review.json', 'logs/autosum-stats.json']
+      git('add', '--', ...outputPaths)
+      const dirty = git('status', '--porcelain', '--', ...outputPaths)
       if (!dirty) { console.log('바뀐 것 없음'); break }
-      git('commit', '-m', `autosum: 요약 ${applied.length}건 자동 채움, 확인 필요 ${failN}건`)
+      git('commit', '-m', `autosum: 요약 ${applied.length}건 자동 채움, 확인 필요 ${failN}건`, '--', ...outputPaths)
       try {
         git('push', 'origin', 'HEAD:main')
         console.log(`푸시 완료: 반영 ${applied.join(', ') || '없음'}`)
@@ -169,8 +180,8 @@ try {
       } catch (e) {
         console.log(`푸시 거절(${round}회): 최신으로 맞춰 다시 시도`)
         git('reset', '--soft', 'HEAD~1')
-        git('checkout', 'HEAD', '--', 'public/data/jobs.json', 'scripts/pending.json', 'logs')
-        git('pull', '--rebase', '--autostash', 'origin', 'main')
+        git('checkout', 'HEAD', '--', ...outputPaths)
+        syncMain()
         if (round === 4) throw new Error('푸시 4번 실패')
       }
     }
