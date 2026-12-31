@@ -84,6 +84,10 @@ test('병행 공고 몇명 숫자는 장애인 분야와 함께 나온 근거에
   // 수집 때 남긴 장애인 분야 근거에 숫자가 있으면 통과(한국화학연구원처럼 근거 문장이 일반 문장이어도)
   const jobFields = { mixed: true, mixedFields: ['대외협력실 행정업무 지원 5명 (장애인 제한경쟁, 대전)'] }
   assert.ok(verifyEasy(easy, evGeneric, src.replace('모집인원 장애 전형 5명', '모집인원 5명'), jobFields).reasons.every((x) => !x.includes('몇명 숫자')))
+  // 세부 분야 인원 합계(disabledHires)를 함께 적은 경우(예: 2명+3명=총 5명)도 통과
+  const jobWithTotal = { mixed: true, mixedFields: ['금강 2명', '낙동강 3명'], disabledHires: 5 }
+  const easyWithTotal = { ...easy, 몇명: '금강 2명, 낙동강 3명으로 총 5명이에요.' }
+  assert.ok(verifyEasy(easyWithTotal, evGeneric, src.replace('모집인원 장애 전형 5명', '모집인원 2명 3명 5명'), jobWithTotal).reasons.every((x) => !x.includes('몇명 숫자')))
   // 병행이 아니면 이 검사는 하지 않는다
   assert.ok(verifyEasy(easy, evGeneric, src.replace('모집인원 장애 전형 5명', '모집인원 5명')).ok)
 })

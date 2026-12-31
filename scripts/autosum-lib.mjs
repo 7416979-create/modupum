@@ -219,7 +219,7 @@ export const verifyEasy = (easyIn, evidence, sourceText, job = null) => {
     // 다른 분야 인원이 섞이지 않게: 몇명 숫자는 '장애인' 이 든 근거 문장에 같이 있거나, 수집 때 남긴 장애인 분야 근거(mixedEvidence·mixedFields)에 있어야 한다.
     const nums = numTokens(asText(easy['몇명']))
     if (nums.length) {
-      const hay = [job.mixedEvidence, ...(Array.isArray(job.mixedFields) ? job.mixedFields : [])].filter(Boolean).join(' ')
+      const hay = [job.mixedEvidence, ...(Array.isArray(job.mixedFields) ? job.mixedFields : []), job.disabledHires].filter((x) => x !== undefined && x !== null && x !== '').join(' ')
       const byEvidence = [].concat(evidence?.['몇명'] ?? []).some((q) => disabledEv(q) && nums.every((n) => numTokens(q).includes(n)))
       const byMixed = hay && nums.every((n) => numTokens(hay).includes(n))
       if (!byEvidence && !byMixed) reasons.push('병행 공고: 몇명 숫자가 장애인 모집분야와 함께 나온 근거 문장이 없음(분야 표기와 인원이 다른 줄이면 "..." 로 이어서 한 근거로 복사)')
