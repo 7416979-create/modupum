@@ -2,7 +2,7 @@
 // 원칙: 이미 채워진 공고의 easy 는 절대 덮어쓰지 않고, 공고를 지우지 않는다. 검증에 통과한 것만 반영한다.
 
 import { isPreferenceOnlyBody } from './kead-lib.mjs'
-import { detectSummaryOmissions } from './cross-review-rules.mjs'
+import { detectSourceConflicts, detectSummaryOmissions } from './cross-review-rules.mjs'
 
 export const NO_INFO = '공고에 안 나와 있어요'
 export const REQUIRED = ['언제까지', '무슨일고용', '어디서', '누가', '몇명', '무슨일', '일하는시간', '급여', '접수', '문의']
@@ -210,7 +210,10 @@ export const verifyEasy = (easyIn, evidence, sourceText, job = null) => {
   }
   // 빈칸 문구가 너무 많으면 글자 추출이 덜 된 것이다(원문 확인 전에 비우지 않는다).
   if (noInfo >= 5) reasons.push(`빈칸 문구가 ${noInfo}칸: 추출이 덜 됐을 수 있음`)
-  // 교차검수 핵심 누락 규칙(제대군인 연령 연장·계약합산·전환불가·중복지원·서식/자필서명/소인/전화확인·장애인증명서 표기 등)을 1차 검증에 통합한다.
+  // 원문 자체 충돌(급여 단위·접수 시작일·고용형태) 및 교차검수 핵심 누락 규칙을 1차 검증에 통합한다.
+  for (const cf of detectSourceConflicts(sourceText, job)) {
+    reasons.push(`원문 충돌: ${cf.detail}`)
+  }
   for (const om of detectSummaryOmissions(sourceText, easy, job)) {
     reasons.push(`핵심 누락(${om.field}): ${om.detail}`)
   }

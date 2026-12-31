@@ -117,16 +117,19 @@ export function detectSummaryOmissions(sourceText, easy = {}, job = {}) {
 
   // ③ 중복지원 금지 & 장애인고용공단 추천 필수
   if (/(?:채용\s*공고\s*내\s*|분야별\s*|부문의\s*|간\s*)?중복\s*(?:지원|접수)(?:은|는)?\s*불가|•\s*중복지원\s*불가/.test(text)) {
-    if (!/중복\s*(?:지원|접수)/.test(allEasy)) {
+    const hasNoDupRule = /(?:중복\s*(?:지원|접수)|함께\s*지원)[^\n.!?]{0,20}(?:불가|안\s*돼|안\s*되|금지|할\s*수\s*없|안\s*됨|어려움)|(?:불가|금지)[^\n.!?]{0,15}중복\s*(?:지원|접수)/.test(allEasy)
+    if (!hasNoDupRule) {
       omissions.push({
         code: 'no_duplicate_application',
         field: '누가',
-        detail: '원문에 채용 분야 간 중복지원(중복접수) 불가 조건이 명시되어 있으나 요약에 누락됨',
+        detail: '원문에 채용 분야 간 중복지원(중복접수) 불가 조건이 명시되어 있으나 요약에 누락되거나 반대로 기재됨',
       })
     }
   }
 
-  if (/(?:한국장애인고용공단|장애인고용공단|장애인공단)[^\n]{0,25}추천/.test(text)) {
+  const recLines = text.split(/\r?\n/).filter((ln) => /(?:한국장애인고용공단|장애인고용공단|장애인공단)[^\n]{0,25}추천/.test(ln))
+  const hasMandatoryRec = recLines.some((ln) => !/우대|가점|가산|선택|희망|가능/.test(ln))
+  if (hasMandatoryRec) {
     if (!/추천/.test(`${whoText} ${applyText}`)) {
       omissions.push({
         code: 'kead_recommendation_required',
@@ -136,18 +139,27 @@ export function detectSummaryOmissions(sourceText, easy = {}, job = {}) {
     }
   }
 
-  // ④ 필수 자격증 취득 인정 기한 & 연장·휴일근무·근무시간 변동 가능성
-  const certLines = (Array.isArray(easy.누가) ? easy.누가 : [whoText]).filter((l) => /자격증/.test(String(l)))
-  if (certLines.length) {
-    const certJoined = certLines.join(' ')
-    const certCutoff = /(?:자격증|자격\s*및\s*학위)[^\n]{0,45}(?:공고\s*개시일|접수\s*마감일|원서접수\s*마감일|최종\s*시험일|면접\s*시험일)[^\n]{0,35}(?:이전\s*취득|기준\s*유효|한함)/.exec(text)
-    if (certCutoff && !/개시일|마감일|전에\s*취득|이전\s*취득|유효/.test(certJoined)) {
-      omissions.push({
-        code: 'certificate_cutoff_date',
-        field: '누가',
-        detail: `원문에 자격증 취득 인정 기준일("${certCutoff[0].replace(/\s+/g, ' ').slice(0, 60)}")이 명시되어 있으나 누가 칸에 누락됨`,
-      })
-    }
+  // ④ 필수 자격증(및 취득 인정 기한) & 연장·휴일근무·근무시간 변동 가능성
+  const certLines = (Array.isArray(easy.누가) ? easy.누가 : [whoText]).filter((l) => /자격증|면허/.test(String(l)))
+  const hasRequiredCert = text.split(/\r?\n/).some((ln) =>
+    !/우대|가점|가산|선택/.test(ln) &&
+    /(?:자격증|면허)[^\n]{0,20}(?:소지자|보유자|취득자)에\s*한함|(?:필수\s*자격|자격\s*요건|응시\s*자격)[^\n]{0,40}(?:자격증|면허)[^\n]{0,25}(?:소지|보유|취득|필수)/.test(ln)
+  )
+  if (hasRequiredCert && !certLines.length) {
+    omissions.push({
+      code: 'required_certificate_missing',
+      field: '누가',
+      detail: '원문에 필수 자격증(또는 면허) 요건이 명시되어 있으나 누가 칸에 누락됨',
+    })
+  }
+  const certJoined = certLines.join(' ')
+  const certCutoff = /(?:자격증|자격\s*및\s*학위)[^\n]{0,45}(?:공고\s*개시일|접수\s*마감일|원서접수\s*마감일|최종\s*시험일|면접\s*시험일)[^\n]{0,35}(?:이전\s*취득|기준\s*유효|한함)/.exec(text)
+  if (certCutoff && (!certLines.length || !/개시일|마감일|전에\s*취득|이전\s*취득|유효/.test(certJoined))) {
+    omissions.push({
+      code: 'certificate_cutoff_date',
+      field: '누가',
+      detail: `원문에 자격증 취득 인정 기준일("${certCutoff[0].replace(/\s+/g, ' ').slice(0, 60)}")이 명시되어 있으나 누가 칸에 누락됨`,
+    })
   }
 
   if (/연장\s*(?:및|·)\s*휴일\s*근무\s*가능|시간외\s*근무\s*및\s*주말\s*근무/.test(text)) {

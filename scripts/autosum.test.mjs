@@ -420,3 +420,9 @@ test('수집에서 사라진 검증 요약은 되살리고, 새 공고와 이미
   assert.equal(r.items[1].easy, undefined)
   assert.equal(r.items[2].easy.급여, '새')
 })
+
+test('회귀 방지: 원문에 급여 단위 충돌(봉급월액 vs 기본연봉)이 있으면 verifyEasy가 차단한다', () => {
+  const conflictSrc = `${src}\n가. 봉급월액 지급 기준 적용\n기본연봉 2,053,010원`
+  const r = verifyEasy(easy, ev, conflictSrc)
+  assert.ok(!r.ok && r.reasons.some((x) => x.includes('원문 충돌')))
+})
