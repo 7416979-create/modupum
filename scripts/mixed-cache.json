@@ -1778,99 +1778,131 @@
   },
   "308316": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-06",
    "tries": 0,
-   "checkedAt": "2026-12-23"
+   "checkedAt": "2026-12-31"
   },
   "308318": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-02-05",
    "tries": 0,
-   "checkedAt": "2026-12-24"
+   "checkedAt": "2026-12-31"
   },
   "308319": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-07",
    "tries": 0,
-   "checkedAt": "2026-12-23"
+   "checkedAt": "2026-12-31"
   },
   "308320": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-07",
    "tries": 0,
-   "checkedAt": "2026-12-23"
+   "checkedAt": "2026-12-31"
   },
   "308321": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-07",
    "tries": 0,
-   "checkedAt": "2026-12-23"
+   "checkedAt": "2026-12-31"
   },
   "308327": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-22",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308329": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-07",
    "tries": 0,
-   "checkedAt": "2026-12-24"
+   "checkedAt": "2026-12-31"
   },
   "308330": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-07",
    "tries": 0,
-   "checkedAt": "2026-12-24"
+   "checkedAt": "2026-12-31"
   },
   "308332": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-07",
    "tries": 0,
-   "checkedAt": "2026-12-24"
+   "checkedAt": "2026-12-31"
   },
   "308334": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-07",
    "tries": 0,
-   "checkedAt": "2026-12-24"
+   "checkedAt": "2026-12-31"
   },
   "308337": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-07",
    "tries": 0,
-   "checkedAt": "2026-12-24"
+   "checkedAt": "2026-12-31"
   },
   "308338": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-05",
    "tries": 0,
-   "checkedAt": "2026-12-24"
+   "checkedAt": "2026-12-31"
   },
   "308339": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-07",
    "tries": 0,
-   "checkedAt": "2026-12-24"
+   "checkedAt": "2026-12-31"
   },
   "308340": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-06",
    "tries": 0,
-   "checkedAt": "2026-12-23"
+   "checkedAt": "2026-12-31"
   },
   "308341": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-06",
    "tries": 0,
-   "checkedAt": "2026-12-23"
+   "checkedAt": "2026-12-31"
   },
   "308342": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-18",
    "tries": 0,
-   "checkedAt": "2026-12-23"
+   "checkedAt": "2026-12-31"
   },
   "308343": {
    "state": "no",
@@ -1880,45 +1912,59 @@
   },
   "308344": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-02-01",
    "tries": 0,
-   "checkedAt": "2026-12-24"
+   "checkedAt": "2026-12-31"
   },
   "308345": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-22",
    "tries": 0,
-   "checkedAt": "2026-12-28"
+   "checkedAt": "2026-12-31"
   },
   "308346": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-08",
    "tries": 0,
-   "checkedAt": "2026-12-24"
+   "checkedAt": "2026-12-31"
   },
   "308347": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-07",
    "tries": 0,
-   "checkedAt": "2026-12-24"
+   "checkedAt": "2026-12-31"
   },
   "308348": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-08",
    "tries": 0,
-   "checkedAt": "2026-12-24"
+   "checkedAt": "2026-12-31"
   },
   "308349": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-08",
    "tries": 0,
-   "checkedAt": "2026-12-24"
+   "checkedAt": "2026-12-31"
   },
   "308350": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-07",
    "tries": 0,
-   "checkedAt": "2026-12-24"
+   "checkedAt": "2026-12-31"
   },
   "308351": {
    "state": "no",
@@ -1936,9 +1982,11 @@
   },
   "308353": {
    "state": "no",
+   "ruleVer": 2,
+   "hasDisWord": true,
    "end": "2027-01-08",
    "tries": 0,
-   "checkedAt": "2026-12-24"
+   "checkedAt": "2026-12-31"
   },
   "308354": {
    "state": "no",
