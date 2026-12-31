@@ -24,8 +24,20 @@ export const REGIONS = [
   ['jeju', '제주', /제주/],
 ]
 
+const displayHires = (j) => {
+  if (j?.mixed) {
+    if (typeof j.disabledHires === 'number' && j.disabledHires > 0) return j.disabledHires
+    if (j.mixedSliced && typeof j.hires === 'number' && j.hires > 0) return j.hires
+    return null
+  }
+  const n = j?.disabledHires ?? j?.hires
+  return typeof n === 'number' && n > 0 ? n : null
+}
+const displayRegion = (j) => j?.disabledRegion || (j?.mixed && !j?.mixedSliced ? '' : j?.region) || ''
+
 export const regionsOf = (i) => {
-  const src = [i.region, i.easy?.어디서, i.org].find((s) => s && REGIONS.some(([, , re]) => re.test(s))) || ''
+  const reg = displayRegion(i)
+  const src = [reg, i.easy?.어디서, i.org].find((s) => s && REGIONS.some(([, , re]) => re.test(s))) || ''
   const txt = src.replace(/경기도?\s*광주/g, '경기')
   return REGIONS.filter(([, , re]) => re.test(txt)).map(([slug]) => slug)
 }
@@ -290,14 +302,18 @@ ${renderChangelog(changelog)}
 `
 }
 
-const jobRow = (j) => [
-  htmlCell(`<span class="d">${esc(md(j.end))}</span>`),
-  j.org || '원문 확인',
-  htmlCell(`<a href="/chaeyong/job/${encodeURIComponent(j.id)}/"><strong>${esc(j.title)}</strong></a>`),
-  j.region || '원문 확인',
-  j.hires ? `${j.hires}명` : '원문 확인',
-  j.mixed ? '일부 장애인 대상' : '장애인 제한경쟁',
-]
+const jobRow = (j) => {
+  const h = displayHires(j)
+  const reg = displayRegion(j)
+  return [
+    htmlCell(`<span class="d">${esc(md(j.end))}</span>`),
+    j.org || '원문 확인',
+    htmlCell(`<a href="/chaeyong/job/${encodeURIComponent(j.id)}/"><strong>${esc(j.title)}</strong></a>`),
+    reg || '원문 확인',
+    h ? `${h}명` : '원문 확인',
+    j.mixed ? '일부 장애인 대상' : '장애인 제한경쟁',
+  ]
+}
 
 const regionNav = (counts, currentSlug = '') =>
   `<nav class="region-nav" aria-label="지역별 채용공고"><a href="/chaeyong/"${currentSlug === '' ? ' class="on"' : ''}>전국 전체</a>${REGIONS.filter(
@@ -546,12 +562,14 @@ ${renderTable(['마감일', '기관명', '공고명', '지역', '인원', '구�
       ? `<p><a id="orig-link" class="go" href="${esc(alio.pc)}" rel="nofollow noopener noreferrer">원문 공고 보기 (PC)</a> <a class="go sec" href="${esc(alio.mobile)}" rel="nofollow noopener noreferrer">모바일 화면으로 보기</a></p><script>if(/iPhone|iPod|Windows CE|Symbian|BlackBerry|Android/i.test(navigator.userAgent)){var a=document.getElementById('orig-link');if(a){a.href=${JSON.stringify(alio.mobile)};a.textContent='원문 공고 보기 (모바일)';}}</script>`
       : `<p><a class="go" href="${esc(j.url)}" rel="nofollow noopener noreferrer">원문 공고 보기</a></p>`
 
+    const dh = displayHires(j)
+    const dr = displayRegion(j)
     const condRows = [
       ['기관명', j.org || '원문 확인'],
       ['접수 마감일', e.언제까지 || `${j.end} (${md(j.end)}, 마감 시각은 원문 확인)`],
       ['모집 구분', j.mixed ? '일부 모집 분야만 장애인 대상(구분모집)' : '장애인 제한경쟁·전형'],
-      ['근무 지역', one(e.어디서) || j.region || '원문 확인 필요'],
-      ['모집 인원', one(e.몇명) || (j.hires ? `${j.hires}명` : '원문 확인 필요')],
+      ['근무 지역', one(e.어디서) || dr || '원문 확인 필요'],
+      ['모집 인원', one(e.몇명) || (dh ? `${dh}명` : '원문 확인 필요')],
     ]
     const extraFields = [
       ['무슨일고용', '직무 · 고용 형태'],
@@ -578,7 +596,7 @@ ${renderTable(['마감일', '기관명', '공고명', '지역', '인원', '구�
         '@type': 'Place',
         address: {
           '@type': 'PostalAddress',
-          addressRegion: j.region || '대한민국',
+          addressRegion: dr || '대한민국',
           addressCountry: 'KR',
         },
       },
@@ -598,17 +616,17 @@ ${renderTable(['마감일', '기관명', '공고명', '지역', '인원', '구�
       renderPage({
         path,
         title: `${j.org} 장애인 채용, 자격·마감일·접수 방법은? (${md(j.end)} 마감) | 모두품`,
-        desc: `${j.title}. ${md(j.end)} 마감${j.hires ? `, ${j.hires}명` : ''}. ${one(e.무슨일).slice(0, 80) || '세부 조건은 원문 공고 확인.'}`,
+        desc: `${j.title}. ${md(j.end)} 마감${dh ? `, ${dh}명` : ''}. ${one(e.무슨일).slice(0, 80) || '세부 조건은 원문 공고 확인.'}`,
         publishedAt: pubAt,
         modifiedAt: jobsDate,
         sourceLabel: `${j.org}${j.source ? ` · ${j.source}` : ''}`,
         summaryLines: [
           `${j.org}의 "${j.title}" 공고는 ${e.언제까지 || `${j.end}(${md(j.end)})`}까지 접수합니다.`,
-          `근무 지역은 ${j.region || '원문 확인 필요'}, 모집 인원은 ${j.hires ? `${j.hires}명` : '원문 확인 필요'}${role(j) ? `, 고용·직무는 ${role(j)}` : ''}입니다.`,
+          `근무 지역은 ${dr || '원문 확인 필요'}, 모집 인원은 ${dh ? `${dh}명` : '원문 확인 필요'}${role(j) ? `, 고용·직무는 ${role(j)}` : ''}입니다.`,
           '정확한 장애유형·정도 자격, 제출 서류, 전형 일정은 반드시 아래 원문 공고에서 최종 확인하세요.',
         ],
         bodyHtml: `<h1>${esc(j.title)}</h1>
-<p class="sub"><span class="d">${esc(md(j.end))} 마감</span> · ${esc(j.org)}${j.region ? ` · ${esc(j.region)}` : ''}${j.mixed ? ' · 일부 모집 분야만 장애인 대상' : ''}</p>${j.mixed ? '\n<p><strong>꼭 장애인 전형(장애인 모집분야)으로 지원하세요.</strong> 일반 분야로 내면 장애인 전형으로 심사받지 못할 수 있어요.</p>' : ''}
+<p class="sub"><span class="d">${esc(md(j.end))} 마감</span> · ${esc(j.org)}${dr ? ` · ${esc(dr)}` : ''}${j.mixed ? ' · 일부 모집 분야만 장애인 대상' : ''}</p>${j.mixed ? '\n<p><strong>꼭 장애인 전형(장애인 모집분야)으로 지원하세요.</strong> 일반 분야로 내면 장애인 전형으로 심사받지 못할 수 있어요.</p>' : ''}
 <h2>핵심 채용 조건 정리</h2>
 ${renderTable(['항목', '내용 (원문 기준)'], condRows)}
 ${linkHtml}
@@ -1332,10 +1350,12 @@ ${renderTable(
   // =========================================================================
   // 7. 나라일터 사본 페이지(/gojobs/*) 포함 + 통합 sitemap.xml 생성
   // =========================================================================
+  // 게시 중인 나라일터 사본만 사이트맵에 포함한다(보류·비노출 사본이 남아 있어도 사이트맵 유출 원천 차단).
+  const publishedGojobsSns = new Set(jobs.filter((j) => String(j.id).startsWith('gojobs-')).map((j) => String(j.id).slice(7)))
   let gojobsCount = 0
   try {
     for (const sn of await readdir(new URL('gojobs/', distDir))) {
-      if (/^\d+$/.test(sn)) {
+      if (/^\d+$/.test(sn) && publishedGojobsSns.has(sn)) {
         addUrl(`/gojobs/${sn}/`, jobsDate)
         gojobsCount++
       }

@@ -2,7 +2,7 @@
 // 올리는 판단은 하지 않는다. 판정 결과가 깨졌거나 비어 있으면 아무것도 바꾸지 않는다.
 // 안전장치(코드)는 AI 판정보다 우선한다(팀장 11-21 지시).
 import { readFile } from 'node:fs/promises'
-import { isExcludedRecruitment } from './evidence-lib.mjs'
+import { isPolicyExcludedJob } from './evidence-lib.mjs'
 
 export const VERDICTS = ['전용', '아님', '애매']
 export const MAX_ITEMS = 15
@@ -43,7 +43,7 @@ const ART_TITLE = /연주단|연주자|합창단|예술단(?!지)|공연단(?![�
 const OFFICE_TITLE = /사무|행정(?!복지)|미화|경비|안내(원|직|데스크)|운전|조리|시설(직|물)/
 export const isArtMember = (title) => ART_TITLE.test(String(title ?? '')) && !OFFICE_TITLE.test(String(title ?? ''))
 
-export const filterHidden = (items, hideIds) => items.filter((j) => !hideIds?.has(j.id) && !isArtMember(j.title) && !isExcludedRecruitment(j))
+export const filterHidden = (items, hideIds) => items.filter((j) => !hideIds?.has(j.id) && !isArtMember(j.title) && !isPolicyExcludedJob(j))
 
 // 아직 판정 기록(log)이 없는 공고만, 최대 max 건.
 export const selectNew = (jobs, log, max = MAX_ITEMS) =>

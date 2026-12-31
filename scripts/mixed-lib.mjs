@@ -8,7 +8,66 @@ import { contextOf } from './gpt-judge.mjs'
 // 공백·기호를 모두 지운 글자로 비교한다(표 안에서 글자가 갈라져도 잡기 위해).
 export const squash = (s) => String(s ?? '').normalize('NFKC').replace(/[\s​|·・ㆍ,，、:：;；]+/g, '')
 
-export const MIXED_RULE_VER = 2
+export const MIXED_RULE_VER = 3
+
+// 첨부파일 역할 분류: 핵심 공고문(core) vs 압축묶음(zip) vs 부속 양식(aux) vs 일반 첨부(other).
+// '채용공고문 및 입사지원서.hwp' 처럼 핵심어와 양식어가 함께 있으면 반드시 core 로 분류한다.
+const CORE_ATTACH_RE = /공고(?:문)?|모집\s*(?:요강|안내|공고|계획)|채용\s*(?:계획|요강|안내|공고)|시험\s*(?:계획|공고|안내)|임용\s*(?:계획|공고)|직무\s*(?:기술서|설명서|소개서|명세서)|선발\s*(?:계획|요강|공고)/i
+const AUX_ATTACH_RE = /(?:입사\s*)?지원서|응시\s*원서|이력서|자기\s*소개서|자소서|개인\s*정보|동의서|서약서|위임장|추천서|확인서\s*서식|자격\s*요건\s*검증|결격\s*사유|채용\s*서류\s*반환|반환\s*청구|(?:별지|붙임)?\s*(?:제?\d+호\s*)?(?:양식|서식)/i
+
+export const attachNameOf = (f) =>
+  String(f?.atchFileNm || f?.originalFilename || f?.name || f?.label || f?.uploadFilename || '').trim()
+
+export const classifyAttachRole = (name) => {
+  const n = String(name ?? '').normalize('NFKC').trim()
+  if (!n) return 'other'
+  if (/\.zip$/i.test(n)) return 'zip'
+  if (CORE_ATTACH_RE.test(n)) return 'core'
+  if (AUX_ATTACH_RE.test(n)) return 'aux'
+  return 'other'
+}
+
+const extPriority = (name) => {
+  const lower = String(name ?? '').toLowerCase()
+  if (lower.endsWith('.zip') || lower.endsWith('.pdf')) return 0
+  if (lower.endsWith('.hwpx')) return 1
+  if (lower.endsWith('.hwp')) return 2
+  if (lower.endsWith('.docx')) return 3
+  return 4
+}
+
+// 핵심 공고문·ZIP·미분류 첨부가 부속 양식(지원서·동의서 등)이나 개수 상한 때문에 잘리지 않도록 우선 정렬·선별한다.
+export const selectAttachFiles = (files, maxFiles = 6) => {
+  const arr = Array.isArray(files) ? files : []
+  const decorated = arr.map((file, idx) => {
+    const name = attachNameOf(file)
+    const role = classifyAttachRole(name)
+    const roleScore = role === 'core' || role === 'zip' ? 0 : role === 'other' ? 1 : 2
+    return { file, idx, name, role, roleScore, extScore: extPriority(name) }
+  })
+  decorated.sort((a, b) => a.roleScore - b.roleScore || a.extScore - b.extScore || a.idx - b.idx)
+  const mustKeepCount = decorated.filter((d) => d.role === 'core' || d.role === 'zip' || d.role === 'other').length
+  const limit = Math.min(12, Math.max(maxFiles, mustKeepCount))
+  return decorated.slice(0, limit).map((d) => d.file)
+}
+
+export const isReadFailureState = (state) => state === 'noText' || state === 'partialNoText' || state === 'auxOnly'
+
+// 정정공고·원문 변경 감지용 행+첨부 지문(fingerprint).
+export const buildSourceFingerprint = ({ title = '', end = '', hires = '', qual = '', files = [] } = {}) => {
+  const fileSig = (Array.isArray(files) ? files : [])
+    .map((f) => `${attachNameOf(f)}:${f?.recrutAtchFileNo || f?.uploadFilename || f?.uuid || f?.size || ''}`)
+    .filter((s) => s !== ':')
+    .sort()
+    .join('|')
+  return [
+    String(title ?? '').replace(/\s+/g, ' ').trim(),
+    String(end ?? '').trim(),
+    String(hires ?? '').trim(),
+    String(qual ?? '').replace(/\s+/g, ' ').trim().slice(0, 240),
+    fileSig,
+  ].join('§')
+}
 
 // 장애인 전용을 뜻하는 표현(공백 제거 후). 우대·가점·법령 이름은 여기에 없다.
 const DEDICATED = [
@@ -146,6 +205,10 @@ export const judgeAttachText = (text, source) => {
 
 export const toMixedJob = (it, verdict) => ({
   ...toJob(it),
+  totalHires: it.recrutNope ?? null,
+  totalRegion: it.workRgnNmLst ?? '',
+  // 혼합공고는 장애인 전형 인원이 확정되기 전까지 전체 모집인원(recrutNope)을 hires 로 대신 표시하지 않는다.
+  hires: null,
   mixed: true,
   mixedEvidence: verdict.evidence,
   mixedSource: verdict.source,
@@ -154,12 +217,19 @@ export const toMixedJob = (it, verdict) => ({
 
 export const MAX_TRIES = 3
 
-// 판정 결과 저장소(cache) 갱신용: 이미 판정한 공고는 다시 받지 않는다. noText 는 최대 MAX_TRIES 번만 다시 본다.
-// recheckStale=true 일 때는 규칙 버전(ruleVer)이 올라간 과거 'no' 캐시 중 '장애' 단어가 있었던 위험군만 선별 재검증한다(하이드로젠이 이미 기각·제외한 항목은 제외).
-export const needsFetch = (entry, { recheckStale = false, ruleVer = MIXED_RULE_VER, rowHasDisWord = false } = {}) => {
+// 판정 결과 저장소(cache) 갱신용: 이미 판정한 공고는 다시 받지 않는다. 판독 실패(noText·partialNoText·auxOnly)는 최대 MAX_TRIES 번까지 다시 본다.
+// 원문·첨부·마감·자격 지문(currentFingerprint)이 바뀌면(정정공고 등) 운영자 지정 제외를 빼고 기존 'no' 및 하이드로젠 '아님'도 재검증한다.
+// recheckStale=true 일 때는 규칙 버전(ruleVer)이 올라간 과거 'no' 캐시 중 장애 단어·부분판독 위험이 있는 항목을 재검증한다.
+export const needsFetch = (entry, { recheckStale = false, ruleVer = MIXED_RULE_VER, rowHasDisWord = false, currentRowFingerprint = '' } = {}) => {
   if (!entry) return true
-  if (entry.state === 'noText') return (entry.tries ?? 0) < MAX_TRIES
+  if (entry.excludeKind === 'operator_excluded') return false
+  if (currentRowFingerprint && entry.rowFingerprint && entry.rowFingerprint !== currentRowFingerprint) {
+    if (entry.excludeKind === 'policy_excluded' || entry.hydrogen === '제외') return false
+    return true
+  }
+  if (isReadFailureState(entry.state)) return (entry.tries ?? 0) < MAX_TRIES || (recheckStale && (entry.ruleVer ?? 1) < ruleVer && !entry.noTextReview)
   if (recheckStale && entry.state === 'no' && entry.hydrogen !== '아님' && entry.hydrogen !== '제외' && (entry.ruleVer ?? 1) < ruleVer) {
+    if (entry.hadPartialRisk === true) return true
     if (entry.hasDisWord === true) return true
     if (entry.hasDisWord === undefined && rowHasDisWord) return true
   }

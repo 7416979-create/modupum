@@ -11,7 +11,7 @@ import { loadHolidays, jobCollectDecision, isForced } from './workday-lib.mjs'
 import { writeCopy, cleanupCopies, copyUrl, COPY_DIR } from './cleaneye-copy-lib.mjs'
 import { enqueueSave } from './review-lib.mjs'
 import { normOrg, normTitle } from './dedupe-lib.mjs'
-import { findDedicated, findSuspect, needsFetch, pruneCache, MIXED_RULE_VER, MAX_TRIES } from './mixed-lib.mjs'
+import { findDedicated, findSuspect, needsFetch, pruneCache, isReadFailureState, buildSourceFingerprint, MIXED_RULE_VER, MAX_TRIES } from './mixed-lib.mjs'
 import { judgeAttachFiles, fallbackExternalUrl } from './mixed-run.mjs'
 import { contextOf } from './gpt-judge.mjs'
 import {
@@ -205,7 +205,7 @@ async function main() {
       if (ma !== mb) return mb - ma
       return (b.start || '').localeCompare(a.start || '') || b.id.localeCompare(a.id)
     })
-  const mixedStats = { 후보: mixedCands.length, 확정: 0, 첨부확인: 0, 근거없음: 0, 글자없음: 0, 미확인대기: 0, 검토대기: 0 }
+  const mixedStats = { 후보: mixedCands.length, 확정: 0, 첨부확인: 0, 근거없음: 0, 글자없음: 0, 부분판독실패: 0, 미확인대기: 0, 검토대기: 0 }
   const mixedStarted = Date.now()
   let mixedFetched = 0
   let mixedFails = 0
@@ -221,7 +221,8 @@ async function main() {
       continue
     }
     let ce = mixedCache[row.id]
-    const needConfirm = ce?.state === 'yes' || ce?.state === 'gptWait' || needsFetch(ce, { recheckStale: true, ruleVer: MIXED_RULE_VER, rowHasDisWord: /장애/.test(row.title) })
+    const rowFp = buildSourceFingerprint({ title: row.title, end: row.end })
+    const needConfirm = ce?.state === 'yes' || ce?.state === 'gptWait' || needsFetch(ce, { recheckStale: true, ruleVer: MIXED_RULE_VER, rowHasDisWord: /장애/.test(row.title), currentRowFingerprint: rowFp })
     if (needConfirm) {
       if (mixedHalted || mixedFetched >= MAX_MIXED_SCAN || Date.now() - mixedStarted > MIXED_BUDGET_MS) {
         mixedStats.미확인대기 += 1
@@ -257,7 +258,9 @@ async function main() {
       let verdict
       const detailText = detailTextForJudge(d)
       const attachLinks = parseAttachLinks(html)
-      if (ce?.state === 'yes' && (ce.gpt === '전용' || ce.hydrogen === '전용')) {
+      const fullFp = buildSourceFingerprint({ title: row.title, end: row.end, hires: d.채용인원, qual: detailText, files: attachLinks })
+      const fpChanged = Boolean(ce?.fingerprint && ce.fingerprint !== fullFp && ce.excludeKind !== 'operator_excluded' && ce.excludeKind !== 'policy_excluded' && ce.hydrogen !== '제외')
+      if (!fpChanged && ce?.state === 'yes' && (ce.gpt === '전용' || ce.hydrogen === '전용')) {
         verdict = { state: 'yes', evidence: ce.evidence, source: ce.source || '클린아이 첨부', ...(ce.gpt ? { gpt: ce.gpt } : {}), ...(ce.hydrogen ? { hydrogen: ce.hydrogen } : {}) }
       } else {
         const hit = findDedicated(detailText) ?? findSuspect(detailText)
@@ -270,41 +273,64 @@ async function main() {
           console.error(`클린아이 첨부 확인: 속도 제한(${verdict.why})으로 이번 실행의 새 확인을 멈춥니다`)
           continue
         }
-        // 첨부가 없거나 글자 추출이 안 됐을 때 접수방법 칸 등에 적힌 외부 채용 주소 본문으로 폴백 판정
-        if (verdict.state === 'noText') {
+        // 첨부가 없거나 글자 추출이 안 됐을 때 접수방법 칸 등에 적힌 외부 채용 주소 본문으로 폴백 판정(단, 실제 첨부가 판독 실패한 경우 외부 단순 'no'로 덮어쓰지 않음)
+        if (isReadFailureState(verdict.state)) {
           const extUrlMatch = /https?:\/\/[^\s"'<>)\]）]+/.exec(detailText)
           if (extUrlMatch) {
             const extV = await fallbackExternalUrl(extUrlMatch[0])
-            if (extV) {
+            if (extV && (extV.state === 'yes' || extV.state === 'suspect' || attachLinks.length === 0)) {
               const { context: _c, ...restExt } = extV
-              verdict = restExt
+              verdict = { ...restExt, ...(verdict.attachResults ? { attachResults: verdict.attachResults } : {}) }
             }
           }
         }
         mixedStats.첨부확인 += 1
       }
-      const nextTries = verdict.state === 'noText' ? (ce?.tries ?? 0) + 1 : 0
+      const prevTries = fpChanged ? 0 : (ce?.tries ?? 0)
+      const nextTries = isReadFailureState(verdict.state) ? prevTries + 1 : 0
       const disHint = Boolean(verdict.hasDisWord || /장애/.test(row.title) || /장애/.test(detailText) || classifyTitle(row.title, rules) === 'mixed')
-      // 스캔본 이미지 PDF 등 판독 불가 첨부가 있거나 장애·혼합 후보인데 MAX_TRIES 까지 글자를 못 읽었으면 조용히 버리지 않고 하이드로젠 시각 검수로 넘긴다.
-      if (verdict.state === 'noText' && nextTries >= MAX_TRIES && (attachLinks.length > 0 || disHint)) {
+      // 전체 판독 실패(noText)·핵심 첨부 부분 판독 실패(partialNoText)·부속서류만 판독(auxOnly) 시 조용히 버리지 않고 하이드로젠 시각 검수로 넘긴다.
+      if (isReadFailureState(verdict.state) && nextTries >= MAX_TRIES && (attachLinks.length > 0 || disHint)) {
+        const failKind = verdict.state
         verdict = {
           state: 'review',
           noTextReview: true,
-          evidence: `[첨부 판독 필요(${verdict.why || '스캔본·비정형'}) — 하이드로젠 원문 직접 확인]`,
+          readFailureKind: failKind,
+          evidence: `[첨부 판독 필요(${verdict.why || failKind}) — 하이드로젠 원문 직접 확인]`,
           source: verdict.why || '클린아이 첨부 판독 필요',
           title: row.title,
-          why: '첨부 텍스트 추출 불가 — 하이드로젠 시각 검수 대기',
+          why: `첨부 텍스트 추출 불가(${failKind}) — 하이드로젠 시각 검수 대기`,
           ruleVer: MIXED_RULE_VER,
           hasDisWord: true,
+          ...(verdict.attachResults ? { attachResults: verdict.attachResults } : {}),
+          ...(verdict.failedFiles ? { failedFiles: verdict.failedFiles } : {}),
         }
-        console.log(`[하이드로젠 판독대기] ${row.id} ${row.title}`)
+        console.log(`[하이드로젠 판독대기:${failKind}] ${row.id} ${row.title}`)
       }
       // 제목에는 없고 본문·첨부에서만 근거(또는 의심 후보)를 찾은 공고는 바로 올리지 않고 하이드로젠 검토 대기로 보낸다(GPT 미사용).
       if ((verdict.state === 'yes' || verdict.state === 'suspect') && !verdict.gpt && !verdict.hydrogen) {
-        verdict = { state: 'review', evidence: verdict.evidence, source: verdict.source || '클린아이 첨부', title: row.title, why: '일일 하이드로젠 검토 대기', ruleVer: MIXED_RULE_VER, hasDisWord: true }
+        verdict = {
+          state: 'review',
+          evidence: verdict.evidence,
+          source: verdict.source || '클린아이 첨부',
+          title: row.title,
+          why: '일일 하이드로젠 검토 대기',
+          ruleVer: MIXED_RULE_VER,
+          hasDisWord: true,
+          ...(verdict.attachResults ? { attachResults: verdict.attachResults } : {}),
+        }
         console.log(`[하이드로젠 대기] ${row.id} ${row.title}: ${verdict.evidence.slice(0, 60)}`)
       }
-      ce = { ...verdict, ruleVer: MIXED_RULE_VER, hasDisWord: Boolean(disHint || verdict.state === 'review'), end: row.end, tries: verdict.state === 'noText' ? nextTries : 0, checkedAt: today }
+      ce = {
+        ...verdict,
+        ruleVer: MIXED_RULE_VER,
+        hasDisWord: Boolean(disHint || verdict.state === 'review'),
+        end: row.end,
+        tries: isReadFailureState(verdict.state) ? nextTries : 0,
+        checkedAt: today,
+        rowFingerprint: rowFp,
+        fingerprint: fullFp,
+      }
       mixedCache[row.id] = ce
       if (ce.state === 'yes') {
         if (!names) names = await fetchNames()
@@ -316,6 +342,9 @@ async function main() {
         mixedStats.검토대기 += 1
       } else if (ce.state === 'no') {
         mixedStats.근거없음 += 1
+      } else if (ce.state === 'partialNoText' || ce.state === 'auxOnly') {
+        mixedStats.부분판독실패 += 1
+        mixedStats.글자없음 += 1
       } else {
         mixedStats.글자없음 += 1
       }
@@ -323,6 +352,9 @@ async function main() {
       mixedStats.검토대기 += 1
     } else if (ce?.state === 'no') {
       mixedStats.근거없음 += 1
+    } else if (ce?.state === 'partialNoText' || ce?.state === 'auxOnly') {
+      mixedStats.부분판독실패 += 1
+      mixedStats.글자없음 += 1
     } else {
       mixedStats.글자없음 += 1
     }

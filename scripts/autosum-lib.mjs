@@ -48,7 +48,7 @@ export const splitBlank = (items, pending, today) => {
 // 혼합(mixed) 공고에서 장애인 직무 단위로 분리·검증한 인원·근무지·직무목록(mixedFields·mixedSliced)도 전체 공고 값으로 덮어써지지 않게 유지한다.
 export const carryVerified = (fresh, prev) => {
   if (!prev || prev.verified !== true || !prev.easy) return fresh
-  const keepMixedSlice = prev.mixed === true && (prev.mixedSliced === true || (Array.isArray(prev.mixedFields) && prev.mixedFields.length > 0))
+  const keepMixedSlice = prev.mixed === true && (prev.mixedSliced === true || (Array.isArray(prev.mixedFields) && prev.mixedFields.length > 0) || prev.disabledHires !== undefined || Boolean(prev.disabledRegion))
   return {
     ...fresh,
     verified: true,
@@ -60,8 +60,10 @@ export const carryVerified = (fresh, prev) => {
       ? {
           ...(Array.isArray(prev.mixedFields) ? { mixedFields: prev.mixedFields } : {}),
           ...(prev.mixedEvidence ? { mixedEvidence: prev.mixedEvidence } : {}),
-          ...(prev.hires != null ? { hires: prev.hires } : {}),
-          ...(prev.region ? { region: prev.region } : {}),
+          ...(prev.totalHires !== undefined ? { totalHires: prev.totalHires } : (typeof fresh?.hires === 'number' ? { totalHires: fresh.hires } : {})),
+          ...(prev.totalRegion ? { totalRegion: prev.totalRegion } : (fresh?.region ? { totalRegion: fresh.region } : {})),
+          ...(prev.disabledHires !== undefined ? { disabledHires: prev.disabledHires, hires: prev.disabledHires } : (prev.hires !== undefined ? { hires: prev.hires } : { hires: null })),
+          ...(prev.disabledRegion ? { disabledRegion: prev.disabledRegion, region: prev.disabledRegion } : (prev.region ? { region: prev.region } : {})),
           mixedSliced: true,
         }
       : {}),

@@ -900,7 +900,7 @@ function Jobs({ focusId = '' }) {
                   <dl className="job-brief" aria-label="한눈에 보기">
                     <div><dt>언제까지</dt><dd>{i.easy ? `${i.easy.언제까지} (${left === 0 ? '오늘 마감' : `${left}일 남음`})` : (i.end ? `${i.end}까지 (${left === 0 ? '오늘' : `${left}일 남음`})` : NO_INFO)}</dd></div>
                     <div><dt>무슨 일 · 고용 형태</dt><dd>{i.easy ? i.easy.무슨일고용 : (i.verified === true ? infoOr(i.summary?.고용형태) : PENDING)}</dd></div>
-                    <div><dt>어디서</dt><dd>{i.easy ? (i.easy.어디서 ?? NO_INFO) : ([i.org, i.region].filter(Boolean).join(' · ') || NO_INFO)}</dd></div>
+                    <div><dt>어디서</dt><dd>{i.easy ? (i.easy.어디서 ?? NO_INFO) : ([i.org, i.disabledRegion || (i.mixed && !i.mixedSliced ? '' : i.region)].filter(Boolean).join(' · ') || NO_INFO)}</dd></div>
                   </dl>
                   {isMildOnly(i) && (
                     <p className="period-note mild-note"><strong>경증만 채용</strong> 공고예요. 지원 전 장애 정도 요건을 꼭 확인하세요.</p>

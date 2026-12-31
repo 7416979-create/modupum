@@ -152,3 +152,59 @@ test('DOCX 첨부 및 ZIP 내부 문서 압축 해제 추출이 정상 동작한
   const out = await bufferToText(zipBuf, 'bundle.zip', workDir, 1)
   assert.match(out.text, /장애인 제한경쟁 사무행정 2명 모집/)
 })
+
+test('부분 판독 실패 방지: 부속서류만 읽히고 핵심 공고문이 실패하면 no 대신 partialNoText/auxOnly 로 분리하고, MAX_FILES 밖 핵심 공고문도 우선 선별한다', async () => {
+  const { selectAttachFiles } = await import('./mixed-lib.mjs')
+  const files = [
+    { atchFileNm: '1_입사지원서.pdf', text: '입사지원서 성명 연락처 자기소개서 '.repeat(8) },
+    { atchFileNm: '2_개인정보동의서.pdf', text: '개인정보 수집 및 이용 동의서 '.repeat(8) },
+    { atchFileNm: '3_서약서.pdf', text: '서약서 본인 서명 '.repeat(8) },
+    { atchFileNm: '4_이력서양식.hwp', text: '이력서 양식 '.repeat(10) },
+    { atchFileNm: '5_채용공고문.pdf', error: '스캔본 글자 없음' },
+    { atchFileNm: '6_직무기술서.hwp', error: 'HWP 파싱 실패' },
+  ]
+  // 1) maxFiles=4 여도 핵심 공고문·직무기술서가 우선 선택돼 빠지지 않는다.
+  const picked = selectAttachFiles(files, 4)
+  assert.ok(picked.some((f) => f.atchFileNm === '5_채용공고문.pdf'))
+  assert.ok(picked.some((f) => f.atchFileNm === '6_직무기술서.hwp'))
+
+  // 2) 부속서류는 성공하고 핵심 공고문은 실패하면 state='partialNoText' (절대 'no' 아님)
+  const res = await judgeAttachFiles(files, async (f) => f.error ? { error: f.error } : { text: f.text, name: f.atchFileNm }, { maxFiles: 4, sleepMs: 0 })
+  assert.equal(res.state, 'partialNoText')
+  assert.ok(res.failedFiles.includes('5_채용공고문.pdf'))
+  assert.ok(res.attachResults.some((a) => a.name === '1_입사지원서.pdf' && a.role === 'aux' && a.ok))
+
+  // 3) 부속서류만 있는 상태에서 전부 읽히면 'auxOnly' 로 분리
+  const auxOnlyRes = await judgeAttachFiles(files.slice(0, 2), async (f) => ({ text: f.text, name: f.atchFileNm }), { sleepMs: 0 })
+  assert.equal(auxOnlyRes.state, 'auxOnly')
+})
+
+test('정정공고/원문 변경 감지: 모집인원·첨부·마감일이 바뀌면 기존 일반탈락(no) 및 하이드로젠 아님 판정도 자동 재검증한다(운영자 제외는 유지)', async () => {
+  const { writeFileSync } = await import('node:fs')
+  const { buildSourceFingerprint, MIXED_RULE_VER } = await import('./mixed-lib.mjs')
+  const fpOld = buildSourceFingerprint({ title: '2026년 50번 계약직 채용 공고', end: '2026-11-19', hires: 3, qual: '일반행정' })
+  writeFileSync(
+    process.env.MIXED_CACHE_FILE,
+    JSON.stringify({
+      updatedAt: '2026-11-04',
+      items: {
+        '50': { state: 'no', hydrogen: '아님', excludeKind: 'not_disabled', ruleVer: MIXED_RULE_VER, hasDisWord: false, end: '2026-11-19', rowFingerprint: fpOld, fingerprint: fpOld },
+        '51': { state: 'no', hydrogen: '아님', excludeKind: 'operator_excluded', ruleVer: MIXED_RULE_VER, hasDisWord: true, end: '2026-11-19', rowFingerprint: fpOld, fingerprint: fpOld },
+      },
+    }),
+  )
+  let called = []
+  const getDetail = async (sn) => {
+    called.push(sn)
+    return { steps: [{ recrutPbancTtl: '행정지원(장애인 제한경쟁) 1명' }], files: [] }
+  }
+  const r = await collectMixed(
+    [
+      row(50, { recrutNope: 5 }), // 모집인원 변경(정정공고) -> 재검증 대상
+      row(51, { recrutNope: 5 }), // 운영자 명시 제외 -> 재검증 제외 유지
+    ],
+    { today: '2026-11-05', getDetail, log: () => {} },
+  )
+  assert.deepEqual(called, ['50'])
+  assert.deepEqual(r.jobs.map((j) => j.id), ['50'])
+})

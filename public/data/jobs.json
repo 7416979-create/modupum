@@ -364,7 +364,9 @@
         "접수": "한국장애인고용공단에 방문하거나 이메일로 내요. 병원에서는 받지 않아요. 이메일 주소는 공단 담당자에게 확인하세요.",
         "문의": "접수는 한국장애인고용공단 담당자 033-737-6643, 채용은 병원 인사팀 033-258-9387"
       },
-      "mixedSliced": true
+      "mixedSliced": true,
+      "disabledHires": 4,
+      "disabledRegion": "강원특별자치도 춘천시"
     },
     {
       "id": "308300",
@@ -506,7 +508,9 @@
       "mixedFields": [
         "⑤기간제근로자(확률형아이템조사 -장애인) 마급 일반행정 2명 (부산)"
       ],
-      "mixedSliced": true
+      "mixedSliced": true,
+      "disabledHires": 2,
+      "disabledRegion": "부산"
     },
     {
       "id": "gojobs-402999",
@@ -549,8 +553,8 @@
       "id": "cleaneye-2026-B000300-000010",
       "title": "2026년 제6회 장애인 제한경쟁 인력채용공고",
       "org": "경북IT융합산업기술원",
-      "region": "경상북도",
-      "hires": 9,
+      "region": "경북 경산시",
+      "hires": 4,
       "start": "2026-12-21",
       "end": "2027-01-04",
       "url": "https://modupum.kr/cleaneye-copy/cleaneye-2026-B000300-000010/",
@@ -587,14 +591,24 @@
         "at": "2026-12-21",
         "model": "gemini-3.5-flash",
         "trialUntil": "2026-11-12"
-      }
+      },
+      "totalHires": 9,
+      "totalRegion": "경상북도",
+      "disabledHires": 4,
+      "disabledRegion": "경북 경산시",
+      "mixed": true,
+      "mixedFields": [
+        "운영직(장애인 제한경쟁) A2·A3·B3·C2 각 1명 총 4명 (경북 경산시)"
+      ],
+      "mixedEvidence": "2026년 제6회 장애인 제한경쟁 인력채용공고",
+      "mixedSliced": true
     },
     {
       "id": "cleaneye-2026-B000300-000009",
       "title": "2026년 제6회 인력채용공고",
       "org": "경북IT융합산업기술원",
-      "region": "경상북도",
-      "hires": 9,
+      "region": "경북 경산시",
+      "hires": 4,
       "start": "2026-12-21",
       "end": "2027-01-04",
       "url": "https://modupum.kr/cleaneye-copy/cleaneye-2026-B000300-000009/",
@@ -634,7 +648,15 @@
         "at": "2026-12-22",
         "model": "codex-review",
         "mixed": true
-      }
+      },
+      "totalHires": 9,
+      "totalRegion": "경상북도",
+      "disabledHires": 4,
+      "disabledRegion": "경북 경산시",
+      "mixedFields": [
+        "운영직(장애인 제한경쟁) A2·A3·B3·C2 각 1명 총 4명 (경북 경산시)"
+      ],
+      "mixedSliced": true
     },
     {
       "id": "308229",
@@ -713,7 +735,9 @@
         "문의": "전화번호는 원문에서 확인하세요.",
         "연장": "정규직으로 바뀌지 않아요."
       },
-      "mixedSliced": true
+      "mixedSliced": true,
+      "disabledHires": 2,
+      "disabledRegion": "대전"
     },
     {
       "id": "korea-403636",
@@ -873,7 +897,9 @@
         "접수": "회사 채용 누리집에서 온라인으로 내요. 서류, 필기시험(2월 13일), 면접 순서로 뽑아요. 시험 볼 때 도움이 필요하면 지원서에서 편의지원을 고르세요. 주소는 원문에서 확인하세요.",
         "문의": "채용 콜센터 02-6377-2526, 02-6377-2527 (평일 오전 9시~오후 6시)"
       },
-      "mixedSliced": true
+      "mixedSliced": true,
+      "disabledHires": 4,
+      "disabledRegion": "인천,경기,강원,경남,전남광주"
     },
     {
       "id": "gojobs-403238",
@@ -995,51 +1021,6 @@
       }
     },
     {
-      "id": "cleaneye-2027-2021000007-000001",
-      "title": "2026년 기간제근로자 통합채용 공고",
-      "org": "전남광주통합특별시서구시설관리공단",
-      "region": "전남광주통합특별시",
-      "hires": 53,
-      "start": "2026-12-24",
-      "end": "2027-01-07",
-      "url": "https://modupum.kr/cleaneye-copy/cleaneye-2027-2021000007-000001/",
-      "disabledOnly": true,
-      "disabledEvidence": "환경정비 1 (월~금) 08:00~17:00 장애인 제한경쟁",
-      "orgType": "공공기관",
-      "source": "클린아이",
-      "sourceLabel": "클린아이(공공기관 채용정보)",
-      "pay": "2600만원 이상",
-      "employType": "신입",
-      "notes": [],
-      "mixed": true,
-      "mixedEvidence": "환경정비 1 (월~금) 08:00~17:00 장애인 제한경쟁",
-      "mixedSource": "첨부: 2027년 기간제근로자 채용 계획 공고문_최종.pdf",
-      "originalUrl": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2027&ypEntId=2021000007&entSeq=000001",
-      "verified": true,
-      "easy": {
-        "언제까지": "2027년 1월 7일(목) 17:00까지",
-        "무슨일고용": "장애인 제한경쟁 환경정비 · 기간제근로자",
-        "어디서": "생활환경센터, 자원회수센터, 풍암국민체육센터",
-        "누가": [
-          "「장애인고용촉진 및 직업재활법 시행령 규정에 해당하는 장애인」",
-          "청소 및 미화업무를 수행할 수 있는 자",
-          "공단 기간제근로자 관리규정 제10조(채용 결격사유)에 해당되지 않는 자"
-        ],
-        "몇명": "종량제봉투 환경정비 1명, 자원회수센터 환경정비 1명, 풍암국민체육센터 환경정비(남성) 1명",
-        "무슨일": "환경정비 업무를 맡아요.",
-        "일하는시간": "종량제봉투 환경정비 (월~금) 08:00~17:00, 자원회수센터 환경정비 (월~금) 09:30~14:00, 풍암국민체육센터 환경정비 (월~금) 08:00~12:30 또는 15:30~20:00 (단시간 4h)",
-        "급여": "서구 생활임금 적용(시간당 13,440원)이며, 4대보험 적용과 주휴수당, 연차유급휴가가 있어요.",
-        "접수": "공단 방문 접수 또는 이메일 접수 중 택1로 제출해요.",
-        "문의": "전남광주통합특별시 서구시설관리공단 혁신경영팀 062-601-6014"
-      },
-      "auto": {
-        "at": "2026-12-26",
-        "model": "manual-verify",
-        "trialUntil": "2026-11-12",
-        "mixed": true
-      }
-    },
-    {
       "id": "308298",
       "title": "부산혈액원 헌혈의집 동래센터 비정규직 헌혈권장원(장애인 제한경쟁) 채용 공고",
       "org": "대한적십자사",
@@ -1079,8 +1060,8 @@
       "id": "308352",
       "title": "2027년도 상반기 체험형 인턴 채용공고",
       "org": "한국주택금융공사",
-      "region": "서울,부산,대구,인천,대전,울산,세종,경기,강원,충북,충남,전북,전남광주,경북,경남,제주",
-      "hires": 185,
+      "region": "부산,서울,경기",
+      "hires": 10,
       "start": "2026-12-24",
       "end": "2027-01-08",
       "url": "https://corp.hf.go.kr/ko/sub01/KO1_0703_01S.do",
@@ -1112,7 +1093,15 @@
         "model": "gemini-3.5-flash",
         "trialUntil": "2026-11-12",
         "mixed": true
-      }
+      },
+      "totalHires": 185,
+      "totalRegion": "서울,부산,대구,인천,대전,울산,세종,경기,강원,충북,충남,전북,전남광주,경북,경남,제주",
+      "disabledHires": 10,
+      "disabledRegion": "부산,서울,경기",
+      "mixedFields": [
+        "체험형 인턴(장애인특별전형) 10명 (부산 본·지사, 서울·경기 지사)"
+      ],
+      "mixedSliced": true
     },
     {
       "id": "korea-403646",
@@ -1277,8 +1266,8 @@
       "id": "308399",
       "title": "제2026-3호 청소년매체환경보호센터 직원(청소년유해매체 점검단) 모집",
       "org": "한국청소년상담복지개발원",
-      "region": "서울,부산,대구,인천,대전,울산,세종,경기,강원,충북,충남,전북,전남광주,경북,경남,제주",
-      "hires": 100,
+      "region": "전국(재택근무)",
+      "hires": 10,
       "start": "2026-12-28",
       "end": "2027-01-12",
       "url": "https://job.alio.go.kr/recruitview.do?idx=308399",
@@ -1310,14 +1299,22 @@
         "model": "gemini-3.5-flash",
         "trialUntil": "2026-11-12",
         "mixed": true
-      }
+      },
+      "totalHires": 100,
+      "totalRegion": "서울,부산,대구,인천,대전,울산,세종,경기,강원,충북,충남,전북,전남광주,경북,경남,제주",
+      "disabledHires": 10,
+      "disabledRegion": "전국(재택근무)",
+      "mixedFields": [
+        "기간제 조사원(장애인 제한채용) 10명 (재택근무)"
+      ],
+      "mixedSliced": true
     },
     {
       "id": "cleaneye-2027-2024000008-000001",
       "title": "2027년 문경관광공사 기간제근로자(1차) 채용 공고",
       "org": "문경관광공사",
-      "region": "경상북도",
-      "hires": 14,
+      "region": "경북 문경시",
+      "hires": 2,
       "start": "2026-12-24",
       "end": "2027-01-12",
       "url": "https://modupum.kr/cleaneye-copy/cleaneye-2027-2024000008-000001/",
@@ -1356,7 +1353,15 @@
         "model": "gemini-3.5-flash",
         "trialUntil": "2026-11-12",
         "mixed": true
-      }
+      },
+      "totalHires": 14,
+      "totalRegion": "경상북도",
+      "disabledHires": 2,
+      "disabledRegion": "경북 문경시",
+      "mixedFields": [
+        "기간제근로자 제한경쟁(장애인전형) 2명 (경북 문경시)"
+      ],
+      "mixedSliced": true
     },
     {
       "id": "308512",
@@ -1434,8 +1439,8 @@
       "id": "308487",
       "title": "대한건설기계안전관리원 제2027-01호 채용 공고",
       "org": "재단법인 대한건설기계안전관리원",
-      "region": "서울,부산,대구,인천,대전,울산,세종,경기,강원,충북,충남,전북,전남광주,경북,경남,제주",
-      "hires": 37,
+      "region": "서울",
+      "hires": 2,
       "start": "2026-12-30",
       "end": "2027-01-13",
       "url": "https://www.kcesi.or.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1023&q_bbscttSn=20261230105837171&q_estnColumn1=&q_estnColumn2=&q_estnColumn5=&q_searchVal=&q_currPage=1&q_sortName=&q_sortOrder=&",
@@ -1469,7 +1474,15 @@
         "mixed": true,
         "reviewedBy": "gemini-4-hydrogen-medium",
         "reviewedAt": "2026-12-30 16:12"
-      }
+      },
+      "totalHires": 37,
+      "totalRegion": "서울,부산,대구,인천,대전,울산,세종,경기,강원,충북,충남,전북,전남광주,경북,경남,제주",
+      "disabledHires": 2,
+      "disabledRegion": "서울",
+      "mixedFields": [
+        "A-9 체험형인턴(장애인제한경쟁) 2명 (서울 서초구)"
+      ],
+      "mixedSliced": true
     },
     {
       "id": "kead-218521",
@@ -1516,8 +1529,8 @@
       "id": "cleaneye-2026-B000014-000004",
       "title": "(재)충남콘텐츠진흥원 2026년 제3차 계약직 직원채용 공고",
       "org": "재단법인 충남콘텐츠진흥원",
-      "region": "충청남도",
-      "hires": 9,
+      "region": "충남 천안시",
+      "hires": 1,
       "start": "2026-12-30",
       "end": "2027-01-13",
       "url": "https://modupum.kr/cleaneye-copy/cleaneye-2026-B000014-000004/",
@@ -1559,14 +1572,22 @@
         "mixed": true,
         "reviewedBy": "gemini-4-hydrogen-medium",
         "reviewedAt": "2026-12-30 19:08"
-      }
+      },
+      "totalHires": 9,
+      "totalRegion": "충청남도",
+      "disabledHires": 1,
+      "disabledRegion": "충남 천안시",
+      "mixedFields": [
+        "충청권AI라운지 운영지원(장애인제한경쟁) 1명 (충남 천안시)"
+      ],
+      "mixedSliced": true
     },
     {
       "id": "308527",
       "title": "한국국방연구원 2027년도 정기 1차 채용공고",
       "org": "한국국방연구원",
-      "region": "서울,충남",
-      "hires": 23,
+      "region": "서울",
+      "hires": 1,
       "start": "2026-12-30",
       "end": "2027-01-15",
       "url": "https://job.alio.go.kr/recruitview.do?idx=308527",
@@ -1597,7 +1618,15 @@
         "model": "gemini-3.5-flash",
         "trialUntil": "2026-11-12",
         "mixed": true
-      }
+      },
+      "totalHires": 23,
+      "totalRegion": "서울,충남",
+      "disabledHires": 1,
+      "disabledRegion": "서울",
+      "mixedFields": [
+        "청년인턴(체험형) - 장애인 제한경쟁 1명 (서울 동대문구)"
+      ],
+      "mixedSliced": true
     },
     {
       "id": "kead-218634",

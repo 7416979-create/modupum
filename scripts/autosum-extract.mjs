@@ -44,7 +44,7 @@ function findPdftoppm() {
   return 'pdftoppm'
 }
 const MAX_BYTES = 15 * 1024 * 1024
-const MAX_FILES = 6
+const MAX_FILES = 10
 const ENT = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&nbsp;': ' ' }
 
 const decode = (s) => s.replace(/&[a-z#0-9]+;/gi, (e) => ENT[e.toLowerCase()] ?? ' ')
@@ -143,7 +143,11 @@ const UNPACK_ZIP_PY = [
   '      try: fn = fn.encode("cp437").decode("cp949")',
   '      except Exception: pass',
   '    return pathlib.PurePosixPath(fn.replace("\\\\", "/")).name',
-  '  infos.sort(key=lambda i: (0 if ("공고" in dec(i) or "안내" in dec(i)) else 1, dec(i)))',
+  '  def rank_name(fn):',
+  '    if any(k in fn for k in ("공고", "요강", "계획", "직무", "모집", "선발")): return 0',
+  '    if any(k in fn for k in ("지원서", "응시원서", "동의서", "이력서", "자기소개서", "자소서", "서약서", "위임장", "양식", "서식")): return 2',
+  '    return 1',
+  '  infos.sort(key=lambda i: (rank_name(dec(i)), dec(i)))',
   '  for idx, info in enumerate(infos, 1):',
   '    if len(out) >= max_n or info.file_size <= 0 or total + info.file_size > max_b: continue',
   '    name = dec(info)',

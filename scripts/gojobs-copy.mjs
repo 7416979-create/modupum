@@ -4,6 +4,7 @@
 import { mkdir, readFile, writeFile, rm, readdir } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { activeCrossHoldIds } from './evidence-lib.mjs'
 import { COPY_DIR, GOJOBS_ORIGIN, MAX_ATTACH_BYTES, attachOrder, copyUrl, expiredSns, extOf, parseView, renderCopyHtml } from './gojobs-copy-lib.mjs'
 
 export const ROOT = new URL(`../public/${COPY_DIR}/`, import.meta.url)
@@ -124,8 +125,11 @@ export const makeCopies = async (fetchRetry, jobs, rows, now) => {
     }
     await sleep(2000)
   }
-  // 게시하지 않는 공고의 사본은 남기지 않는다.
-  const keep = new Set(ok.map((j) => j.id.replace(/^gojobs-/, '')))
+  // 게시하지 않는 공고의 사본은 남기지 않는다. 단, 교차검수 보류(cross-review-holds.json) 중인 마감 전 공고는 정정공고 대조·복구를 위해 로컬 public/gojobs 에만 유지한다(배포본 dist 에서는 evidence-gate 가 차단).
+  const todayYmd = new Date(now + 9 * 3600 * 1000).toISOString().slice(0, 10)
+  const crossHoldsRaw = JSON.parse(await readFile(new URL('./cross-review-holds.json', import.meta.url), 'utf8').catch(() => '{}'))
+  const heldSns = new Set([...activeCrossHoldIds(crossHoldsRaw, todayYmd)].filter((id) => id.startsWith('gojobs-')).map((id) => id.slice(7)))
+  const keep = new Set([...ok.map((j) => j.id.replace(/^gojobs-/, '')), ...heldSns])
   for (const sn of Object.keys(items)) {
     if (!keep.has(sn)) {
       await rm(new URL(`${sn}/`, ROOT), { recursive: true, force: true })

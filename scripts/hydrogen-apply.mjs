@@ -112,24 +112,54 @@ export const applyHydrogenResults = (
 
     if (verdict === '전용') {
       const isMild = raw.mildOnly === true || MILD_ONLY_RE.test(`${quote} ${reason} ${targetTitle}`)
-      confirmed[id] = { at: today, verdict: '전용', quote, reason, org: targetOrg, title: targetTitle, end: targetEnd, ...(isMild ? { mildOnly: true } : {}) }
+      const rawMixedFields = Array.isArray(raw.mixedFields) && raw.mixedFields.length > 0
+        ? raw.mixedFields.map((x) => String(x).trim()).filter(Boolean)
+        : null
+      const rawDisHires = typeof raw.disabledHires === 'number' && raw.disabledHires > 0
+        ? raw.disabledHires
+        : (typeof raw.hires === 'number' && raw.hires > 0 ? raw.hires : undefined)
+      const rawDisRegion = String(raw.disabledRegion ?? raw.region ?? '').trim()
+
       let itemToPublish = pendingItem || existingJob || queueConfirmedMap.get(id)
+      const prevTotalHires = itemToPublish?.totalHires ?? (itemToPublish?.mixed === true && !itemToPublish?.mixedSliced && typeof itemToPublish?.hires === 'number' ? itemToPublish.hires : undefined)
+      const prevTotalRegion = itemToPublish?.totalRegion ?? (itemToPublish?.mixed === true && !itemToPublish?.mixedSliced && itemToPublish?.region ? itemToPublish.region : undefined)
+
+      confirmed[id] = {
+        at: today,
+        verdict: '전용',
+        quote,
+        reason,
+        org: targetOrg,
+        title: targetTitle,
+        end: targetEnd,
+        ...(isMild ? { mildOnly: true } : {}),
+        ...(rawMixedFields ? { mixedFields: rawMixedFields } : {}),
+        ...(rawDisHires !== undefined ? { disabledHires: rawDisHires } : {}),
+        ...(rawDisRegion ? { disabledRegion: rawDisRegion } : {}),
+      }
       if (itemToPublish) {
         const nextItem = { ...itemToPublish }
         delete nextItem.suspect
         if (isMild) nextItem.mildOnly = true
+        if (prevTotalHires !== undefined) nextItem.totalHires = prevTotalHires
+        if (prevTotalRegion) nextItem.totalRegion = prevTotalRegion
         // 혼합(mixed) 공고 직무 단위 슬라이싱 정보 반영
-        if (Array.isArray(raw.mixedFields) && raw.mixedFields.length > 0) {
+        if (rawMixedFields) {
           nextItem.mixed = true
-          nextItem.mixedFields = raw.mixedFields.map((x) => String(x).trim()).filter(Boolean)
+          nextItem.mixedFields = rawMixedFields
           nextItem.mixedSliced = true
         }
-        if (typeof raw.hires === 'number' && raw.hires > 0 && (nextItem.mixed === true || nextItem.hires == null)) {
-          nextItem.hires = raw.hires
+        if (rawDisHires !== undefined && (nextItem.mixed === true || nextItem.hires == null)) {
+          nextItem.disabledHires = rawDisHires
+          nextItem.hires = rawDisHires
           if (nextItem.mixed === true) nextItem.mixedSliced = true
+        } else if (nextItem.mixed === true && nextItem.disabledHires === undefined && !nextItem.mixedSliced) {
+          // 장애인 전형 인원이 불분명한 혼합공고는 전체 모집인원을 hires 에 대신 노출하지 않는다.
+          nextItem.hires = null
         }
-        if (raw.region && (!nextItem.region || nextItem.mixed === true)) {
-          nextItem.region = String(raw.region).trim()
+        if (rawDisRegion && (!nextItem.region || nextItem.mixed === true)) {
+          nextItem.disabledRegion = rawDisRegion
+          nextItem.region = rawDisRegion
           if (nextItem.mixed === true) nextItem.mixedSliced = true
         }
         // 출구(evidence-gate)와 근거 단일 파이프 직결: 확정 인용문을 공고 데이터에도 기록
@@ -176,10 +206,10 @@ export const applyHydrogenResults = (
         hideItems.push({ id, title: targetTitle, reason: reason || '운영 방침에 따른 제외 직종', quote, at: nowIso, by: 'hydrogen', policyExcluded: true })
       }
       if (mixedItems[id]) {
-        mixedItems[id] = { ...mixedItems[id], state: 'excluded', hydrogen: '제외', why: reason || '운영 방침 제외', ruleVer: MIXED_RULE_VER }
+        mixedItems[id] = { ...mixedItems[id], state: 'excluded', hydrogen: '제외', excludeKind: 'policy_excluded', why: reason || '운영 방침 제외', ruleVer: MIXED_RULE_VER }
       }
       if (alioMixedItems[id]) {
-        alioMixedItems[id] = { ...alioMixedItems[id], state: 'excluded', hydrogen: '제외', ruleVer: MIXED_RULE_VER }
+        alioMixedItems[id] = { ...alioMixedItems[id], state: 'excluded', hydrogen: '제외', excludeKind: 'policy_excluded', ruleVer: MIXED_RULE_VER }
       }
       for (let i = 0; i < queueItems.length; i += 1) {
         if (queueItems[i].id === id) {
@@ -195,10 +225,10 @@ export const applyHydrogenResults = (
         hideItems.push({ id, title: targetTitle, reason, quote, at: nowIso, by: 'hydrogen' })
       }
       if (mixedItems[id]) {
-        mixedItems[id] = { ...mixedItems[id], state: 'no', hydrogen: '아님', why: reason || quote, ruleVer: MIXED_RULE_VER }
+        mixedItems[id] = { ...mixedItems[id], state: 'no', hydrogen: '아님', excludeKind: 'not_disabled', why: reason || quote, ruleVer: MIXED_RULE_VER }
       }
       if (alioMixedItems[id]) {
-        alioMixedItems[id] = { ...alioMixedItems[id], state: 'no', hydrogen: '아님', ruleVer: MIXED_RULE_VER }
+        alioMixedItems[id] = { ...alioMixedItems[id], state: 'no', hydrogen: '아님', excludeKind: 'not_disabled', ruleVer: MIXED_RULE_VER }
       }
       for (let i = 0; i < queueItems.length; i += 1) {
         if (queueItems[i].id === id) {

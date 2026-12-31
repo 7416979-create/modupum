@@ -219,6 +219,10 @@ export const buildCleaneyeMixedJob = (row, info, verdict, rules) => {
   const base = buildCleaneyeJob(row, info, rules)
   return {
     ...base,
+    totalHires: base.hires ?? null,
+    totalRegion: base.region ?? '',
+    // 혼합공고는 장애인 전형 인원이 확정되기 전까지 전체 모집인원을 hires 로 대신 표시하지 않는다.
+    hires: null,
     disabledOnly: true,
     mixed: true,
     mixedEvidence: verdict.evidence,

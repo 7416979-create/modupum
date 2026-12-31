@@ -71,10 +71,10 @@ export const basisText = (job, ledger = {}) => {
 
 // 청소·미화 직종은 올리지 않는다(대표님 결정 12-25). 직무 이름을 적는 칸만 보고, 다른 직무가 함께 있으면 남긴다.
 const CLEANING = /청소(?!년)|미화|환경\s*정비|환경\s*관리원|환경\s*공무(?:관|직)/
-const OTHER_WORK = /사무|행정|안내|경비|당직|조리|급식|운전|상담|도서|체육|전산|포장|배송/
+const OTHER_WORK = /사무|행정|서무|민원|회계|안내|경비|당직|조리|급식|운전|상담|도서|사서|체육|전산|포장|배송|연구|기술|기계|전기|간호|의료|복지/
 const cleaningOnly = (s) => CLEANING.test(s) && !OTHER_WORK.test(s)
-// 규칙을 만들기 전에 이미 올라가 있던 6건은 마감까지 그대로 둔다(대표님 결정 12-25).
-const CLEANING_EXEMPT = new Set(['manual-guriyouth-2026-149', 'gojobs-402468', 'gojobs-402427', 'gojobs-402203', 'cleaneye-2027-2021000007-000001', 'kead-218521'])
+// 규칙을 만들기 전에 이미 올라가 있던 예외 중 대표님이 제외 확정한 환경정비(cleaneye-2027-2021000007-000001)는 제외한다(12-31).
+const CLEANING_EXEMPT = new Set(['manual-guriyouth-2026-149', 'gojobs-402468', 'gojobs-402427', 'gojobs-402203', 'kead-218521'])
 
 export const isCleaningJob = (job) => {
   if (CLEANING_EXEMPT.has(job?.id)) return false

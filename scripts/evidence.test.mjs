@@ -111,3 +111,16 @@ test('원문 교차검수 보류 장부(cross-review-holds.json)에 등록된 �
   assert.deepEqual(r.crossHeld.map((x) => x.id), ['gojobs-403385'])
   assert.equal(r.held.length, 0)
 })
+
+test('광주서구시설관리공단 환경정비(cleaneye-2027-2021000007-000001)는 미화 제외 방침에 따라 정책 제외된다', () => {
+  const job = {
+    id: 'cleaneye-2027-2021000007-000001',
+    org: '전남광주통합특별시서구시설관리공단',
+    title: '2026년 기간제근로자 통합채용 공고',
+    easy: { 무슨일고용: '장애인 제한경쟁 환경정비 · 기간제근로자' },
+    end: '2027-01-07',
+  }
+  const r = gateByEvidence([job], { ledger: { [job.id]: { by: 'user' } } })
+  assert.deepEqual(r.excluded.map((x) => x.id), [job.id])
+  assert.equal(r.items.length, 0)
+})

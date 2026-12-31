@@ -208,3 +208,32 @@ test('교차검수 보류(crossHoldIds) 중인 공고는 재수집되어도 게�
   assert.deepEqual(r.published.map((x) => x.id), ['308233'])
   assert.deepEqual(r.pending, [])
 })
+
+test('혼합공고 인원·근무지 분리 및 잠금: verified=true 이전 재수집에서도 장애인 전형 인원이 전체 인원으로 덮어써지지 않는다', () => {
+  // 1) 확정 전 혼합공고는 totalHires 를 hires 로 대신 표시하지 않고 null 유지
+  const rawMixed = { id: '308352', org: '한국주택금융공사', title: '체험형 인턴', hires: 185, region: '전국 16개 시도', mixed: true, end: '2027-01-08' }
+  const preGate = gateItems([rawMixed], { confirmedIds: new Set(['308352']), today: '2026-12-31' })
+  assert.equal(preGate.published[0].totalHires, 185)
+  assert.equal(preGate.published[0].hires, null)
+
+  // 2) 하이드로젠이 disabledHires=10, disabledRegion='부산,서울,경기' 로 확정하면 confirmed 에 잠금 저장
+  const applied = applyHydrogenResults(
+    [{ id: '308352', verdict: '전용', quote: '체험형 인턴(장애인특별전형) 총 10명', hires: 10, region: '부산,서울,경기', mixedFields: ['체험형 인턴(장애인특별전형) 10명'] }],
+    { pendingData: { items: [rawMixed] }, today: '2026-12-31', nowIso: '2026-12-31T10:00:00Z' },
+  )
+  assert.equal(applied.confirmedData.items['308352'].disabledHires, 10)
+  assert.equal(applied.confirmedData.items['308352'].disabledRegion, '부산,서울,경기')
+  const pub = applied.jobsData.items.find((x) => x.id === '308352')
+  assert.equal(pub.hires, 10)
+  assert.equal(pub.disabledHires, 10)
+  assert.equal(pub.totalHires, 185)
+
+  // 3) verified=true 및 easy 생성 전 재수집으로 전체 hires=185 가 다시 들어와도 lockedSlices 가 장애인 인원 10명을 지킨다
+  const lockedSlices = new Map([['308352', { disabledHires: 10, disabledRegion: '부산,서울,경기', mixedFields: ['체험형 인턴(장애인특별전형) 10명'] }]])
+  const recollected = { id: '308352', org: '한국주택금융공사', title: '체험형 인턴', hires: 185, region: '전국 16개 시도', end: '2027-01-08' }
+  const postGate = gateItems([recollected], { confirmedIds: new Set(['308352']), lockedSlices, today: '2026-12-31' })
+  assert.equal(postGate.published[0].hires, 10)
+  assert.equal(postGate.published[0].disabledHires, 10)
+  assert.equal(postGate.published[0].totalHires, 185)
+  assert.equal(postGate.published[0].region, '부산,서울,경기')
+})

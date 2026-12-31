@@ -2,8 +2,9 @@
 //   public: 저장 데이터(public/data/jobs.json)에서 근거 없는 공고를 빼고 scripts/evidence-held.json 에 보관
 //   dist  : 배포본에서만 뺀다(어느 경로로 저장됐든 마지막에 걸림)
 // 절반 넘게 걸리면 규칙 고장으로 보고 아무것도 바꾸지 않은 채 실패한다(배포 중단, 이전 화면 유지).
-import { readFile, writeFile, rm } from 'node:fs/promises'
-import { pathToFileURL } from 'node:url'
+import { readFile, writeFile, rm, readdir } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { activeCrossHoldIds, basisText, gateByEvidence } from './evidence-lib.mjs'
 
 const root = new URL('../', import.meta.url)
@@ -31,11 +32,36 @@ export const runGate = async (target = 'public', { dry = false } = {}) => {
   // 배포본에만 화면용 근거 문장(basis)을 붙인다. 저장 데이터는 그대로 둔다.
   const items = target === 'dist' ? r.items.map((j) => ({ ...j, basis: basisText(j, ledger) })) : r.items
   await writeFile(jobsUrl, `${JSON.stringify({ ...data, items }, null, 2)}\n`)
-  if (target === 'public') await writeFile(heldUrl, `${JSON.stringify({ items: r.held }, null, 2)}\n`)
-  else for (const j of [...r.rejected, ...r.excluded, ...r.crossHeld]) {
-    // 보류·제외 공고의 사본 페이지도 배포본에서 뺀다.
-    const copy = j.id.startsWith('gojobs-') ? `gojobs/${j.id.slice(7)}` : j.id.startsWith('cleaneye-') ? `cleaneye-copy/${j.id}` : ''
-    if (copy && /^[\w/-]+$/.test(copy)) await rm(new URL(copy, dir), { recursive: true, force: true })
+  if (target === 'public') {
+    await writeFile(heldUrl, `${JSON.stringify({ items: r.held }, null, 2)}\n`)
+  } else {
+    // 화이트리스트 차단: 이미 jobs.json 에서 빠진 교차검수 보류·숨김·마감 공고를 포함해 최종 게시 목록(items)에 없는 모든 공개 사본(gojobs·cleaneye-copy)과 manifest 항목을 배포본(dist)에서 완전 제거한다.
+    const publishedOpenIds = new Set(items.filter((j) => j?.id && (!j.end || j.end >= today) && !crossHoldIds.has(j.id) && !hideIds.has(j.id)).map((j) => j.id))
+    const pruneCopyDir = async (subDir, idOfFolder) => {
+      const subUrl = new URL(`${subDir}/`, dir)
+      if (!existsSync(fileURLToPath(subUrl))) return 0
+      let removedCount = 0
+      for (const entry of await readdir(subUrl, { withFileTypes: true })) {
+        if (!entry.isDirectory()) continue
+        const fullId = idOfFolder(entry.name)
+        if (!publishedOpenIds.has(fullId)) {
+          await rm(new URL(`${entry.name}/`, subUrl), { recursive: true, force: true })
+          removedCount += 1
+        }
+      }
+      const mfUrl = new URL('manifest.json', subUrl)
+      if (existsSync(fileURLToPath(mfUrl))) {
+        const mf = await readJson(mfUrl, null)
+        if (mf && mf.items && typeof mf.items === 'object') {
+          const nextMfItems = Object.fromEntries(Object.entries(mf.items).filter(([k]) => publishedOpenIds.has(idOfFolder(k))))
+          await writeFile(mfUrl, `${JSON.stringify({ ...mf, items: nextMfItems }, null, 2)}\n`)
+        }
+      }
+      return removedCount
+    }
+    const rmGojobs = await pruneCopyDir('gojobs', (sn) => `gojobs-${sn}`)
+    const rmCleaneye = await pruneCopyDir('cleaneye-copy', (cid) => cid)
+    if (rmGojobs || rmCleaneye) console.log(`[근거검문:dist] 비게시·보류 사본 제거: 나라일터 ${rmGojobs}건, 클린아이 ${rmCleaneye}건`)
   }
   return r
 }
