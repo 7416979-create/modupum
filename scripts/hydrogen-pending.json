@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31 10:53",
+  "updatedAt": "2026-12-31 13:53",
   "items": [
     {
       "id": "gojobs-403530",
@@ -13,7 +13,78 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-31 10:53"
+      "copiedAt": "2026-12-31 13:49"
+    },
+    {
+      "id": "kead-218678",
+      "title": "[서울지역본부] 서울시선거관리위원회 기간제 근로자 채용 공고(~1.6. 18시)",
+      "org": "서울시선거관리위원회",
+      "region": "",
+      "hires": null,
+      "start": "",
+      "end": "2027-01-06",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218678&menuId=MENU2201",
+      "disabledOnly": true,
+      "source": "KEAD",
+      "reviewed": {
+        "verdict": "확실",
+        "judge": "rule",
+        "evidence": "응시자격 응시원서 접수일 현재 「장애인고용촉진 및 직업재활법」제2조에 의한 장애인",
+        "evidenceUrl": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218678&menuId=MENU2201",
+        "judgedAt": "2026-12-31T04:52:27.030Z"
+      }
+    },
+    {
+      "id": "korea-403778",
+      "title": "[수원출입국·외국인청 ] 2026년 제7회 기간제근로자(사무보조원) 채용(장애인 제한경쟁) 공고",
+      "org": "법무부 수원출입국.외국인청",
+      "region": "",
+      "hires": null,
+      "start": "",
+      "end": "2027-01-06",
+      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403778",
+      "disabledOnly": true,
+      "source": "정책브리핑",
+      "reviewed": {
+        "verdict": "확실",
+        "judge": "rule",
+        "evidence": "[수원출입국·외국인청 ] 2026년 제7회 기간제근로자(사무보조원) 채용(장애인 제한경쟁) 공고",
+        "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403778",
+        "judgedAt": "2026-12-31T04:52:27.030Z"
+      }
+    },
+    {
+      "id": "gojobs-403555",
+      "title": "부산연제경찰서 무기계약직 채용 재공고(장애인특별전형)",
+      "org": "경찰청 부산광역시경찰청 부산연제경찰서",
+      "region": "",
+      "hires": null,
+      "start": "2026-12-31",
+      "end": "2027-01-14",
+      "url": "https://modupum.kr/gojobs/403555/",
+      "disabledOnly": true,
+      "orgType": "국가기관",
+      "source": "나라일터",
+      "copiedAt": "2026-12-31 13:49"
+    },
+    {
+      "id": "korea-403755",
+      "title": "부산연제경찰서 무기계약직 채용 재공고(장애인특별전형)",
+      "org": "경찰청 부산광역시경찰청 부산연제경찰서",
+      "region": "",
+      "hires": null,
+      "start": "",
+      "end": "2027-01-14",
+      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403755",
+      "disabledOnly": true,
+      "source": "정책브리핑",
+      "reviewed": {
+        "verdict": "확실",
+        "judge": "rule",
+        "evidence": "부산연제경찰서 무기계약직 채용 재공고(장애인특별전형)",
+        "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403755",
+        "judgedAt": "2026-12-31T04:52:27.030Z"
+      }
     }
   ]
 }

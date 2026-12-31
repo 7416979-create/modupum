@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-31 10:54",
+  "updatedAt": "2026-12-31 13:50",
   "items": [
     {
       "id": "308367",
@@ -364,9 +364,11 @@
         "접수": "한국장애인고용공단에 방문하거나 이메일로 내요. 병원에서는 받지 않아요. 이메일 주소는 공단 담당자에게 확인하세요.",
         "문의": "접수는 한국장애인고용공단 담당자 033-737-6643, 채용은 병원 인사팀 033-258-9387"
       },
-      "mixedSliced": true,
+      "totalHires": 4,
+      "totalRegion": "강원특별자치도 춘천시",
       "disabledHires": 4,
-      "disabledRegion": "강원특별자치도 춘천시"
+      "disabledRegion": "강원특별자치도 춘천시",
+      "mixedSliced": true
     },
     {
       "id": "308300",
@@ -482,6 +484,8 @@
       "end": "2027-01-04",
       "url": "https://www.grac.or.kr/Board/Employ.aspx?searchtype=001&type=view&bno=836&searchtext=",
       "disabledOnly": true,
+      "totalHires": 38,
+      "totalRegion": "서울,부산,대구,충남,전남광주",
       "mixed": true,
       "mixedEvidence": "⑤기간제근로자(확률형아이템조사 -장애인) 마급 일반행정 2 / ⑤기간제근로자: 국가등록장애인 해당자",
       "mixedSource": "첨부: 2027년 제1차 직원 채용 공고.pdf",
@@ -508,9 +512,9 @@
       "mixedFields": [
         "⑤기간제근로자(확률형아이템조사 -장애인) 마급 일반행정 2명 (부산)"
       ],
-      "mixedSliced": true,
       "disabledHires": 2,
-      "disabledRegion": "부산"
+      "disabledRegion": "부산",
+      "mixedSliced": true
     },
     {
       "id": "gojobs-402999",
@@ -524,7 +528,7 @@
       "disabledOnly": true,
       "orgType": "교육청",
       "source": "나라일터",
-      "copiedAt": "2026-12-31 10:53",
+      "copiedAt": "2026-12-31 13:49",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 4일(월) 오전 9시 30분까지 접수해요.",
@@ -735,9 +739,11 @@
         "문의": "전화번호는 원문에서 확인하세요.",
         "연장": "정규직으로 바뀌지 않아요."
       },
-      "mixedSliced": true,
+      "totalHires": 2,
+      "totalRegion": "대전",
       "disabledHires": 2,
-      "disabledRegion": "대전"
+      "disabledRegion": "대전",
+      "mixedSliced": true
     },
     {
       "id": "korea-403636",
@@ -795,7 +801,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-31 10:53",
+      "copiedAt": "2026-12-31 13:49",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 6일(수) 18:00까지",
@@ -835,7 +841,7 @@
       "disabledOnly": true,
       "orgType": "지자체",
       "source": "나라일터",
-      "copiedAt": "2026-12-31 10:53",
+      "copiedAt": "2026-12-31 13:49",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 6일까지 접수해요.",
@@ -897,9 +903,11 @@
         "접수": "회사 채용 누리집에서 온라인으로 내요. 서류, 필기시험(2월 13일), 면접 순서로 뽑아요. 시험 볼 때 도움이 필요하면 지원서에서 편의지원을 고르세요. 주소는 원문에서 확인하세요.",
         "문의": "채용 콜센터 02-6377-2526, 02-6377-2527 (평일 오전 9시~오후 6시)"
       },
-      "mixedSliced": true,
+      "totalHires": 4,
+      "totalRegion": "인천,경기,강원,경남,전남광주",
       "disabledHires": 4,
-      "disabledRegion": "인천,경기,강원,경남,전남광주"
+      "disabledRegion": "인천,경기,강원,경남,전남광주",
+      "mixedSliced": true
     },
     {
       "id": "gojobs-403238",
@@ -913,7 +921,7 @@
       "disabledOnly": true,
       "orgType": "국가기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-31 10:53",
+      "copiedAt": "2026-12-31 13:49",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 7일(목)까지예요.",
@@ -950,7 +958,7 @@
       "disabledOnly": true,
       "orgType": "공공기관",
       "source": "나라일터",
-      "copiedAt": "2026-12-31 10:53",
+      "copiedAt": "2026-12-31 13:49",
       "verified": true,
       "easy": {
         "언제까지": "2027년 1월 7일(목) 18:00까지",
@@ -1066,6 +1074,8 @@
       "end": "2027-01-08",
       "url": "https://corp.hf.go.kr/ko/sub01/KO1_0703_01S.do",
       "disabledOnly": true,
+      "totalHires": 185,
+      "totalRegion": "서울,부산,대구,인천,대전,울산,세종,경기,강원,충북,충남,전북,전남광주,경북,경남,제주",
       "mixed": true,
       "mixedEvidence": "부산 소재 본·지사(장애인특별전형)",
       "mixedSource": "공고 정보",
@@ -1094,13 +1104,11 @@
         "trialUntil": "2026-11-12",
         "mixed": true
       },
-      "totalHires": 185,
-      "totalRegion": "서울,부산,대구,인천,대전,울산,세종,경기,강원,충북,충남,전북,전남광주,경북,경남,제주",
-      "disabledHires": 10,
-      "disabledRegion": "부산,서울,경기",
       "mixedFields": [
         "체험형 인턴(장애인특별전형) 10명 (부산 본·지사, 서울·경기 지사)"
       ],
+      "disabledHires": 10,
+      "disabledRegion": "부산,서울,경기",
       "mixedSliced": true
     },
     {
@@ -1272,6 +1280,8 @@
       "end": "2027-01-12",
       "url": "https://job.alio.go.kr/recruitview.do?idx=308399",
       "disabledOnly": true,
+      "totalHires": 100,
+      "totalRegion": "서울,부산,대구,인천,대전,울산,세종,경기,강원,충북,충남,전북,전남광주,경북,경남,제주",
       "mixed": true,
       "mixedEvidence": "○ 장애인 제한채용",
       "mixedSource": "공고 정보",
@@ -1300,13 +1310,11 @@
         "trialUntil": "2026-11-12",
         "mixed": true
       },
-      "totalHires": 100,
-      "totalRegion": "서울,부산,대구,인천,대전,울산,세종,경기,강원,충북,충남,전북,전남광주,경북,경남,제주",
-      "disabledHires": 10,
-      "disabledRegion": "전국(재택근무)",
       "mixedFields": [
         "기간제 조사원(장애인 제한채용) 10명 (재택근무)"
       ],
+      "disabledHires": 10,
+      "disabledRegion": "전국(재택근무)",
       "mixedSliced": true
     },
     {
@@ -1445,6 +1453,8 @@
       "end": "2027-01-13",
       "url": "https://www.kcesi.or.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1023&q_bbscttSn=20261230105837171&q_estnColumn1=&q_estnColumn2=&q_estnColumn5=&q_searchVal=&q_currPage=1&q_sortName=&q_sortOrder=&",
       "disabledOnly": true,
+      "totalHires": 37,
+      "totalRegion": "서울,부산,대구,인천,대전,울산,세종,경기,강원,충북,충남,전북,전남광주,경북,경남,제주",
       "mixed": true,
       "mixedEvidence": "○ 장애인 제한경쟁(2명)",
       "mixedSource": "첨부: 제2027-01호 대한건설기계안전관리원 채용공고문.pdf",
@@ -1475,13 +1485,11 @@
         "reviewedBy": "gemini-4-hydrogen-medium",
         "reviewedAt": "2026-12-30 16:12"
       },
-      "totalHires": 37,
-      "totalRegion": "서울,부산,대구,인천,대전,울산,세종,경기,강원,충북,충남,전북,전남광주,경북,경남,제주",
-      "disabledHires": 2,
-      "disabledRegion": "서울",
       "mixedFields": [
         "A-9 체험형인턴(장애인제한경쟁) 2명 (서울 서초구)"
       ],
+      "disabledHires": 2,
+      "disabledRegion": "서울",
       "mixedSliced": true
     },
     {
@@ -1592,6 +1600,8 @@
       "end": "2027-01-15",
       "url": "https://job.alio.go.kr/recruitview.do?idx=308527",
       "disabledOnly": true,
+      "totalHires": 23,
+      "totalRegion": "서울,충남",
       "mixed": true,
       "mixedEvidence": "★ 청년인턴(체험형) - 장애인 제한경쟁",
       "mixedSource": "공고 정보",
@@ -1619,13 +1629,11 @@
         "trialUntil": "2026-11-12",
         "mixed": true
       },
-      "totalHires": 23,
-      "totalRegion": "서울,충남",
-      "disabledHires": 1,
-      "disabledRegion": "서울",
       "mixedFields": [
         "청년인턴(체험형) - 장애인 제한경쟁 1명 (서울 동대문구)"
       ],
+      "disabledHires": 1,
+      "disabledRegion": "서울",
       "mixedSliced": true
     },
     {
@@ -1683,5 +1691,5 @@
       }
     }
   ],
-  "keadCheckedAt": "2026-12-31 10:54"
+  "keadCheckedAt": "2026-12-31 13:50"
 }

@@ -11,6 +11,30 @@
       "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493441"
     },
     {
+      "id": "mohw-1493445",
+      "title": "산정특례 대상 희귀질환 77개 신규 지정, 전체 1,465개로 확대",
+      "summary": "보건복지부(장관 정은경)는 2027년 1월 1일부터 산정특례 적용 대상 희귀질환 77개를 신규지정하여 전체 1,465개로 확대하고, 극희귀질환 진단과 산정특례 등록을 위한 진단요양기관을 추가 지정한다고 밝혔다.",
+      "source": "보건복지부 보도자료",
+      "date": "2026-12-31",
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493445"
+    },
+    {
+      "id": "mohw-1493446",
+      "title": "비용 부담으로 치료 중단 겪던 전이성 대장암 등 중증·희귀질환 치료제 건강보험 적용 확대",
+      "summary": "보건복지부(장관 정은경)는 건강보험정책심의위원회 심의에 따라 2027년 1월 1일부터 ▲3차 이상 전이성 대장암(전이성 직장·결장암) ▲ 5차 이상 재발 또는 불응성 다발골수종 ▲특발성 폐섬유증 등 중증·희귀 질환의 치료제에 대하여 건강보험이 확대 …",
+      "source": "보건복지부 보도자료",
+      "date": "2026-12-31",
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493446"
+    },
+    {
+      "id": "seoul-welfare-585460",
+      "title": "(일정변경)(#의정부)'의정부역 센트럴 아이파크 2단지' 서울시 장애인 특별공급 기관추천 일정 1차 변경 안내",
+      "summary": "(일정변경)(#의정부)'의정부역 센트럴 아이파크 2단지' 서울시 장애인 특별공급 기관추천 일정 1차 변경 안내",
+      "source": "서울시 복지 소식",
+      "date": "2026-12-31",
+      "url": "https://news.seoul.go.kr/welfare/archives/585460"
+    },
+    {
       "id": "mohw-notice-1493390",
       "title": "장애인 개인예산제 시범사업(4차년도) 지역선정 공모 결과 공고",
       "summary": "장애인 개인예산제 시범사업(4차년도) 지역선정 공모 결과 공고",
@@ -2747,46 +2771,6 @@
       "relevance": "핵심생활",
       "subTag": "특공 신청안내",
       "briefCheckedAt": "2026-12-08"
-    },
-    {
-      "id": "seoul-welfare-584549",
-      "title": "(새소식2026-124)(#화성)'병점복합 주복1블록' 서울시 장애인 특별공급 기관추천 안내",
-      "summary": "(새소식2026-124)(#화성)'병점복합 주복1블록' 서울시 장애인 특별공급 기관추천 안내",
-      "source": "서울시 복지 소식",
-      "date": "2026-11-10",
-      "url": "https://news.seoul.go.kr/welfare/archives/584549",
-      "license": "KOGL_4_LINK_ONLY",
-      "category": "주거·청약",
-      "relevance": "핵심생활",
-      "subTag": "특공 신청안내",
-      "briefCheckedAt": "2026-12-08"
-    },
-    {
-      "id": "seoul-welfare-584544",
-      "title": "(새소식2026-123)(#수원)'서수원 제일풍경채 C-4BL' 서울시 장애인 특별공급 기관추천 안내",
-      "summary": "(새소식2026-123)(#수원)'서수원 제일풍경채 C-4BL' 서울시 장애인 특별공급 기관추천 안내",
-      "source": "서울시 복지 소식",
-      "date": "2026-11-10",
-      "url": "https://news.seoul.go.kr/welfare/archives/584544",
-      "license": "KOGL_4_LINK_ONLY",
-      "category": "주거·청약",
-      "relevance": "핵심생활",
-      "subTag": "특공 신청안내",
-      "briefCheckedAt": "2026-12-08"
-    },
-    {
-      "id": "gg-bodo-71957",
-      "title": "경기도공익활동지원센터, 기업·공익단체 협력사례 공유 행사 17일 개최",
-      "summary": "경기도공익활동지원센터, 기업·공익단체 협력사례 공유 행사 17일 개최",
-      "source": "경기도 보도자료",
-      "date": "2026-11-10",
-      "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=S017&number=71957",
-      "license": "KOGL_1_VERIFIED",
-      "category": "정책·권익",
-      "relevance": "제외",
-      "subTag": "기관소식",
-      "briefCheckedAt": "2026-12-08",
-      "excludeReason": "기업과 공익단체의 협력 성과를 공유하는 단순 행사에 관한 내용으로 국내 장애인의 일상생활과 직접적인 관련이 없습니다."
     }
   ]
 }
