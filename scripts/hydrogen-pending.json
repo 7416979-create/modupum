@@ -1,4 +1,62 @@
 {
-  "updatedAt": "2026-12-31 14:33",
-  "items": []
+  "updatedAt": "2026-12-31 15:03",
+  "items": [
+    {
+      "id": "gojobs-403599",
+      "title": "2027년도 제1회 부산지방중대범죄수사청 공무직(사무원-장애) 제한경쟁채용시험 공고문",
+      "org": "중대범죄수사청 부산지방중대범죄수사청",
+      "region": "",
+      "hires": null,
+      "start": "2026-12-31",
+      "end": "2027-01-08",
+      "url": "https://modupum.kr/gojobs/403599/",
+      "disabledOnly": true,
+      "orgType": "국가기관",
+      "source": "나라일터",
+      "copiedAt": "2026-12-31 14:58"
+    },
+    {
+      "id": "korea-403823",
+      "title": "2027년도 제1회 부산지방중대범죄수사청 공무직(사무원-장애) 제한경쟁채용시험 공고문",
+      "org": "중대범죄수사청 부산지방중대범죄수사청",
+      "region": "",
+      "hires": null,
+      "start": "",
+      "end": "2027-01-08",
+      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403823",
+      "disabledOnly": true,
+      "source": "정책브리핑",
+      "reviewed": {
+        "verdict": "확실",
+        "judge": "rule",
+        "evidence": "2027년도 제1회 부산지방중대범죄수사청 공무직(사무원-장애) 제한경쟁채용시험 공고문",
+        "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403823",
+        "judgedAt": "2026-12-31T06:02:38.760Z"
+      }
+    },
+    {
+      "id": "kead-218682",
+      "title": "[서울지역본부] 종로문화재단 문화예술행정(문헌정보관리) 1명 모집 (~1.11.18시)",
+      "org": "종로문화재단",
+      "region": "서울특별시 종로구",
+      "hires": null,
+      "start": "2026-12-31",
+      "end": "2027-01-11",
+      "url": "https://www.kead.or.kr/bbs/jobinfo/bbsView.do?bbsCode=jobinfo&bbsCnId=218682&menuId=MENU2201",
+      "disabledOnly": true,
+      "disabledEvidence": "「장애인고용촉진 및 직업재활법 시행령」 제3조(장애인의 기준)에 해당인 장애인인 자",
+      "orgType": "공공기관",
+      "source": "KEAD",
+      "sourceLabel": "한국장애인고용공단(KEAD)",
+      "summary": {
+        "채용인원": "확인 안 됨",
+        "고용형태": "기간제근로자(개관연장사서)",
+        "접수방법": ", 서류 등을 확인하여 적절하게 지원해 주시기 바라며 내용이 다를 경우 홈페이지 채용공고 내용이 우선함을 안내드리니 착오없이 지원하시기 바랍니다.",
+        "장애인관련": [
+          "⦁ 「장애인고용촉진 및 직업재활법 시행령」 제3조(장애인의 기준)에 해당인 장애인인 자"
+        ]
+      },
+      "notes": []
+    }
+  ]
 }

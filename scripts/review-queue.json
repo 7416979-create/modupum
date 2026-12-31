@@ -476,7 +476,24 @@
       "verdict": "환경미화 단일 직종으로 운영 방침 제외(정책브리핑)",
       "evidence": "부산연제경찰서 무기계약직 채용 재공고(장애인특별전형)",
       "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403755"
+    },
+    {
+      "id": "korea-403823",
+      "title": "2027년도 제1회 부산지방중대범죄수사청 공무직(사무원-장애) 제한경쟁채용시험 공고문",
+      "org": "중대범죄수사청 부산지방중대범죄수사청",
+      "start": "2026-12-31",
+      "end": "2027-01-08",
+      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403823",
+      "source": "정책브리핑",
+      "status": "confirmed",
+      "addedAt": "2026-12-31T06:02:38.760Z",
+      "judge": "rule",
+      "judgedAt": "2026-12-31T06:02:38.760Z",
+      "verdict": "확실",
+      "evidence": "2027년도 제1회 부산지방중대범죄수사청 공무직(사무원-장애) 제한경쟁채용시험 공고문",
+      "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403823"
     }
   ],
-  "checkedAt": "2026-12-31T05:30:49.281Z"
+  "checkedAt": "2026-12-31T06:02:38.760Z",
+  "koreaAt": "2026-12-31T06:02:38.760Z"
 }
