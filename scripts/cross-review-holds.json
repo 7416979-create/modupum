@@ -252,6 +252,39 @@
           "trialUntil": "2026-11-12"
         }
       }
+    },
+    "korea-403778": {
+      "id": "korea-403778",
+      "run": "202612311840",
+      "kind": "hold",
+      "org": "법무부 수원출입국.외국인청",
+      "title": "[수원출입국·외국인청 ] 2026년 제7회 기간제근로자(사무보조원) 채용(장애인 제한경쟁) 공고",
+      "end": "2027-01-06",
+      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403778",
+      "reason": "공고 본문에는 접수기간이 계약체결일 ~ 2027년07월10일(계약기간)로 기재되어 있고 첨부 공고문에는 원서접수 기간이 2027.1.4.~1.6.으로 기재되어 접수일정이 충돌함(붙임3 이력서 응시분야 운전원 오기 포함)",
+      "sourceHash": "ff6bb99db7edc125",
+      "firstHeldAt": "2026-12-31",
+      "lastCheckedAt": "2026-12-31 19:09",
+      "unpublishedAt": "2026-12-31 19:09",
+      "jobSnapshot": {
+        "id": "korea-403778",
+        "title": "[수원출입국·외국인청 ] 2026년 제7회 기간제근로자(사무보조원) 채용(장애인 제한경쟁) 공고",
+        "org": "법무부 수원출입국.외국인청",
+        "region": "",
+        "hires": null,
+        "start": "",
+        "end": "2027-01-06",
+        "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403778",
+        "disabledOnly": true,
+        "source": "정책브리핑",
+        "reviewed": {
+          "verdict": "확실",
+          "judge": "hydrogen",
+          "evidence": "모집분야 : 기간제근로자(사무보조원, 장애인 제한경쟁 채용)",
+          "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403778",
+          "judgedAt": "2026-12-31T05:33:34.389Z"
+        }
+      }
     }
   }
 }
