@@ -1,6 +1,6 @@
 {
   "note": "원문 교차검수 보류 장부. 원문 자체 모순(급여·접수일·고용형태 충돌)이나 전형 오분류 공고는 정정공고 확인 전까지 사이트 노출(public/dist)을 즉시 차단하고, 11:05·15:05·19:05 교차검수마다 원문 변경(정정공고) 여부를 재확인한다.",
-  "updatedAt": "2026-12-31 19:09",
+  "updatedAt": "2026-12-31 20:06",
   "items": {
     "gojobs-403385": {
       "id": "gojobs-403385",
@@ -252,39 +252,9 @@
           "trialUntil": "2026-11-12"
         }
       }
-    },
-    "korea-403778": {
-      "id": "korea-403778",
-      "run": "202612311840",
-      "kind": "hold",
-      "org": "법무부 수원출입국.외국인청",
-      "title": "[수원출입국·외국인청 ] 2026년 제7회 기간제근로자(사무보조원) 채용(장애인 제한경쟁) 공고",
-      "end": "2027-01-06",
-      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403778",
-      "reason": "공고 본문에는 접수기간이 계약체결일 ~ 2027년07월10일(계약기간)로 기재되어 있고 첨부 공고문에는 원서접수 기간이 2027.1.4.~1.6.으로 기재되어 접수일정이 충돌함(붙임3 이력서 응시분야 운전원 오기 포함)",
-      "sourceHash": "ff6bb99db7edc125",
-      "firstHeldAt": "2026-12-31",
-      "lastCheckedAt": "2026-12-31 19:09",
-      "unpublishedAt": "2026-12-31 19:09",
-      "jobSnapshot": {
-        "id": "korea-403778",
-        "title": "[수원출입국·외국인청 ] 2026년 제7회 기간제근로자(사무보조원) 채용(장애인 제한경쟁) 공고",
-        "org": "법무부 수원출입국.외국인청",
-        "region": "",
-        "hires": null,
-        "start": "",
-        "end": "2027-01-06",
-        "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403778",
-        "disabledOnly": true,
-        "source": "정책브리핑",
-        "reviewed": {
-          "verdict": "확실",
-          "judge": "hydrogen",
-          "evidence": "모집분야 : 기간제근로자(사무보조원, 장애인 제한경쟁 채용)",
-          "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403778",
-          "judgedAt": "2026-12-31T05:33:34.389Z"
-        }
-      }
     }
+  },
+  "manualOverrides": {
+    "korea-403778": "2026-12-31 대표님 지시 게시: 게시판 접수기간 오기(계약기간 기입) 및 붙임3 이력서 운전원 오기는 기관 단순 오기이며 첨부 공고문(2027.1.4.~1.6. 사무보조원 장애인 제한경쟁 1명) 기준으로 정상 게시 유지. gojobs-403530은 동일 공고 중복 방지를 위해 보류 유지."
   }
 }
