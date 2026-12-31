@@ -41,6 +41,25 @@
         "reviewedBy": "gemini-4-hydrogen-medium",
         "reviewedAt": "2026-12-31 19:09"
       }
+    },
+    {
+      "id": "korea-403823",
+      "title": "2027년도 제1회 부산지방중대범죄수사청 공무직(사무원-장애) 제한경쟁채용시험 공고문",
+      "org": "중대범죄수사청 부산지방중대범죄수사청",
+      "region": "",
+      "hires": null,
+      "start": "",
+      "end": "2027-01-08",
+      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403823",
+      "disabledOnly": true,
+      "source": "정책브리핑",
+      "reviewed": {
+        "verdict": "확실",
+        "judge": "hydrogen",
+        "evidence": "2027년도 제1회 공무직근로자(사무원-장애인) 제한경쟁채용시험 공고",
+        "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403823",
+        "judgedAt": "2026-12-31T09:34:57.249Z"
+      }
     }
   ]
 }

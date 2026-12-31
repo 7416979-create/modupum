@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-31 21:43",
+  "updatedAt": "2027-01-01 01:47",
   "items": [
     {
       "id": "WLF00004639",
@@ -1121,16 +1121,6 @@
       "org": "보건복지부",
       "source": "복지로",
       "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006334&wlfareInfoReldBztpCd=01"
-    },
-    {
-      "id": "WLF00006237",
-      "title": "안부살핌 우편서비스 사업",
-      "summary": "1인 가구 증가, 사회적 관계망 약화 등 사회적 고립가구에 대한 선제적 발굴을 통한 신속한 대응과 지원으로 촘촘한 복지안전망을 구축하고자 합니다.",
-      "category": "안전·위기",
-      "target": "장애인,저소득,한부모·조손",
-      "org": "행정안전부",
-      "source": "복지로",
-      "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006237&wlfareInfoReldBztpCd=01"
     },
     {
       "id": "WLF00006224",
