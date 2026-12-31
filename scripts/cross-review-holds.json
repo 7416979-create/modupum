@@ -203,10 +203,10 @@
       "title": "[서울출입국·외국인청] 2026년도 제14회 공무직근로자(사무보조, 장애인제한경쟁] 채용 공고",
       "end": "2027-01-08",
       "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403646",
-      "reason": "고용형태 충돌: 본문 계약기간은 계약일~정년(기한의 정함이 없음)이나 붙임2 응시원서 서식은 공무직근로자-휴직대체로 모순",
+      "reason": "붙임 2 응시원서(공무직근로자-휴직대체)와 본문 계약기간(계약일~정년, 기한의 정함이 없음)이 서로 모순됨",
       "sourceHash": "14a3684bb848be5a",
       "firstHeldAt": "2026-12-31",
-      "lastCheckedAt": "2026-12-31 15:12",
+      "lastCheckedAt": "2026-12-31 19:08",
       "unpublishedAt": "2026-12-31 15:12",
       "jobSnapshot": {
         "id": "korea-403646",
