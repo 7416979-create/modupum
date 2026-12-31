@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-31 15:15",
+  "updatedAt": "2026-12-31 15:33",
   "items": [
     {
       "id": "308367",
@@ -912,6 +912,25 @@
       "mixedSliced": true
     },
     {
+      "id": "korea-403778",
+      "title": "[수원출입국·외국인청 ] 2026년 제7회 기간제근로자(사무보조원) 채용(장애인 제한경쟁) 공고",
+      "org": "법무부 수원출입국.외국인청",
+      "region": "",
+      "hires": null,
+      "start": "",
+      "end": "2027-01-06",
+      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403778",
+      "disabledOnly": true,
+      "source": "정책브리핑",
+      "reviewed": {
+        "verdict": "확실",
+        "judge": "hydrogen",
+        "evidence": "모집분야 : 기간제근로자(사무보조원, 장애인 제한경쟁 채용)",
+        "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403778",
+        "judgedAt": "2026-12-31T05:33:34.389Z"
+      }
+    },
+    {
       "id": "gojobs-403238",
       "title": "국립창원대학교 기간제근로자(장애인 제한경쟁채용) 공고",
       "org": "창원대학교",
@@ -1651,5 +1670,5 @@
       }
     }
   ],
-  "keadCheckedAt": "2026-12-31 15:12"
+  "keadCheckedAt": "2026-12-31 15:33"
 }
