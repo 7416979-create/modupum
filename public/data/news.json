@@ -8,7 +8,18 @@
       "summary": "보건복지부(장관 정은경)는 정신의료기관의 운영 부담을 덜고 정신재활시설의 입소·이용 기준을 합리화하는 내용의 「정신건강증진 및 정신질환자 복지서비스 지원에 관한 법률 시행규칙」(이하 ‘정신건강복지법 시행규칙’) 일부개정령을 12월 31일(목) 공포하…",
       "source": "보건복지부 보도자료",
       "date": "2026-12-31",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493441"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493441",
+      "license": "KOGL_1_VERIFIED",
+      "category": "의료·재활",
+      "relevance": "핵심생활",
+      "briefCheckedAt": "2026-12-31",
+      "brief": {
+        "easyTitle": "정신재활시설 이용 기준 완화… 진단 주기 2년으로 늘어나요",
+        "who": "정신재활시설을 입소·이용하는 분들과 중독자재활시설을 이용하려는 분들이 대상이에요.",
+        "what": "정신재활시설 입소·이용 적정성 진단 주기가 매년에서 2년마다로 완화되고, 중독자재활시설 이용 시 진단서 대신 센터 의뢰서로 갈음할 수 있어요.",
+        "when": "2026년 12월 31일 공포되어 즉시 시행돼요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-1493445",
@@ -16,7 +27,18 @@
       "summary": "보건복지부(장관 정은경)는 2027년 1월 1일부터 산정특례 적용 대상 희귀질환 77개를 신규지정하여 전체 1,465개로 확대하고, 극희귀질환 진단과 산정특례 등록을 위한 진단요양기관을 추가 지정한다고 밝혔다.",
       "source": "보건복지부 보도자료",
       "date": "2026-12-31",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493445"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493445",
+      "license": "KOGL_1_VERIFIED",
+      "category": "의료·재활",
+      "relevance": "핵심생활",
+      "briefCheckedAt": "2026-12-31",
+      "brief": {
+        "easyTitle": "희귀질환 산정특례 대상이 77개 늘어나 의료비 부담이 줄어요",
+        "who": "‘다발-계통 위축’ 등 신규 지정된 77개 희귀질환 환자와 극희귀질환 환자가 혜택을 받아요.",
+        "what": "새롭게 산정특례가 적용되는 희귀질환과 합병증의 진료비 본인부담률이 7%로 낮아지고, 극희귀질환 진단요양기관이 확대돼요.",
+        "when": "2027년 1월 1일부터 77개 희귀질환에 산정특례가 추가 적용되며, 강릉아산병원·전남대학교병원·조선대학교병원 3곳이 진단요양기관으로 추가돼요."
+      },
+      "briefVerified": true
     },
     {
       "id": "mohw-1493446",
@@ -24,7 +46,18 @@
       "summary": "보건복지부(장관 정은경)는 건강보험정책심의위원회 심의에 따라 2027년 1월 1일부터 ▲3차 이상 전이성 대장암(전이성 직장·결장암) ▲ 5차 이상 재발 또는 불응성 다발골수종 ▲특발성 폐섬유증 등 중증·희귀 질환의 치료제에 대하여 건강보험이 확대 …",
       "source": "보건복지부 보도자료",
       "date": "2026-12-31",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493446"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493446",
+      "license": "KOGL_1_VERIFIED",
+      "category": "의료·재활",
+      "relevance": "핵심생활",
+      "briefCheckedAt": "2026-12-31",
+      "brief": {
+        "easyTitle": "전이성 대장암 등 중증·희귀질환 치료제 건강보험 적용이 확대돼요",
+        "who": "3차 이상 전이성 대장암, 5차 이상 재발 또는 불응성 다발골수종, 특발성 폐섬유증 환자가 대상이에요.",
+        "what": "전이성 대장암 신약 프루자클라캡슐과 다발골수종 신약 텍베일리주에 건강보험이 새로 적용되고, 오페브연질캡슐의 건강보험 적용 대상도 특발성 폐섬유증 치료까지 확대돼요.",
+        "when": "2027년 1월 1일부터 건강보험이 확대 적용돼요."
+      },
+      "briefVerified": true
     },
     {
       "id": "seoul-welfare-585460",
@@ -32,7 +65,12 @@
       "summary": "(일정변경)(#의정부)'의정부역 센트럴 아이파크 2단지' 서울시 장애인 특별공급 기관추천 일정 1차 변경 안내",
       "source": "서울시 복지 소식",
       "date": "2026-12-31",
-      "url": "https://news.seoul.go.kr/welfare/archives/585460"
+      "url": "https://news.seoul.go.kr/welfare/archives/585460",
+      "license": "KOGL_4_LINK_ONLY",
+      "category": "주거·청약",
+      "relevance": "핵심생활",
+      "subTag": "특공 일정변경",
+      "briefCheckedAt": "2026-12-31"
     },
     {
       "id": "mohw-notice-1493390",
@@ -79,7 +117,18 @@
       "summary": "보건복지부(장관 정은경)는 12월 30일(수) 오전 10시 2026년 제23차 건강보험정책심의위원회(이하 ‘건정심’, 위원장 : 이형훈 제2차관)를 개최해 ？의료질평가지원금 개편 방안 ？전달체계 시범사업 성과지원 방안 ？신포괄지불제도 시범사업 개선방…",
       "source": "보건복지부 보도자료",
       "date": "2026-12-30",
-      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493423"
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1493423",
+      "license": "KOGL_1_VERIFIED",
+      "category": "의료·재활",
+      "relevance": "핵심생활",
+      "briefCheckedAt": "2026-12-31",
+      "brief": {
+        "easyTitle": "종합병원 심층진료와 중환자실 조기 재활치료 지원이 강화돼요",
+        "who": "전문의의 심층진료가 필요한 환자나 중환자실에 72시간 이상 입원하여 재활이 필요한 환자 등이 이용할 수 있어요.",
+        "what": "10~15분 이상 충분히 진료하는 심층진료가 종합병원과 의원까지 확대되고, 중환자실 환자를 위한 조기 맞춤형 재활치료 시범사업과 간호·간병통합서비스 확대가 추진돼요.",
+        "when": "상급종합병원 심층진료는 2027년 1월부터 본사업으로 전환되며, 종합병원과 의원급 심층진료 시범사업은 2027년 2월부터 시작돼요."
+      },
+      "briefVerified": true
     },
     {
       "id": "moel-notice-20261201828",
@@ -87,7 +136,12 @@
       "summary": "2027년 장애인고용개선장려금 사업 공고",
       "source": "고용노동부 공지",
       "date": "2026-12-30",
-      "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261201828"
+      "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261201828",
+      "license": "KOGL_UNVERIFIED_LINK_ONLY",
+      "category": "일자리·고용",
+      "relevance": "참고소식",
+      "subTag": "기관소식",
+      "briefCheckedAt": "2026-12-31"
     },
     {
       "id": "mohw-1493370",
@@ -2772,5 +2826,6 @@
       "subTag": "특공 신청안내",
       "briefCheckedAt": "2026-12-08"
     }
-  ]
+  ],
+  "briefUpdatedAt": "2026-12-31"
 }
