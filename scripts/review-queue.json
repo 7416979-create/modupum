@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-31T05:33:34.389Z",
+  "lastRunAt": "2026-12-31T09:34:57.249Z",
   "items": [
     {
       "id": "kead-217230",
@@ -487,10 +487,10 @@
       "source": "정책브리핑",
       "status": "confirmed",
       "addedAt": "2026-12-31T06:02:38.760Z",
-      "judge": "rule",
-      "judgedAt": "2026-12-31T06:02:38.760Z",
+      "judge": "hydrogen",
+      "judgedAt": "2026-12-31T09:34:57.249Z",
       "verdict": "확실",
-      "evidence": "2027년도 제1회 부산지방중대범죄수사청 공무직(사무원-장애) 제한경쟁채용시험 공고문",
+      "evidence": "2027년도 제1회 공무직근로자(사무원-장애인) 제한경쟁채용시험 공고",
       "evidenceUrl": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403823"
     }
   ],
