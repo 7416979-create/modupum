@@ -3,7 +3,10 @@ import assert from 'node:assert/strict'
 import { splitBlank, mixedEligible, mixedNote, needsSummary, buildPending, carryVerified, applyResults, verifyEasy, updateReview, numTokens, linkTokens, isAuthError, restoreLost, NO_INFO, deadlineLimitHours, firstClockHour } from './autosum-lib.mjs'
 import { mergeKead } from './kead-lib.mjs'
 import { attachmentLinks, htmlToText, alioDetailUrl, kindOf } from './autosum-extract.mjs'
-import { askGemini, askGeminiWithFailover, isQuotaError, parseModelJson, resolveGeminiKey, resolveGeminiKeys } from './autosum-ai.mjs'
+import os from 'node:os'
+import path from 'node:path'
+import { mkdtempSync } from 'node:fs'
+import { askGemini, askGeminiWithFailover, isQuotaError, parseModelJson, resolveGeminiKey, resolveGeminiKeys, nextRotatedModel, takeRotatedModel } from './autosum-ai.mjs'
 
 const today = '2026-10-29'
 const src = `채용 공고\n접수기간 2026. 10. 15. ~ 10. 30. 18:00\n근무지 대전청사 월 2,160,000원 세전\n모집인원 장애 전형 5명\n문의 042-620-6239\n${'지원 자격은 장애인 등록을 한 사람이며 공고 내용을 자세히 읽어야 합니다. '.repeat(10)}`
@@ -435,4 +438,19 @@ test('회귀 방지: 날짜의 요일이 실제 달력과 다르면 verifyEasy�
   assert.ok(!rBad.ok && rBad.reasons.some((x) => x.includes('요일 불일치')))
   const rGood = verifyEasy({ ...easy, 언제까지: '2027년 1월 4일(월) 18:00까지' }, evDay, srcDay)
   assert.ok(!rGood.reasons.some((x) => x.includes('요일 불일치')))
+})
+
+test('실행 간 파일 저장 모델 로테이션: 모델별 2질문씩 교대한다(01-01)', () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'autosum-rot-'))
+  const f = path.join(dir, 'rot.json')
+  const picked = [0, 1, 2, 3, 4, 5].map(() => takeRotatedModel(f, ['gemini-3.5-flash', 'gemini-3.5-flash-lite']))
+  assert.deepEqual(picked, [
+    'gemini-3.5-flash',
+    'gemini-3.5-flash',
+    'gemini-3.5-flash-lite',
+    'gemini-3.5-flash-lite',
+    'gemini-3.5-flash',
+    'gemini-3.5-flash',
+  ])
+  assert.equal(nextRotatedModel(7, ['gemini-3.5-flash', 'gemini-3.5-flash-lite']), 'gemini-3.5-flash-lite')
 })
