@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updatedAt": "2026-12-31 21:54",
+  "updatedAt": "2027-01-01 10:31",
   "items": [
     {
       "id": "manual-knuh-2026-52",
@@ -1329,6 +1329,18 @@
       "disabledHires": 3,
       "disabledRegion": "부산,대구,대전,울산,세종,충북,충남,전북,경북,경남",
       "mixedSliced": true
+    },
+    {
+      "id": "308583",
+      "title": "[수원보훈요양원] 체험형 청년인턴(장애인) 채용 공고",
+      "org": "한국보훈복지의료공단",
+      "region": "경기",
+      "hires": 5,
+      "start": "2026-12-31",
+      "end": "2027-01-14",
+      "url": "https://www.bohun.or.kr/suwon/na/ntt/selectNttInfo.do?mi=37037&bbsId=1768&bbsSysId=suwon&nttSn=192923",
+      "disabledOnly": true,
+      "disabledEvidence": "「장애인고용촉진 및 직업재활법」에 따른 장애인"
     },
     {
       "id": "308527",
