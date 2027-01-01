@@ -191,7 +191,7 @@ export const eligibilityLineOf = (lines, titleDisabled = false) => {
 
 // 본문에 사업체명이 없을 때 제목 앞머리('[지사] 기관이름 …')에서 기관 이름을 읽는다(없으면 '').
 export const orgFromTitle = (title) =>
-  /^[[［][^\]］]*[\]］]\s*(?:\d{2,4}년\s*)?([가-힣]{2,20}?(?:재단|공단|공사|연구원|관리원|기증원|진흥원|위원회|박물관|대학교|고등학교|초등학교|중학교|우편집중국|협회|의료원|병원|센터|학회)(?:\s+[가-힣]{2,15}(?:지부|지사|본부|센터|병원))?)(?=[\s_]|$)/.exec(String(title ?? '').trim())?.[1] ?? ''
+  /^[[［][^\]］]*[\]］]\s*(?:\d{2,4}년\s*)?((?:\([가-힣]{1,3}\)|㈜)?[가-힣]{2,20}?(?:재단|공단|공사|연구원|관리원|기증원|진흥원|위원회|박물관|대학교|고등학교|초등학교|중학교|우편집중국|협회|의료원|병원|센터|학회)(?:\s+[가-힣]{2,15}(?:지부|지사|본부|센터|병원))?)(?=[\s_]|$)/.exec(String(title ?? '').trim())?.[1] ?? ''
 export const isPreferenceOnlyBody = (lines, titleDisabled = false) => {
   const text = bodyText(lines)
   if (RESTRICT_IN_BODY.test(text) || eligibilityLineOf(lines, titleDisabled)) return false

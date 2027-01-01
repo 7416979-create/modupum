@@ -207,6 +207,14 @@ export const verifyEasy = (easyIn, evidence, sourceText, job = null) => {
     if (NUM_FIELDS.includes(k)) {
       for (const t of numTokens(text)) if (!srcNums.has(t)) reasons.push(`숫자 ${t} 가 원문에 없음: ${k}`)
     }
+    for (const m of text.matchAll(/(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일\s*\(([일월화수목금토])\)/g)) {
+      const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3])
+      const dt = new Date(Date.UTC(y, mo - 1, d))
+      if (dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d) {
+        const actual = ['일', '월', '화', '수', '목', '금', '토'][dt.getUTCDay()]
+        if (actual !== m[4]) reasons.push(`요일 불일치(${k}): ${m[1]}년 ${m[2]}월 ${m[3]}일은 (${m[4]})이 아니라 (${actual})요일임`)
+      }
+    }
   }
   // 빈칸 문구가 너무 많으면 글자 추출이 덜 된 것이다(원문 확인 전에 비우지 않는다).
   if (noInfo >= 5) reasons.push(`빈칸 문구가 ${noInfo}칸: 추출이 덜 됐을 수 있음`)

@@ -163,3 +163,8 @@ test("지원자격 칸 안에서는 '장애인'이라는 말만 있으면 인정
   assert.equal(only(['지원자격', '- 만 18세 이상', '4. 채용절차', '- 장애인은 필기 면제']), false)
   assert.equal(only(['- 문의: 한국장애인고용공단 경기지역본부']), false)
 })
+
+test('제목에 (재)·(사) 접두어가 붙은 기관명도 orgFromTitle/buildJob에서 빠뜨리지 않는다(01-01)', () => {
+  const row = { id: '218617', title: '[경기북부지사] (재)고양문화재단 사무직원 채용(1명)', region: '', category: '공사/공기업', end: '2027-01-11', start: '2026-12-30' }
+  assert.equal(buildJob(row, ['- 1. 근무지: 고양시', '- 6. 채용인원: 1명'], rules).org, '(재)고양문화재단')
+})

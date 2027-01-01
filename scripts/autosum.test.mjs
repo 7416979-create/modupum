@@ -426,3 +426,13 @@ test('회귀 방지: 원문에 급여 단위 충돌(봉급월액 vs 기본연봉
   const r = verifyEasy(easy, ev, conflictSrc)
   assert.ok(!r.ok && r.reasons.some((x) => x.includes('원문 충돌')))
 })
+
+test('회귀 방지: 날짜의 요일이 실제 달력과 다르면 verifyEasy가 차단한다(01-01)', () => {
+  const wrongDay = { ...easy, 언제까지: '2027년 1월 4일(목) 18:00까지' }
+  const evDay = { ...ev, 언제까지: ['접수기간 2027. 1. 4. 18:00'] }
+  const srcDay = `${src}\n접수기간 2027. 1. 4. 18:00`
+  const rBad = verifyEasy(wrongDay, evDay, srcDay)
+  assert.ok(!rBad.ok && rBad.reasons.some((x) => x.includes('요일 불일치')))
+  const rGood = verifyEasy({ ...easy, 언제까지: '2027년 1월 4일(월) 18:00까지' }, evDay, srcDay)
+  assert.ok(!rGood.reasons.some((x) => x.includes('요일 불일치')))
+})
