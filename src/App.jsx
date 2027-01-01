@@ -935,6 +935,7 @@ function Jobs({ focusId = '' }) {
                         <div className="detail-actions">
                           <ExternalLink href={primaryHref} track={{ tab: 'jobs', org: i.sourceLabel }} label={`${orgLabel(i.title, i.org)} 원문 보기${i.sourceLabel ? ` · 출처 ${i.sourceLabel}` : ''}`}>원문 보기{i.sourceLabel ? ` · 출처 ${i.sourceLabel}` : ''}</ExternalLink>
                           <ShareButton item={i} />
+                          <ExternalLink href="https://cafe.naver.com/modupumkr" track={{ tab: 'jobs-cafe', org: i.sourceLabel }} label="모두품 네이버 카페에서 지원·면접 질문하기">카페에서 질문하기</ExternalLink>
                         </div>
                         {alio && (
                           <p className="copy-note">
@@ -1184,6 +1185,7 @@ export default function App() {
           <a className="foot-link" href="/disclaimer/">면책 고지</a>
           <a className="foot-link" href="/chaeyong/weekly/">주간 채용 정리</a>
           <a className="foot-link" href="/career/">취업 실무</a>
+          <ExternalLink className="foot-link" href="https://cafe.naver.com/modupumkr" track={{ tab: 'footer', org: 'cafe' }}>모두품 카페</ExternalLink>
           {site?.feedbackUrl && <ExternalLink className="foot-link" href={site.feedbackUrl}>의견 보내기</ExternalLink>}
         </p>
         {counting && <p>방문 수만 익명으로 집계합니다(쿠키·개인정보 수집 없음).</p>}
