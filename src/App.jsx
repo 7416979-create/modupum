@@ -1182,7 +1182,6 @@ export default function App() {
           <button className="foot-link" onClick={() => setTab('about')}>이용 안내</button>
           <a className="foot-link" href="/about/">저자 소개</a>
           <a className="foot-link" href="/policy/">운영 원칙</a>
-          <a className="foot-link" href="/play/pearl/">쉬어가기 · 줍자마자 튀어</a>
           <a className="foot-link" href="/disclaimer/">면책 고지</a>
           <a className="foot-link" href="/chaeyong/weekly/">주간 채용 정리</a>
           <a className="foot-link" href="/career/">취업 실무</a>
