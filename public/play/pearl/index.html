@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>줍자마자 튀어 · 모두품</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#072b39;color:#f4fbf7;font:1.1rem/1.55 system-ui,sans-serif}main{max-width:32rem;margin:auto;padding:20px}a{color:#abe8dc}h1{margin:.7em 0 .15em;font-size:clamp(2rem,8vw,3rem)}p{margin:.4em 0 1em}.reef{padding:1.3rem;text-align:center;border-radius:24px;background:radial-gradient(ellipse at top,#246776,#123f50 75%);border:1px solid #54828a}.stats{display:flex;justify-content:space-between;gap:.6em;flex-wrap:wrap;font-weight:700;font-variant-numeric:tabular-nums}.animal{font-size:5rem;line-height:1.35}.pearl{color:#ffe790;font-weight:700}button{display:block;width:100%;min-height:64px;border:0;border-radius:16px;background:#ffda79;color:#263429;font:700 1.25rem system-ui;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:4px solid white;outline-offset:3px}label{display:block;padding:.8em 0}#message{min-height:1.6em}#hint{font-weight:bold}
+</style>
+<main><a href="/">← 모두품 홈</a><h1>줍자마자 튀어</h1><p>20초 동안 보물을 모아요. 꾹 눌러 줍고, 손을 떼서 챙겨요. 문어가 깨면 손에 든 보물을 잃어요.</p>
+<section class="reef" aria-label="게임"><div class="stats"><span>남은 시간 <b id="time">20</b>초</span><span>챙긴 점수 <b id="score">0</b></span></div>
+<div class="animal" aria-hidden="true">🐙</div><div id="hint">문어가 잠들었어요</div><div class="pearl">손에 든 보물 <b id="bag">0</b>점</div></section>
+<label><input type="checkbox" id="toggle"> 한 번 눌러 줍고, 다시 눌러 챙기기</label>
+<button id="action">시작하기</button><p id="message" role="status">준비되면 시작하세요.</p><small>이 기기 최고 기록 <b id="best">0</b>점 · 키보드는 스페이스 또는 엔터</small></main>
+<script src="./game.js" defer></script></html>
