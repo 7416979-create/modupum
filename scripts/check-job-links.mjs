@@ -2,7 +2,8 @@
 // 사용: node scripts/check-job-links.mjs [--local] [--cloud] [--push-heartbeat] [--json] [--out <경로>]
 // 기본은 라이브 https://modupum.kr/data/jobs.json 을 읽어 검사하고, 실패가 1건 이상이면 종료 코드 1.
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
-import { execFileSync } from 'node:child_process'
+import { execFile, execFileSync } from 'node:child_process'
+import { promisify } from 'node:util'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
@@ -13,6 +14,8 @@ import {
   sourceOfJob,
   formatSummary,
 } from './check-job-links-lib.mjs'
+
+const execFileAsync = promisify(execFile)
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
@@ -27,6 +30,43 @@ const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10)
 const TIMEOUT_MS = 15000
 const CONCURRENCY = 4
 
+function decodeBody(buf, contentType) {
+  const isEucKr = /euc-kr|ks_c_5601/i.test(contentType || '')
+  return new TextDecoder(isEucKr ? 'euc-kr' : 'utf-8', { fatal: false }).decode(buf)
+}
+
+// Node fetch(OpenSSL)가 서버의 중간 인증서 누락(UNABLE_TO_VERIFY_LEAF_SIGNATURE)으로 실패할 때
+// OS TLS 스택(Schannel/AIA 추적)을 쓰는 curl로 인증서 검증을 유지한 채 재시도한다.
+async function fetchViaCurl(url, ua) {
+  const marker = '\n__CURL_META__:'
+  const { stdout } = await execFileAsync(
+    'curl',
+    [
+      '-sS',
+      '-L',
+      '--max-time',
+      String(Math.ceil(TIMEOUT_MS / 1000)),
+      '-A',
+      ua,
+      '-H',
+      'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+      '-H',
+      'Accept-Language: ko-KR,ko;q=0.9',
+      '-w',
+      `${marker}%{http_code}\t%{url_effective}\t%{content_type}`,
+      url,
+    ],
+    { encoding: 'buffer', maxBuffer: 10 * 1024 * 1024 }
+  )
+  const idx = stdout.lastIndexOf(Buffer.from(marker, 'utf8'))
+  if (idx < 0) throw new Error('CURL_META_MISSING')
+  const meta = stdout.subarray(idx + marker.length).toString('utf8').trim()
+  const [statusStr, finalUrl, ct = ''] = meta.split('\t')
+  const status = Number(statusStr) || 0
+  const html = decodeBody(stdout.subarray(0, idx), ct)
+  return { status, finalUrl: finalUrl || url, html, error: null }
+}
+
 async function fetchOne(url, ua) {
   try {
     const res = await fetch(url, {
@@ -39,12 +79,16 @@ async function fetchOne(url, ua) {
       },
     })
     const buf = await res.arrayBuffer()
-    const ct = res.headers.get('content-type') || ''
-    const isEucKr = /euc-kr|ks_c_5601/i.test(ct)
-    const html = new TextDecoder(isEucKr ? 'euc-kr' : 'utf-8', { fatal: false }).decode(buf)
+    const html = decodeBody(buf, res.headers.get('content-type') || '')
     return { status: res.status, finalUrl: res.url || url, html, error: null }
   } catch (e) {
-    return { status: 0, finalUrl: url, html: '', error: e?.cause?.code || e?.name || e?.message || 'FETCH_ERROR' }
+    const code = e?.cause?.code || e?.name || e?.message || 'FETCH_ERROR'
+    if (code === 'UNABLE_TO_VERIFY_LEAF_SIGNATURE') {
+      try {
+        return await fetchViaCurl(url, ua)
+      } catch {}
+    }
+    return { status: 0, finalUrl: url, html: '', error: code }
   }
 }
 
