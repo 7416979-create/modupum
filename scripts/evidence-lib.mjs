@@ -73,8 +73,8 @@ export const basisText = (job, ledger = {}) => {
 const CLEANING = /청소(?!년)|미화|환경\s*정비|환경\s*관리원|환경\s*공무(?:관|직)/
 const OTHER_WORK = /사무|행정|서무|민원|회계|안내|경비|당직|조리|급식|운전|상담|도서|사서|체육|전산|포장|배송|연구|기술|기계|전기|간호|의료|복지/
 const cleaningOnly = (s) => CLEANING.test(s) && !OTHER_WORK.test(s)
-// 규칙을 만들기 전에 이미 올라가 있던 예외 중 대표님이 제외 확정한 환경정비(cleaneye-2027-2021000007-000001)는 제외한다(12-31).
-const CLEANING_EXEMPT = new Set(['manual-guriyouth-2026-149', 'gojobs-402468', 'gojobs-402427', 'gojobs-402203', 'kead-218521'])
+// 규칙을 만들기 전에 이미 올라가 있던 예외 중 대표님이 제외 확정한 환경정비(cleaneye-2027-2021000007-000001)와 광주고등법원 환경관리원(kead-218521)은 제외한다(12-31, 01-02).
+const CLEANING_EXEMPT = new Set(['manual-guriyouth-2026-149', 'gojobs-402468', 'gojobs-402427', 'gojobs-402203'])
 
 export const isCleaningJob = (job) => {
   if (CLEANING_EXEMPT.has(job?.id)) return false
